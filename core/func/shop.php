@@ -3,6 +3,14 @@
 // Деньги в магазине - целые копейки (int): в БД (BIGINT), в моделях и в расчётах. Рубли - только на входе (формы, таблица импорта)
 // и на выходе (ShopPrice, фиды, банки)
 
+// Каталог (магазин) можно выключить целиком: IS_CATALOG_ACTIVE=false в .env.
+// Тогда пропадают пункты меню (поиск, сравнение, избранное, корзина), маршруты /shop/* отдают 404,
+// а шапка не дёргает корзину и избранное в БД - сайт-визитка работает без магазина.
+function IsCatalogActive(): bool
+{
+    return filter_var(Env('IS_CATALOG_ACTIVE', true), FILTER_VALIDATE_BOOLEAN);
+}
+
 // Цена в валюте магазина из копеек: 1 620 ₽ (копейки показываем, только если они есть)
 function ShopPrice(int $kopecks): string
 {
@@ -61,6 +69,16 @@ function ShopAbsUrl(string $url): string
 // Данные для индикаторов в меню и для JS после действий с корзиной/избранным/сравнением
 function ShopHeaderState(): array
 {
+    if (!IsCatalogActive()) {
+        return [
+            'cart_count'      => 0,
+            'cart_total'      => 0,
+            'cart_total_text' => '',
+            'favorites_count' => 0,
+            'compare_count'   => 0,
+        ];
+    }
+
     $cart = ShopCart::summary();
     return [
         'cart_count'      => $cart['count'],

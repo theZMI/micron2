@@ -1,4 +1,3 @@
-<h1 class="my-4">Форматы вывода данных</h1>
 
 <div class="row mb-4">
     <div class="col-12">

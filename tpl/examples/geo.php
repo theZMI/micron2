@@ -1,4 +1,3 @@
-<h1 class="my-4">GEO данные и ф-ии работы с ними</h1>
 
 <div class="row mb-3">
     <div class="col-6">

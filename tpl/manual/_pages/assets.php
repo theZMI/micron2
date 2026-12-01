@@ -1,4 +1,3 @@
-<h1>CSS и JS: ExtraPacker и webpack</h1>
 <p class="lead">В Micron два сборщика, и они дополняют друг друга: webpack собирает основной бандл сайта (Bootstrap, SCSS, TypeScript, Vue), а ExtraPacker на лету склеивает css/js, которые подключены прямо в компонентах.</p>
 
 <h2>webpack</h2>

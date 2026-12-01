@@ -29,13 +29,20 @@
 <div id="wrapper" class="d-flex flex-column flex-grow-1">
     <?php IncludeCom('_main_tpl/menu') ?>
     <?php IncludeCom('_main_tpl/breadcrumb') ?>
-    <div class="container d-flex flex-column flex-grow-1">
-        <div class="row flex-grow-1">
-            <div class="col d-flex flex-column flex-grow-1">
-                <?= $content ?>
-            </div>
+    <?php if (Config('is_full_width_page')): // Страница со своей сеткой: сейчас так выводится только главная (полноэкранный первый экран + свои секции) ?>
+        <div class="d-flex flex-column flex-grow-1">
+            <?= $content ?>
         </div>
-    </div>
+    <?php else: // Все остальные страницы: одна оболочка — шапка, ширина 1180, типографика ?>
+        <div class="lp-page">
+            <?php IncludeCom('_main_tpl/page_header', $pageHeader) ?>
+            <section class="lp-section page-section">
+                <div class="container page-content">
+                    <?= $content ?>
+                </div>
+            </section>
+        </div>
+    <?php endif ?>
 </div>
 <?php IncludeCom('_main_tpl/footer') ?>
 </body>

@@ -1,4 +1,3 @@
-<h1>Настройка сервера: Apache2 и NGINX</h1>
 
 <h2>Apache2</h2>
 <p>Всё нужное уже лежит в <code>.htaccess</code> в корне сайта и в папках <code>tmp</code>, <code>upl</code>, <code>apps</code>, <code>db_backups</code> - ничего распаковывать не нужно. Должны быть включены модули <code>mod_rewrite</code> и <code>mod_headers</code> и разрешено <code>AllowOverride All</code> (в docker-окружении это уже сделано).</p>

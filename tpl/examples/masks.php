@@ -1,4 +1,3 @@
-<h1 class="my-4">Маски для ввода данных</h1>
 <p class="mb-4">
     Для datepicker/timepicker смотрите отдельные примеры
 </p>

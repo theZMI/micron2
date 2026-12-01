@@ -1,0 +1,85 @@
+// Страница «Связь» (/contacts): карточки контактов в стиле главной.
+// Цвета — общие токены --lp-* из i/scss/home_page.scss (светлая и тёмная тема).
+.ct-page {
+  padding-bottom: 0;
+}
+
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ct-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.6vw, 2rem);
+  border: 1px solid var(--lp-card-border);
+  border-radius: 24px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  transition: transform 0.35s var(--lp-ease), border-color 0.35s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--lp-accent-soft);
+    box-shadow: var(--lp-card-shadow-hover);
+  }
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+.ct-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--lp-accent-soft);
+  color: var(--lp-accent-text);
+  font-size: 1.25rem;
+}
+
+.ct-value {
+  margin: 0 0 1.35rem;
+  color: var(--bs-emphasis-color);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+
+  a {
+    color: inherit;
+  }
+}
+
+.ct-hint {
+  margin: 0 0 1.35rem;
+  color: var(--lp-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ct-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  height: 46px;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
+}
+
+// Заметка под карточками
+.ct-note {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}

@@ -1,75 +1,963 @@
-// Главная: крупное слово-логотип по центру, как в itkd
-.hero {
-  min-height: calc(100vh - 6rem);
-  display: flex;
-  flex-direction: column;
+// Главная: лендинг движка в стиле сайтов ZMI Music Player и ZMIShare —
+// крупные заголовки, метки-надзаголовки, стеклянные карточки 24px, кнопки-«таблетки».
+// Оформление работает в обеих темах: цвета берём из переменных --lp-* (ниже),
+// а базовые (текст, фон, линии) — из Bootstrap через var(--bs-*).
+
+$lp-accent: #0066FF;
+$lp-accent-bright: #3D8BFF;
+$lp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+:root,
+[data-bs-theme="light"] {
+  --lp-ease: #{$lp-ease}; // та же кривая, что в SCSS: var(--lp-ease) нужна в transition
+  --lp-muted: rgba(15, 23, 36, 0.58);
+  --lp-muted-strong: rgba(15, 23, 36, 0.76);
+  --lp-line: rgba(15, 23, 36, 0.1);
+  --lp-fill: rgba(15, 23, 36, 0.04);
+  --lp-fill-hover: rgba(15, 23, 36, 0.08);
+  --lp-card: #FFFFFF;
+  --lp-card-border: rgba(15, 23, 36, 0.09);
+  --lp-card-shadow: 0 30px 70px -52px rgba(15, 23, 36, 0.5);
+  --lp-card-shadow-hover: 0 36px 80px -48px rgba(15, 23, 36, 0.45);
+  --lp-accent-soft: rgba(0, 102, 255, 0.1);
+  --lp-halo: rgba(0, 102, 255, 0.045);
+  --lp-accent-text: #0057DB;
+  --lp-hero-glow: rgba(0, 102, 255, 0.07);
+  --lp-grid-line: rgba(15, 23, 36, 0.05);
+  --lp-code-bg: #0B0F16;
+  --lp-cta-glow: rgba(0, 102, 255, 0.35);
+}
+
+[data-bs-theme="dark"] {
+  --lp-muted: rgba(238, 242, 248, 0.56);
+  --lp-muted-strong: rgba(238, 242, 248, 0.76);
+  --lp-line: rgba(255, 255, 255, 0.1);
+  --lp-fill: rgba(255, 255, 255, 0.05);
+  --lp-fill-hover: rgba(255, 255, 255, 0.1);
+  --lp-card: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+  --lp-card-border: rgba(255, 255, 255, 0.09);
+  --lp-card-shadow: 0 30px 80px -60px #000;
+  --lp-card-shadow-hover: 0 40px 90px -60px #000;
+  --lp-accent-soft: rgba(0, 102, 255, 0.18);
+  --lp-halo: rgba(0, 102, 255, 0.18);
+  --lp-accent-text: #7DB2FF;
+  --lp-hero-glow: rgba(0, 102, 255, 0.2);
+  --lp-grid-line: rgba(255, 255, 255, 0.05);
+  --lp-code-bg: #07090D;
+  --lp-cta-glow: rgba(0, 102, 255, 0.5);
+}
+
+// Контейнер лендинга — 1180px как на сайтах приложений (шапка и подвал выравниваются по нему же).
+// Страница выводится без обёртки .container главного шаблона (Config('is_full_width_page')), поэтому padding не нужен
+body:has(.lp-hero) .container,
+body:has(.lp-page) .container {
+  width: min(1180px, 100% - clamp(2.5rem, 8vw, 5rem));
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+html:has(.lp-hero),
+html:has(.lp-page) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lp-hero) {
+    scroll-behavior: auto;
+  }
+}
+
+// Появление блоков при прокрутке: класс .js ставится в <head> из tpl/home.php
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform; // подсказка композитору: блоки появляются без рывков
+  transition: opacity 0.7s var(--lp-ease), transform 0.7s var(--lp-ease);
+  transition-delay: var(--delay, 0s);
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s var(--lp-ease), transform 0.7s var(--lp-ease);
+  transition-delay: var(--delay, 0s);
+}
+
+// ---- Кнопки ----
+.lp-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.6rem;
+  height: 54px;
+  padding: 0 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
   text-align: center;
-  padding: 3rem 0 2rem;
+  white-space: nowrap;
+  text-decoration: none;
+  background-image: none !important; // Перебиваем подчёркивание ссылок из theme.scss
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--lp-ease), box-shadow 0.25s ease;
 
-  &-wordmark {
-    font-family: $font-regular;
-    font-weight: 700;
-    font-size: clamp(2.6rem, 13vw, 9.5rem); // Нижняя граница - чтобы слово с разрядкой влезало в экран 320px
-    line-height: 1;
-    letter-spacing: 0.32em;
-    margin-right: -0.32em; // Компенсация разрядки у последней буквы, чтобы слово было по центру
-    text-transform: uppercase;
+  .bi {
+    font-size: 1.05em;
+    transition: transform 0.25s ease;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &-accent {
+    color: #FFF;
+    background: $lp-accent;
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 34px -14px rgba(0, 102, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    &:hover,
+    &:focus-visible {
+      color: #FFF;
+      background: #1A75FF;
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px -16px rgba(0, 102, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+      .bi-arrow-right {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &-glass {
     color: var(--bs-emphasis-color);
-    margin-bottom: 2rem;
+    background: var(--lp-fill);
+    border-color: var(--lp-card-border);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bs-emphasis-color);
+      background: var(--lp-fill-hover);
+      border-color: var(--lp-line);
+      transform: translateY(-2px);
+
+      .bi-arrow-right {
+        transform: translateX(3px);
+      }
+    }
   }
 
-  &-meta {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    font-size: $site-font-sm;
-    margin-bottom: 1rem;
+  &-white {
+    color: #00318C;
+    background: #FFF;
+    border-color: #FFF;
+    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.6);
+
+    &:hover,
+    &:focus-visible {
+      color: #00318C;
+      background: #EAF2FF;
+      transform: translateY(-2px);
+    }
   }
+
+  &-outline-white {
+    color: #FFF;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+
+    &:hover,
+    &:focus-visible {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ---- Надзаголовки и заголовки секций ----
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.55rem;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 999px;
+  background: var(--lp-fill);
+  color: var(--lp-muted-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 
   &-dot {
-    opacity: 0.6;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $lp-accent;
+    box-shadow: 0 0 0 4px var(--lp-accent-soft);
   }
 
-  &-title {
-    font-family: $font-condensed;
-    font-size: clamp(#{$site-h4}, 3.2vw, #{$site-h2});
-    margin-bottom: 0.75rem;
+  // Метка секции: без рамки и заливки, как на сайте плеера
+  &-plain {
+    display: block;
+    margin-bottom: 0.9rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--lp-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+.lp-h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.lp-h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.lp-gradient {
+  background: linear-gradient(105deg, var(--bs-emphasis-color) 0%, #7DB2FF 45%, $lp-accent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// В светлой теме градиент начинаем с синего, чтобы текст не «пропадал» на белом
+[data-bs-theme="light"] .lp-gradient {
+  background: linear-gradient(105deg, #0B1220 0%, #2F6BDB 42%, $lp-accent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.lp-lead {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  color: var(--lp-muted);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+}
+
+// ---- Первый экран ----
+.lp-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - var(--site-menu-h, 72px));
+  // Сдвигаем первый экран под шапку: её высота есть в --site-menu-h, а свечение тогда идёт от самого верха страницы
+  // и просвечивает сквозь прозрачную шапку (при прокрутке она становится стеклом)
+  margin-top: calc(-1 * var(--site-menu-h, 72px));
+  padding: calc(var(--site-menu-h, 72px) + clamp(2.5rem, 5vw, 4rem)) 0 clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+
+  // Сверху — мягкая голубая дымка: линейный градиент не даёт обрезанных краёв, как радиальный
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--lp-hero-glow), transparent 62%);
+    pointer-events: none;
   }
 
-  &-lead {
-    max-width: 36rem;
-    font-size: $site-font-lg;
-    color: var(--bs-secondary-color);
-    margin-bottom: 2rem;
+  // Сетка из тонких линий, растворяется к краям
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--lp-grid-line) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--lp-grid-line) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(70% 60% at 60% 40%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(70% 60% at 60% 40%, #000 0%, transparent 78%);
+    pointer-events: none;
+  }
+
+  &-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    width: 100%;
+    min-width: 0; // Иначе длинные строки кода растягивают колонку сетки
+
+    > * {
+      min-width: 0;
+    }
   }
 
   &-actions {
     display: flex;
-    gap: 0.75rem;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
   }
 
+  &-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--lp-muted);
+    font-size: 0.9375rem;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .bi {
+      color: var(--lp-accent-text);
+      font-size: 1rem;
+    }
+  }
 }
 
-.home-section {
-  padding-top: 3.5rem;
-  scroll-margin-top: 5rem;
+@media (max-width: 991.98px) {
+  .lp-hero {
+    min-height: 0;
+    // Первый экран сдвинут под шапку — отступ сверху должен её учитывать
+    padding-top: calc(var(--site-menu-h, 72px) + 2rem);
+
+    &-inner {
+      grid-template-columns: 1fr;
+    }
+  }
 }
 
-.section-head {
+// Шапка внутренней страницы (компоненты, связь): без полноэкранного героя
+.lp-above {
+  position: relative;
+  margin-top: calc(-1 * var(--site-menu-h, 72px));
+  padding: calc(var(--site-menu-h, 72px) + clamp(2.25rem, 4.5vw, 3.5rem)) 0 clamp(1rem, 2vw, 1.5rem);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--lp-hero-glow), transparent 70%);
+    pointer-events: none;
+  }
+
+  > .container {
+    position: relative;
+  }
+
+  .lp-h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  }
+
+  .lp-lead {
+    margin-bottom: 0;
+    max-width: 44rem;
+  }
+}
+
+// Ссылка «назад» над заголовком страницы (примеры: «Все компоненты»)
+.page-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  color: var(--lp-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  background-image: none !important;
+  transition: color 0.2s ease;
+
+  .bi {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bs-emphasis-color);
+
+    .bi {
+      transform: translateX(-2px);
+    }
+  }
+}
+
+// Страницы со стандартной шапкой: контент начинается ближе к заголовку
+// (селектор из двух классов, иначе .lp-section ниже перебивает отступ)
+.lp-section.page-section {
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+// Контент страниц, которым шапку даёт главный шаблон (примеры и другие простые страницы):
+// внутренние заголовки не должны спорить с заголовком страницы
+.page-content {
+  min-width: 0;
+
+  h1,
+  h2 {
+    margin: 1.75rem 0 1rem;
+    font-size: clamp(1.3rem, 2vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  > h1:first-child,
+  > h2:first-child {
+    margin-top: 0;
+  }
+}
+
+// ---- Окно кода на первом экране ----
+.lp-visual {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 6% -8% -12%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--lp-halo), transparent 72%);
+    filter: blur(18px);
+    pointer-events: none;
+  }
+}
+
+.lp-code {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: var(--lp-code-bg);
+  box-shadow: 0 50px 100px -60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  &-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+
+    &:first-child {
+      background: #FF5F57;
+    }
+
+    &:nth-child(2) {
+      background: #FEBC2E;
+    }
+
+    &:nth-child(3) {
+      background: #28C840;
+    }
+  }
+
+  &-tab {
+    margin-left: 0.6rem;
+    padding: 0.28rem 0.7rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.42);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    &.is-active {
+      color: #FFF;
+      background: rgba(255, 255, 255, 0.09);
+    }
+  }
+
+  &-body {
+    margin: 0;
+    padding: 1.15rem 1.25rem 1.35rem;
+    overflow-x: auto;
+    color: #D6DEEB;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    line-height: 1.8;
+    tab-size: 4;
+
+    &[hidden] {
+      display: none !important;
+    }
+  }
+
+  &-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 0.75rem;
+
+    code {
+      color: #9BD3FF;
+      font-size: inherit;
+    }
+  }
+
+  // Подсветка синтаксиса
+  .tok-com { color: rgba(214, 222, 235, 0.38); font-style: italic; }
+  .tok-key { color: #C792EA; }
+  .tok-fn  { color: #82AAFF; }
+  .tok-str { color: #C3E88D; }
+  .tok-var { color: #FFCB6B; }
+  .tok-tag { color: #FF8B8B; }
+  .tok-attr { color: #FFCB6B; }
+}
+
+// ---- Секции ----
+.lp-section {
+  padding: clamp(3.5rem, 8vw, 7rem) 0;
+
+  &-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    min-width: 0;
+    gap: 1.5rem 3rem;
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  &-lead {
+    margin: 0;
+    color: var(--lp-muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lp-section-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+// ---- Что это: рассказ, три пункта, цифры ----
+// ---- Возможности ----
+.lp-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.lp-feature {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  padding: clamp(1.35rem, 2.4vw, 1.75rem);
+  border: 1px solid var(--lp-card-border);
+  border-radius: 24px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  transition: transform 0.35s var(--lp-ease), border-color 0.35s ease, box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--lp-accent-soft);
+    box-shadow: var(--lp-card-shadow-hover);
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+    color: var(--lp-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
 }
 
-.section-title {
-  font-family: $font-condensed;
-  font-size: $site-h2;
+.lp-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: var(--lp-accent-soft);
+  color: var(--lp-accent-text);
+  font-size: 1.25rem;
+}
+
+.lp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+
+  span {
+    padding: 0.24rem 0.55rem;
+    border: 1px solid var(--lp-line);
+    border-radius: 999px;
+    color: var(--lp-muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lp-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lp-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---- Как это работает ----
+.lp-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
   margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lp-step;
+}
+
+.lp-step {
+  position: relative;
+  padding: clamp(1.35rem, 2.2vw, 1.6rem);
+  border: 1px solid var(--lp-card-border);
+  border-radius: 24px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+
+  &-num {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.35rem;
+    color: var(--lp-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  &-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    background: var(--lp-accent-soft);
+    color: var(--lp-accent-text);
+    font-size: 1.25rem;
+  }
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: var(--lp-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    background: var(--lp-fill);
+    color: var(--bs-emphasis-color);
+    font-size: 0.85em;
+  }
+}
+
+.lp-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 20px;
+  background: var(--lp-accent-soft);
+
+  .bi {
+    flex: 0 0 auto;
+    margin-top: 0.15rem;
+    color: var(--lp-accent-text);
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .lp-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lp-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---- Документация ----
+.lp-docs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.lp-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: clamp(1.35rem, 2.2vw, 1.6rem);
+  border: 1px solid var(--lp-card-border);
+  border-radius: 24px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+  color: inherit;
+  background-image: none !important;
+  transition: transform 0.35s var(--lp-ease), border-color 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--lp-accent-soft);
+  }
+
+  &-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.6rem;
+  }
+
+  &-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--lp-accent-soft);
+    color: var(--lp-accent-text);
+    font-size: 1.15rem;
+  }
+
+  &-count {
+    color: var(--lp-muted);
+    font-size: 0.8125rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: var(--lp-muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  &-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+    color: var(--lp-accent-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    .bi-arrow-right {
+      transition: transform 0.25s ease;
+    }
+  }
+
+  &:hover &-more .bi-arrow-right {
+    transform: translateX(3px);
+  }
+}
+
+.lp-doc-all {
+  border-color: var(--lp-accent-soft);
+  background:
+    linear-gradient(155deg, var(--lp-accent-soft), transparent 70%),
+    var(--lp-card);
+
+  .lp-doc-more {
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lp-docs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lp-docs {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---- Финальный призыв ----
+.lp-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 32px;
+  background: linear-gradient(135deg, #0A2E86 0%, #0052CC 45%, #0066FF 100%);
+  color: #FFF;
+  box-shadow: 0 50px 110px -60px var(--lp-cta-glow);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -40% -20% auto auto;
+    width: 60%;
+    padding-top: 60%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.28), transparent 70%);
+    pointer-events: none;
+  }
+
+  &-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.75rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 34rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+  }
+
+  &-eyebrow {
+    display: block;
+    margin-bottom: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  code {
+    padding: 0.1rem 0.4rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFF;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .lp-cta-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-cta-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn,
+  .lp-feature,
+  .lp-doc {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

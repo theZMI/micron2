@@ -1,4 +1,3 @@
-<h1>Уведомления, cron и прочее</h1>
 
 <h2>Уведомления пользователям</h2>
 <?= DocCode(<<<'CODE'
@@ -26,6 +25,7 @@
     0 * * * *   wget -qO- "https://site.ru/_cron/shop_cancel_unpaid?key=CRON_SECRET"  # Брошенные заказы
     0 */6 * * * wget -qO- "https://site.ru/_cron/shop_import?key=CRON_SECRET"         # Импорт товаров
     0 9 * * *   wget -qO- "https://site.ru/_cron/free_space_checker?key=CRON_SECRET"  # Место на диске
+    */30 * * * * wget -qO- "https://site.ru/_cron/shop_stock_notify?key=CRON_SECRET"   # «Товар снова в наличии»
     CODE, 'bash') ?>
 <p>Своя задача - файл <code>src/_cron/имя.php</code>. Все задачи можно запустить вручную из админки («Для техников»).</p>
 

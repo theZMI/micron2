@@ -2,7 +2,6 @@
     <div class="container">
         <div class="row">
             <div class="col-12 py-3">
-                <h1 class="border-bottom pb-3">Приложение на Vue3</h1>
                 <p>
                     Здесь продемонстрировано:<br>
                     1) Запуск приложения на vue3 в micron<br>

@@ -33,6 +33,18 @@
     padding: 0.25rem;
     box-shadow: none;
     color: var(--bs-emphasis-color);
+    line-height: 1;
+
+    // Две иконки: гамбургер и крестик (переключаются классом html.site-menu-open)
+    .site-menu-icon {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.4rem;
+    }
+
+    .site-menu-icon-close {
+      display: none;
+    }
 
     // Полоски рисуем цветом текста (маской), а не картинкой bootstrap: так они всегда видны в любой теме
     &-icon {
@@ -264,6 +276,134 @@
       &:hover {
         background: var(--site-fill);
       }
+    }
+  }
+}
+// ---- Полноэкранное меню на телефоне (как на itkd): крупные пункты с номерами ----
+html.site-menu-open {
+  overflow: hidden; // пока меню открыто, страница не прокручивается
+
+  #navbarMainMenu .site-menu-icon-open {
+    display: none;
+  }
+
+  #navbarMainMenu .site-menu-icon-close {
+    display: inline-flex;
+  }
+}
+
+.site-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1020;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--site-menu-h, 70px) + 1rem) 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--site-menu-bg);
+  color: var(--bs-body-color);
+
+  &[hidden] {
+    display: none !important;
+  }
+
+  // Поиск по каталогу (выводится, только если каталог включён)
+  &-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+
+    .bi {
+      position: absolute;
+      left: 1rem;
+      color: var(--bs-secondary-color);
+      pointer-events: none;
+    }
+
+    .form-control {
+      height: 48px;
+      padding-left: 2.5rem;
+      border-radius: 999px;
+      background: var(--site-fill);
+      border-color: var(--site-line);
+    }
+  }
+
+  &-nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &-link {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--site-line);
+    color: var(--bs-body-color);
+    font-size: clamp(1.6rem, 6.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    background-image: none !important;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  &-num {
+    color: var(--site-menu-num);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+  }
+
+  &-label {
+    position: relative;
+  }
+
+  &-link.active &-label::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 0.5rem;
+    border-radius: 50%;
+    background: $primary;
+    vertical-align: middle;
+  }
+
+  // Строки-действия: избранное, корзина, кабинет
+  &-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+  }
+
+  &-action {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    color: var(--bs-body-color);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    background-image: none !important;
+
+    .bi {
+      font-size: 1.05rem;
+    }
+
+    .nav-icon-label {
+      display: inline;
     }
   }
 }

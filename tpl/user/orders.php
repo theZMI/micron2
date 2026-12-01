@@ -1,6 +1,5 @@
-<h1 class="my-4">Мои заказы</h1>
 <?php if (empty($orders)): ?>
-    <p class="text-muted">Заказов пока нет. <a href="<?= SiteRoot('shop') ?>">Перейти в каталог</a></p>
+    <p class="text-secondary">Заказов пока нет.</p>
 <?php else: ?>
     <div class="table-responsive">
         <table class="table align-middle">

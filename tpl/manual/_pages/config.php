@@ -1,4 +1,3 @@
-<h1>Конфигурация и .env</h1>
 <p class="lead">Настройки делятся на два вида: то, что зависит от окружения (локальная копия, боевой сервер), лежит в <code>.env</code>, а настройки самого сайта - в <code>core/config/*</code>.</p>
 
 <h2>.env - настройки окружения</h2>
@@ -21,6 +20,7 @@
     <tr><td><code>EMAIL_*</code></td><td>Почтовый ящик для отправки писем (SMTP)</td></tr>
     <tr><td><code>TELEGRAM_*</code>, <code>PUSH_ONESIGNAL_*</code>, <code>SMSC_*</code>, <code>SMSRU_*</code></td><td>Уведомления: Telegram-бот, push, SMS</td></tr>
     <tr><td><code>PAY_SYSTEM_*</code></td><td>Ключи ЮKassa и Сбера</td></tr>
+    <tr><td><code>IS_CATALOG_ACTIVE</code></td><td><code>true</code> - магазин включён (в шапке поиск, избранное, корзина). <code>false</code> - сайт-визитка: пункты каталога не выводятся, <code>/shop/*</code> отдаёт 404, шапка не читает корзину из БД. Проверка - <code>IsCatalogActive()</code> в <code>core/func/shop.php</code></td></tr>
     <tr><td><code>SHOP_MANAGER_EMAILS</code>, <code>SHOP_IMPORT_GOOGLE_SHEET_URL</code>, <code>SHOP_IMPORT_IMAGES_SOURCE</code></td><td>Кому писать о заказах и отзывах; Google-таблица для импорта товаров (лист - по <code>gid</code> в ссылке); откуда брать картинки по именам файлов (публичная папка Яндекс Диска, начало ссылки или папка на сервере)</td></tr>
     <tr><td><code>RECAPTCHA_*</code></td><td>Ключи Google reCAPTCHA</td></tr>
     <tr><td><code>API_CLIENT_*</code></td><td>Клиент внешнего API (<code>ApiClient</code>, <code>ApiModel</code>)</td></tr>
@@ -44,6 +44,10 @@
     <dd>Компонент главного шаблона: <code>_main_tpl</code>. Чтобы показать страницу в другом шаблоне, поменяйте в её контроллере: <code>Config('main_tpl', '_landing_tpl')</code>.</dd>
     <dt><code>is_load_in_main_tpl</code></dt>
     <dd>Выводить ли страницу внутри главного шаблона. Для JSON, файлов и AJAX-ответов: <code>Config('is_load_in_main_tpl', false)</code>.</dd>
+    <dt><code>is_full_width_page</code></dt>
+    <dd>Только для лендинга: страница выводится без общей оболочки (без шапки страницы, ширины 1180 и типографики контента) и задаёт сетку сама — <code>Config('is_full_width_page', true)</code>. Так сделана главная.</dd>
+    <dt><code>page_header</code></dt>
+    <dd>Данные шапки страницы: <code>['title' =&gt; …, 'lead' =&gt; …, 'back' =&gt; ['link' =&gt; …, 'text' =&gt; …]]</code>. Шапку и оболочку страницы рисует главный шаблон (<code>_main_tpl/page_header</code>), своим разметкой страницы её не дублируют. Подробнее — в разделе <a href="<?= $url('design') ?>">Оформление и темы</a>.</dd>
     <dt><code>prepare_functions</code></dt>
     <dd>Список функций пост-обработки HTML перед отправкой в браузер: склейка <code>&lt;head&gt;</code>, ExtraPacker, подсветка кода, debug-панель. Сюда можно добавить свою функцию.</dd>
     <dt><code>html_container_attrs</code></dt>

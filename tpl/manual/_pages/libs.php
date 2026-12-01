@@ -1,4 +1,3 @@
-<h1>Библиотеки</h1>
 <p class="lead">Свои библиотеки движка лежат в папке <code>/lib</code>, сторонние ставятся через composer в <code>/vendor</code>. Классы подключаются автоматически: класс <code>FileLogger</code> ищется в файле <code>FileLogger.php</code> в папках <code>lib</code>, <code>model</code>, <code>trait</code>, <code>middleware</code> (настройка <code>autoload</code> в <code>composer.json</code>). После добавления нового класса автозагрузка работает сразу; если вы меняли <code>composer.json</code>, выполните <code>composer dump-autoload</code>.</p>
 
 <h2>FileSys - работа с файлами</h2>

@@ -1,4 +1,3 @@
-<h1 class="my-4">Правильная переадресация</h1>
 [code=Php]
 // Просто перенаправляем:
 UrlRedirect::go(SiteRoot('user/login'));

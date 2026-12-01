@@ -50,7 +50,6 @@
     </script>
 </head>
 
-<h1 class="my-4">Плавная прокрутка (jQuery.ScrollTo)</h1>
 <p>
     Компонент <code>_dev/scroll_to</code> подключается только на нужных страницах: <code>&lt;?php IncludeCom('_dev/scroll_to') ?&gt;</code>.
     Он добавляет плагин <code>$.scrollTo()</code> / <code>$(...).scrollTo()</code> и обработчик для элементов с атрибутом <code>data-scroll-to</code>.

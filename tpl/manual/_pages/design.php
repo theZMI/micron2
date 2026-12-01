@@ -1,4 +1,3 @@
-<h1>Оформление и темы</h1>
 <p class="lead">Сайт оформлен на Bootstrap 5.3 с собственными переменными, светлой и тёмной темой, шрифтом PT Sans и иконками Bootstrap Icons. Все стили - в <code>i/scss</code>, собираются webpack-ом.</p>
 
 <h2>Главные файлы</h2>
@@ -78,7 +77,11 @@
     <dt><code>tpl/_main_tpl.php</code></dt>
     <dd>Каркас страницы: <code>&lt;head&gt;</code> (общие мета-теги - <code>tpl/_common_head.php</code>), меню, хлебные крошки, контент, футер.</dd>
     <dt><code>src/_main_tpl/menu.php</code></dt>
-    <dd>Пункты меню (массив: <code>link</code>, <code>name</code>, вложенный <code>list</code> для выпадающих списков), правое меню с иконками избранного, корзины и входа. Шапка прозрачная и становится «стеклом» при прокрутке.</dd>
+    <dd>Пункты меню (массив: <code>link</code>, <code>name</code>, вложенный <code>list</code> для выпадающих списков), правое меню с иконками избранного, корзины и входа. Шапка прозрачная и становится «стеклом» при прокрутке (полупрозрачный фон <code>--site-header-glass</code> + <code>backdrop-filter</code>). Без каталога (<code>IS_CATALOG_ACTIVE=false</code>) пункты поиска, избранного, корзины и сравнения не выводятся.</dd>
+    <dt><code>tpl/_dev/menu.php</code></dt>
+    <dd>Разметка шапки. На телефоне кнопка-бургер открывает полноэкранное меню <code>#siteMobileMenu</code>: крупные пункты с номерами (как на itkd), поле поиска и иконки-действия. Высоту шапки скрипт <code>i/webpack/src/MainMenu.js</code> кладёт в <code>--site-menu-h</code> - её используют полноэкранное меню и первый экран лендинга.</dd>
+    <dt><code>tpl/_main_tpl/page_header.php</code></dt>
+    <dd>Шапка страницы: ссылка «назад», крупный заголовок и подпись. Вместе с оболочкой (<code>.lp-section &gt; .container.page-content</code>: ширина 1180, отступы, типографика) главный шаблон выводит её на <b>всех</b> страницах — кроме лендинга с <code>is_full_width_page</code>. Страница передаёт только данные: <code>Config('page_header', ['title' => …, 'lead' => …, 'back' => …])</code>; для <code>examples/&lt;имя&gt;</code> заголовок берётся из <code>core/config/examples.php</code>. Свою шапку в шаблонах страниц не рисуем — иначе стили начинают расходиться.</dd>
     <dt><code>tpl/_main_tpl/footer.php</code></dt>
     <dd>Футер.</dd>
 </dl>

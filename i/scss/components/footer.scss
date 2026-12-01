@@ -1,17 +1,75 @@
-// Части страницы (шапка, разделы, футер) отделяются отступами, без линий. Линии - только внутри данных (строки списков, итог)
+// Подвал: бренд, колонки ссылок и нижняя строка с копирайтом.
+// Линии и рамки не нужны — блок отделён отступами, как на сайте плеера.
 #footer {
   min-height: $site-footer-height;
-  // Без margin-top: футер идёт сразу за контентом, отделяет его только свой padding
-  // (к низу экрана на коротких страницах его прижимает flex у #wrapper, а не отступ)
-  padding: 1.5rem 0;
-  font-size: $site-font-sm; // Весь текст футера - мелкий, одного размера
+  padding: 3rem 0 1.5rem;
+  font-size: $site-font-sm;
 
   a {
     color: var(--bs-emphasis-color);
   }
 
+  .footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: 2.5rem;
+  }
+
+  .footer-brand {
+    max-width: 22rem;
+
+    .site-logo-text {
+      display: inline-block;
+      margin-bottom: 0.85rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--bs-secondary-color);
+      line-height: 1.55;
+    }
+  }
+
+  // В подвале всего две ссылки: репозиторий и автор
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.75rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--bs-body-color);
+      text-decoration: none;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-position: left bottom;
+      background-repeat: no-repeat;
+      background-size: 0 1px;
+      transition: background-size 0.3s ease, color 0.2s ease;
+
+      &:hover,
+      &:focus-visible {
+        background-size: 100% 1px;
+      }
+    }
+  }
+
   .footer-bottom {
-    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
     color: var(--bs-secondary-color);
+  }
+}
+
+@media (max-width: 767.98px) {
+  #footer .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 }

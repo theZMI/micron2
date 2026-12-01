@@ -2,13 +2,13 @@
 .manual-page {
   display: grid;
   gap: 2rem;
-  padding: 1rem 0 2rem;
 
   @include media-breakpoint-up(lg) {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 3rem;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 3.5rem;
   }
 }
+
 
 .manual-nav {
   @include media-breakpoint-up(lg) {
@@ -20,9 +20,13 @@
   }
 
   .manual-nav-box {
-    @include site-glass;
-    border-radius: $border-radius-lg;
-    padding: 0.75rem 0.5rem;
+    padding: 0.9rem 0.6rem;
+    border: 1px solid var(--lp-card-border);
+    border-radius: 20px;
+    background: var(--lp-card);
+    box-shadow: var(--lp-card-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
     line-height: 1.25;
 
     > summary {
@@ -52,31 +56,38 @@
   }
 
   .manual-nav-group {
-    margin: 1.75rem 0.75rem 0.4rem;
-    font-size: $site-font-sm;
-    color: var(--bs-secondary-color);
+    margin: 1.6rem 0.75rem 0.5rem;
+    color: var(--lp-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 
     &:first-child {
-      margin-top: 0.5rem;
+      margin-top: 0.4rem;
     }
   }
 
   a {
     display: block;
-    padding: 0.35rem 0.75rem;
-    border-radius: $border-radius-sm;
-    color: var(--bs-body-color);
+    padding: 0.42rem 0.75rem;
+    border-radius: 10px;
+    color: var(--lp-muted-strong);
+    font-size: 0.9375rem;
+    line-height: 1.3;
     background-image: none;
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
     &:hover {
-      background-color: var(--site-fill);
+      background-color: var(--lp-fill);
+      color: var(--bs-emphasis-color);
     }
 
     &.active {
-      background-color: var(--bs-emphasis-color);
-      color: var(--bs-body-bg);
+      background-color: var(--lp-accent-soft);
+      color: var(--lp-accent-text);
+      font-weight: 700;
     }
   }
 }
@@ -87,22 +98,22 @@
   font-size: $site-font-md;
 
   h1 {
-    font-family: $font-condensed;
-    font-size: $site-page-title;
-    line-height: 1.05;
     margin: 0 0 1.25rem;
+    font-size: clamp(1.9rem, 3vw, 2.4rem);
+    font-weight: 700;
   }
 
   h2 {
-    font-family: $font-condensed;
-    font-size: $site-h2;
     margin: 3.25rem 0 0.9rem; // Разделы отделяются отступом, без линий
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   h3 {
-    font-family: $font-condensed;
-    font-size: $site-h4;
     margin: 1.75rem 0 0.6rem;
+    font-size: 1.125rem;
+    font-weight: 700;
   }
 
   .lead {
@@ -473,21 +484,24 @@
   a {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
-    padding: 0.9rem 1.1rem;
-    border: 1px solid var(--site-line);
-    border-radius: $border-radius-lg;
+    gap: 0.25rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--lp-card-border);
+    border-radius: 18px;
+    background: var(--lp-card);
+    box-shadow: var(--lp-card-shadow);
     background-image: none;
-    color: var(--bs-body-color);
+    color: var(--bs-emphasis-color);
     text-decoration: none;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.25s var(--lp-ease), transform 0.25s var(--lp-ease);
 
     &:hover {
-      border-color: var(--bs-emphasis-color);
+      border-color: var(--lp-accent-soft);
+      transform: translateY(-2px);
     }
 
     small {
-      color: var(--bs-secondary-color);
+      color: var(--lp-muted);
     }
   }
 

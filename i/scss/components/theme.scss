@@ -9,7 +9,9 @@
   --site-fill: rgba(15, 23, 36, 0.08); // Полупрозрачная заливка кнопок
   --site-fill-hover: rgba(15, 23, 36, 0.14);
   --site-faint: rgba(15, 23, 36, 0.28);
-  --site-header-glass: rgba(255, 255, 255, 0.55);
+  --site-header-glass: rgba(255, 255, 255, 0.72);
+  --site-menu-bg: #FFFFFF; // Фон полноэкранного меню на телефоне
+  --site-menu-num: rgba(15, 23, 36, 0.42);
   color-scheme: light;
 }
 
@@ -22,7 +24,9 @@
   --site-fill: rgba(255, 255, 255, 0.12);
   --site-fill-hover: rgba(255, 255, 255, 0.2);
   --site-faint: rgba(255, 255, 255, 0.3);
-  --site-header-glass: #000000; // Шапка при прокрутке в тёмной теме - сплошная чёрная (без просвечивания страницы)
+  --site-header-glass: rgba(0, 0, 0, 0.72); // Полупрозрачное стекло: сквозь него видно свечение страницы
+  --site-menu-bg: #000000; // Полноэкранное меню полностью перекрывает страницу: текст должен читаться
+  --site-menu-num: rgba(238, 242, 248, 0.42);
   color-scheme: dark;
 }
 
@@ -133,7 +137,7 @@
 }
 
 // ---- Ссылки: линия вырастает от центра (через фон - работает и на многострочных ссылках) ----
-a:where(:not(.btn, .nav-link, .navbar-brand, .dropdown-item, .page-link, .site-logo-text, .product-card-media, .product-card-title, .cart-item-image, .variant-option, .nav-icon, :has(img))) {
+a:where(:not(.btn, .lp-btn, .lp-doc, .nav-link, .navbar-brand, .dropdown-item, .page-link, .site-logo-text, .product-card-media, .product-card-title, .cart-item-image, .variant-option, .nav-icon, :has(img))) {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: center bottom;
   background-repeat: no-repeat;

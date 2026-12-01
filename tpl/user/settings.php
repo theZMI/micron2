@@ -1,6 +1,4 @@
 <div class="user-settings">
-    <h1 class="page-title">Настройки</h1>
-
     <section class="user-settings-card">
         <h2>Вход</h2>
         <p class="text-secondary mb-2">

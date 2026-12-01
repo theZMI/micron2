@@ -1,4 +1,3 @@
-<h1 class="my-4">Постраничный бар</h1>
 <div class="row">
     <div class="col">
         [code=Php]

@@ -1,9 +1,4 @@
-<div class="container">
-    <div class="row">
-        <div class="col">
-
-            <div class="registration-form">
-                <h1 class="my-4">Регистрация</h1>
+<div class="registration-form">
                 <form action="<?= GetCurUrl() ?>" method="post">
                     <input type="hidden" name="is_register" value="1">
                     <?= $msg ?>
@@ -36,7 +31,3 @@
                     </div>
                 </form>
             </div>
-
-        </div>
-    </div>
-</div>

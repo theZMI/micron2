@@ -1,73 +1,98 @@
-// Список компонентов и примеров (/examples)
-.examples-page {
-  padding: 1rem 0 2rem;
-
-  .page-title {
-    font-family: $font-condensed;
-  }
-
-  .lead {
-    max-width: 760px;
-    margin-bottom: 2rem;
-  }
+// Список компонентов и примеров (/examples): карточки в стиле главной —
+// те же токены --lp-* (светлая/тёмная тема задаётся в i/scss/home_page.scss)
+.ex-page {
+  padding-bottom: 0;
 }
 
-.examples-note {
-  margin-bottom: 2rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: $border-radius;
-  border-left: 3px solid $warning;
-  background: var(--site-fill);
-  font-size: $site-font-sm;
-}
 
-.examples-group {
-  margin-bottom: 2.5rem;
+.ex-group {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  scroll-margin-top: 6rem;
 
-  h2 {
-    font-family: $font-condensed;
-    font-size: $site-h4;
-    margin-bottom: 1rem;
+  &:last-child {
+    margin-bottom: 0;
   }
 }
 
-.examples-list {
+.ex-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--lp-line);
+}
+
+.ex-group-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+}
+
+.ex-group-count {
+  flex-shrink: 0;
+  color: var(--lp-muted);
+  font-size: 0.875rem;
+}
+
+.ex-grid {
   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 
-  @include media-breakpoint-up(md) {
+  @media (max-width: 1199.98px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @include media-breakpoint-up(lg) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
   }
 }
 
-.examples-item {
-  @include site-glass;
+.ex-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: $border-radius-lg;
-  background-image: none;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--lp-card-border);
+  border-radius: 18px;
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
   color: var(--bs-body-color);
+  font-size: 0.9375rem;
+  line-height: 1.35;
   text-decoration: none;
-  transition: border-color 0.2s ease;
+  background-image: none !important;
+  transition: transform 0.3s var(--lp-ease), border-color 0.3s var(--lp-ease), box-shadow 0.3s ease, background-color 0.3s ease;
 
   i {
-    color: var(--bs-secondary-color);
-    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    color: var(--lp-muted);
+    transition: transform 0.25s var(--lp-ease), color 0.25s ease;
   }
 
-  @at-root a#{&}:hover {
-    border-color: var(--bs-emphasis-color);
-    color: var(--bs-body-color);
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--lp-accent-soft);
+    box-shadow: var(--lp-card-shadow-hover);
+    color: var(--bs-emphasis-color);
 
     i {
       transform: translateX(3px);
+      color: var(--lp-accent-text);
+    }
+  }
+
+  // Пример, который сейчас недоступен (DEBUG_MODE=0): не ссылка, без подсветки
+  &.is-off {
+    background: transparent;
+    box-shadow: none;
+    color: var(--lp-muted);
+
+    i {
+      opacity: 0.6;
     }
   }
 }

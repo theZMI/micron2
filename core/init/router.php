@@ -22,6 +22,10 @@ $isPublicComponent = function (string $uri): bool {
             return false;
         }
     }
+    // Каталог выключен (IS_CATALOG_ACTIVE=false в .env) - магазина нет ни по одному адресу
+    if (!IsCatalogActive() && ($uri === 'shop' || str_starts_with($uri, 'shop/'))) {
+        return false;
+    }
     return Env('DEBUG_MODE') || !str_starts_with($uri, 'examples/');
 };
 $includePublicCom  = function (string $langUri, string $uri, string $component404 = '404') use ($isPublicComponent) {
@@ -110,9 +114,13 @@ foreach ($getLangs() as $lang => $langUri) {
     ]], function () use ($langUri, $includePublicCom) {
         // Магазин: категория /shop/c/<slug> и товар /shop/p/<id>-<название> (см. ShopCategoryModel::url(), ShopProductModel::url())
         SimpleRouter::all("/{$langUri}shop/c/{slug}", function ($slug) use ($langUri) {
-            TryIncludeCom("{$langUri}shop", ['categorySlug' => FileSys::filenameSecurity($slug)]);
+            IsCatalogActive() ? TryIncludeCom("{$langUri}shop", ['categorySlug' => FileSys::filenameSecurity($slug)]) : IncludeCom('404');
         })->where(['slug' => '[a-z0-9_-]+']); // TextToUrl() оставляет и подчёркивания
         SimpleRouter::all("/{$langUri}shop/p/{product}", function ($product) use ($langUri) {
+            if (!IsCatalogActive()) {
+                IncludeCom('404');
+                return;
+            }
             TryIncludeCom("{$langUri}shop/product", ['productId' => intval($product), 'productSlug' => (string)substr($product, strlen((string)intval($product)) + 1)]);
         })->where(['product' => '[0-9]+(-[a-z0-9_-]*)?']);
         SimpleRouter::get("/{$langUri}sitemap.xml", fn() => IncludeCom('sitemap'));

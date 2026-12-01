@@ -123,7 +123,6 @@
     </script>
 </head>
 
-<h1 class="my-4">jQuery UI</h1>
 <p>
     Компонент <code>_dev/jqueryui</code> (jQuery UI 1.11.4 с русской локализацией календаря и темой <code>micron_theme.less</code>)
     подключён на всех страницах в <code>tpl/_common_head.php</code>, поэтому виджеты можно вызывать сразу.

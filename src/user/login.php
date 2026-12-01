@@ -1,6 +1,12 @@
 <?php
 
 // Вход без пароля: логин (по умолчанию это e-mail) → код из письма → вход
+// Шапку страницы рисует главный шаблон; на шаге с кодом её переопределяет user/_email_code
+Config('page_header', [
+    'title' => 'Вход',
+    'lead'  => 'Пароль не нужен — мы отправим на почту одноразовый код.',
+]);
+
 RememberAuthBackUrl();
 if (IS_USER_AUTH) {
     $backUrl = str_replace('&amp;', '&', urldecode((string)Get('back_url')));

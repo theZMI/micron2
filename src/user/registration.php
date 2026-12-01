@@ -1,5 +1,11 @@
 <?php
 
+// Регистрация: шапку и сетку страницы даёт главный шаблон
+Config('page_header', [
+    'title' => 'Регистрация',
+    'lead'  => 'Имя, почта и телефон — этого достаточно, пароль придумывать не нужно.',
+]);
+
 RememberAuthBackUrl();
 if (IS_USER_AUTH) {
     UrlRedirect::go(AuthRedirectUrl());

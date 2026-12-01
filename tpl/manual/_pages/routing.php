@@ -1,4 +1,3 @@
-<h1>Роутинг и middleware</h1>
 <p class="lead">Адрес запроса сопоставляется с компонентом в <code>core/init/router.php</code> (библиотека pecee/simple-router). Для обычных страниц ничего настраивать не нужно: <code>site.ru/a/b</code> подключает компонент <code>a/b</code>.</p>
 
 <h2>Стандартное правило</h2>

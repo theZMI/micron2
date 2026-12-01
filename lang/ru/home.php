@@ -1,7 +1,7 @@
 <?php
 
-$g_lang['m_title']       = 'Micron - php framework';
-$g_lang['m_description'] = '';
-$g_lang['m_keyWords']    = '';
+$g_lang['m_title']       = 'Micron — PHP-фреймворк с компонентной моделью';
+$g_lang['m_description'] = 'Micron — маленький PHP 8.2-фреймворк: страница это пара файлов — src с кодом и tpl с шаблоном, а роутинг, модели, база, админка, магазин и приём оплаты уже внутри.';
+$g_lang['m_keyWords']    = 'PHP фреймворк, HMVC, компонентная модель, Micron, PHP 8.2, MVC, CMS';
 
 $g_lang['Hello world'] = 'Привет мир (RU-версия)';
