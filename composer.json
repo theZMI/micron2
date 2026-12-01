@@ -1,6 +1,7 @@
 {
   "name": "micron/site",
   "description": "Micron site",
+  "license": "MIT",
   "require": {
     "php": ">=8.2",
     "ext-mbstring": "*",
