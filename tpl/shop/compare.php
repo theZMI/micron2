@@ -1,7 +1,6 @@
 <head><meta name="robots" content="noindex, follow"></head>
 <div class="shop-page">
     <div class="shop-head">
-        <h1 class="page-title">Сравнение</h1>
         <?php if ($products): ?>
             <span class="text-secondary"><?= count($products) ?> <?= Plural(count($products), 'товар', 'товара', 'товаров') ?></span>
         <?php endif ?>
@@ -10,7 +9,7 @@
         <div class="empty-state">
             <i class="bi bi-bar-chart"></i>
             <p>Добавьте товары в сравнение кнопкой <i class="bi bi-bar-chart"></i> в каталоге</p>
-            <a href="<?= SiteRoot('shop') ?>" class="btn btn-dark">В каталог</a>
+            <a href="<?= SiteRoot('shop') ?>" class="btn btn-primary btn-min-width">В каталог<i class="bi bi-chevron-right"></i></a>
         </div>
     <?php else: ?>
         <div class="shop-toolbar">
@@ -20,7 +19,7 @@
             </div>
             <form action="<?= SiteRoot('shop/compare') ?>" method="post" class="ms-auto">
                 <input type="hidden" name="a" value="clear">
-                <button type="submit" class="btn btn-light btn-sm">Очистить</button>
+                <button type="submit" class="btn btn-outline-secondary btn-sm">Очистить</button>
             </form>
         </div>
         <div class="compare-table-wrap">
@@ -40,7 +39,7 @@
                                 <form action="<?= SiteRoot('shop/cart') ?>" method="post" data-cart-form class="mt-2">
                                     <input type="hidden" name="a" value="add">
                                     <input type="hidden" name="product_id" value="<?= $product->id ?>">
-                                    <button type="submit" class="btn btn-dark btn-sm">В корзину</button>
+                                    <button type="submit" class="btn btn-primary btn-sm">В корзину</button>
                                 </form>
                             <?php else: ?>
                                 <div class="text-secondary small mt-2">Нет в наличии</div>

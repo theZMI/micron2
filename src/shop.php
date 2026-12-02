@@ -51,6 +51,13 @@ foreach ($categoryPath as $i => $row) {
 
 // SEO: заголовок, описание, canonical без фильтров и сортировки; страницы поиска и фильтров не индексируем
 $pageTitle            = $category ? $category->name : 'Каталог';
+
+// Шапка страницы: заголовок (каталог / категория / поиск) и сколько товаров нашлось
+Config('page_header', [
+    'title' => ($filter['q'] !== '' ? "Поиск: «{$filter['q']}»" . ($category ? " в «{$category->name}»" : '') : $pageTitle)
+        . ($filter['page'] > 1 ? ", страница {$filter['page']}" : ''),
+    'lead'  => $result['total'] . ' ' . Plural($result['total'], 'товар', 'товара', 'товаров'),
+]);
 $g_lang['m_title']    = ($filter['q'] !== '' ? "Поиск: {$filter['q']}" : $pageTitle) . ($filter['page'] > 1 ? ", страница {$filter['page']}" : '') . L('m_titlePostfix');
 if ($category && $category->description) {
     // Описание категории пришло из Post() уже экранированным: декодируем для длины, но в атрибут выводим снова экранированным

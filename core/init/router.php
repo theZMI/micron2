@@ -65,7 +65,13 @@ SimpleRouter::group(['middleware' => [
 SimpleRouter::group(['middleware' => [
     CommonMiddleware::class
 ]], function () {
-    SimpleRouter::all('/_crop_image', fn() => (IS_ADMIN_AUTH || IS_USER_AUTH) ? IncludeCom('_crop_image') : IncludeCom('403'));
+    // Не стрелочная функция: роутер выводит то, что вернул обработчик, а IncludeCom() возвращает число файлов («2» в конце окна)
+    SimpleRouter::all('/_crop_image', function () {
+        IncludeCom(IS_ADMIN_AUTH || IS_USER_AUTH ? '_crop_image' : '403');
+    });
+
+    // Центр уведомлений: JSON для панели в шапке (для гостя вернёт пусто)
+    SimpleRouter::all('/_notifications', fn() => IncludeCom('_notifications'));
 });
 
 foreach ($getLangs() as $lang => $langUri) {

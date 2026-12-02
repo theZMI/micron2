@@ -1,13 +1,9 @@
 <div class="shop-page">
-    <div class="shop-head">
-        <h1 class="page-title">Избранное</h1>
-        <?php if ($products): ?><span class="text-secondary"><?= count($products) ?> <?= Plural(count($products), 'товар', 'товара', 'товаров') ?></span><?php endif ?>
-    </div>
     <?php if (empty($products)): ?>
         <div class="empty-state">
             <i class="bi bi-heart"></i>
             <p>Здесь будут товары, которые вы отметите сердечком</p>
-            <a href="<?= SiteRoot('shop') ?>" class="btn btn-dark">В каталог</a>
+            <a href="<?= SiteRoot('shop') ?>" class="btn btn-primary btn-min-width">В каталог<i class="bi bi-chevron-right"></i></a>
         </div>
     <?php else: ?>
         <?php if (!IS_USER_AUTH): ?>

@@ -1,0 +1,407 @@
+// Переопределения Bootstrap под стиль сайта: кнопки, пагинация, offcanvas и шапка.
+// Подключается сразу после bootstrap и до стилей сайта — здесь только компоненты Bootstrap,
+// которым мы задаём свою форму. Свои классы (site-*, lp-*) живут в своих файлах.
+
+// ==================== Кнопки ====================
+// Единая форма кнопок сайта: пилюля, высота 54px, жирный текст, без тени
+// (акцентная, стеклянная и белая - ниже, для лендинга)
+html.site-sky .btn:not(.btn-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  height: 54px;
+  padding: 0 1.75rem;
+  // Цвет, толщину рамки и радиус оставляем Bootstrap-у: $btn-border-radius в _variables.scss,
+  // у .btn-outline-* рамка цветная, у остальных - в тон фону
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  background-image: none !important;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  .bi {
+    font-size: 1.05em;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    box-shadow: none;
+    text-decoration: none;
+  }
+}
+
+// Любая сплошная заливка Bootstrap заменяется стеклом: полупрозрачный фон, тонкая рамка в тон,
+// цвет текста - сам цвет варианта. Наведения и активное состояние - чуть плотнее.
+// Цвета вариантов берём из переменных Bootstrap/Site, поэтому обе темы работают без повторов.
+
+// Главная кнопка - как .btn-site-primary в itkd: акцентная заливка (#0066FF), белый текст,
+// тонкая светлая рамка и мягкое свечение под кнопкой. Это единственный сплошной вариант - главное действие.
+html.site-sky .btn.btn-primary {
+  --bs-btn-color: #FFF;
+  --bs-btn-bg: #0066FF;
+  --bs-btn-border-color: rgba(255, 255, 255, 0.16);
+  --bs-btn-hover-color: #FFF;
+  --bs-btn-hover-bg: #005CE6;
+  --bs-btn-hover-border-color: rgba(255, 255, 255, 0.28);
+  --bs-btn-active-color: #FFF;
+  --bs-btn-active-bg: #0052CC;
+  --bs-btn-active-border-color: rgba(255, 255, 255, 0.32);
+  --bs-btn-disabled-color: #FFF;
+  --bs-btn-disabled-bg: rgba(0, 102, 255, 0.55);
+  --bs-btn-disabled-border-color: transparent;
+  box-shadow: 0 14px 34px -12px rgba(0, 102, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: 0 18px 40px -14px rgba(0, 102, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+}
+
+// Нейтральные «стеклянные» кнопки: secondary и dark.
+// .btn-light оставлен как в Bootstrap (сплошной светлый): он нужен на цветных панелях,
+// где стекло не читается, например на синем блоке «Забирайте движок»
+html.site-sky .btn-secondary,
+html.site-sky .btn-dark {
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-bg: var(--lp-fill);
+  --bs-btn-border-color: var(--lp-card-border);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: var(--lp-fill-hover);
+  --bs-btn-hover-border-color: var(--lp-line);
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: color-mix(in srgb, var(--bs-emphasis-color) 14%, transparent);
+  --bs-btn-active-border-color: var(--lp-line);
+  --bs-btn-disabled-color: var(--lp-muted-strong);
+  --bs-btn-disabled-bg: var(--lp-fill);
+  --bs-btn-disabled-border-color: var(--lp-card-border);
+}
+
+// Цветные варианты (success, danger, warning, info): тонированное стекло
+@each $name, $color in (success: $success, danger: $danger, warning: $warning, info: $info) {
+  html.site-sky .btn-#{$name} {
+    --bs-btn-color: color-mix(in srgb, #{$color} 76%, var(--bs-body-color));
+    --bs-btn-bg: color-mix(in srgb, #{$color} 14%, transparent);
+    --bs-btn-border-color: color-mix(in srgb, #{$color} 40%, transparent);
+    --bs-btn-hover-color: color-mix(in srgb, #{$color} 84%, var(--bs-body-color));
+    --bs-btn-hover-bg: color-mix(in srgb, #{$color} 22%, transparent);
+    --bs-btn-hover-border-color: color-mix(in srgb, #{$color} 56%, transparent);
+    --bs-btn-active-color: color-mix(in srgb, #{$color} 88%, var(--bs-body-color));
+    --bs-btn-active-bg: color-mix(in srgb, #{$color} 28%, transparent);
+    --bs-btn-active-border-color: color-mix(in srgb, #{$color} 62%, transparent);
+  }
+}
+
+// Горизонтальные группы Bootstrap склеивает сам (.btn-group > .btn:not(:last-child) и т.п.),
+// теперь, когда базовый .btn не задаёт свой радиус. Отдельное правило нужно только вертикальной:
+// её внешние углы - скруглённый прямоугольник, иначе на кнопке 40px радиус 50rem даёт «купол».
+html.site-sky .btn-group-vertical > .btn:not(.btn-link):first-of-type {
+  border-top-left-radius: var(--bs-border-radius-xl);
+  border-top-right-radius: var(--bs-border-radius-xl);
+}
+
+html.site-sky .btn-group-vertical > .btn:not(.btn-link):last-of-type {
+  border-bottom-left-radius: var(--bs-border-radius-xl);
+  border-bottom-right-radius: var(--bs-border-radius-xl);
+}
+
+// Small - таблицы, фильтры, кнопки в строках. Large - главные действия
+html.site-sky .btn-sm:not(.btn-link) {
+  height: 40px;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+html.site-sky .btn-lg:not(.btn-link) {
+  height: 58px;
+  padding: 0 2rem;
+  font-size: 1.0625rem;
+}
+
+// Контурная кнопка при наведении и нажатии становится такой же, как сплошная того же цвета:
+// .btn-outline-success -> .btn-success, .btn-outline-primary -> .btn-primary и так далее.
+// .btn-outline-light не трогаем - в Bootstrap он и так наливается светлым, как .btn-light
+
+// Рамка при наведении и нажатии никогда не светлее, чем в покое: у контурной кнопки в покое
+// рамка - цвет самого варианта, значит и в hover/active она остаётся им же. Иначе в группе
+// выделенный пункт получал светлую рамку, а обычные - тёмную.
+html.site-sky .btn-outline-primary {
+  --bs-btn-hover-color: #FFF;
+  --bs-btn-hover-bg: #0066FF;
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-color: #FFF;
+  --bs-btn-active-bg: #0052CC;
+  --bs-btn-active-border-color: var(--bs-primary);
+}
+
+html.site-sky .btn-outline-secondary {
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: var(--lp-fill);
+  --bs-btn-hover-border-color: var(--bs-secondary);
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: color-mix(in srgb, var(--bs-emphasis-color) 14%, transparent);
+  --bs-btn-active-border-color: var(--bs-secondary);
+}
+
+html.site-sky .btn-outline-dark {
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: var(--lp-fill);
+  --bs-btn-hover-border-color: var(--bs-dark);
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: color-mix(in srgb, var(--bs-emphasis-color) 14%, transparent);
+  --bs-btn-active-border-color: var(--bs-dark);
+}
+
+@each $name, $color in (success: $success, danger: $danger, warning: $warning, info: $info) {
+  html.site-sky .btn-outline-#{$name} {
+    --bs-btn-hover-color: color-mix(in srgb, #{$color} 76%, var(--bs-body-color));
+    --bs-btn-hover-bg: color-mix(in srgb, #{$color} 14%, transparent);
+    --bs-btn-hover-border-color: #{$color};
+    --bs-btn-active-color: color-mix(in srgb, #{$color} 84%, var(--bs-body-color));
+    --bs-btn-active-bg: color-mix(in srgb, #{$color} 28%, transparent);
+    --bs-btn-active-border-color: #{$color};
+  }
+}
+
+// ==================== Поля в группе ====================
+// Поле и кнопка в .input-group - одна «пилюля». Достаточно подменить радиус у группы:
+// Bootstrap сам скруглит внешние углы и обнулит внутренние (.input-group > :not(:first-child) и т.п.)
+html.site-sky .input-group {
+  // Все размеры группы - из одной переменной Bootstrap: у .input-group-sm/-lg поля и кнопки
+  // берут радиус из соответствующих переменных, поэтому задаём все три
+  --bs-border-radius: var(--bs-border-radius-pill);
+  --bs-border-radius-sm: var(--bs-border-radius-pill);
+  --bs-border-radius-lg: var(--bs-border-radius-pill);
+}
+
+// ==================== Пункты меню и вкладки ====================
+// «Таблетка» с точкой снизу (стиль ITKD): при наведении стекло, у выбранного - акцентная заливка,
+// тонкая рамка и точка. Работает в шапке (.navbar-nav), в nav-tabs и nav-pills.
+html.site-sky .navbar-nav .nav-link,
+html.site-sky .nav-tabs .nav-link,
+html.site-sky .nav-pills .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: var(--bs-border-radius-pill);
+  color: var(--site-nav-color);
+  font-size: 1rem;
+  transition: color 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+
+  // Точка под пунктом
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.3rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--site-accent-bright);
+    opacity: 0;
+    transform: translate(-50%, 2px) scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bs-emphasis-color);
+    background-color: var(--site-nav-hover);
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &.active::after {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+
+  &.active {
+    color: var(--bs-emphasis-color);
+    background-color: var(--site-nav-active-bg);
+    box-shadow: inset 0 0 0 1px var(--site-nav-active-border);
+    font-weight: 700;
+  }
+}
+
+// Активный пункт: класс висит на li.nav-item (так размечает меню), поэтому отдельный селектор
+html.site-sky .navbar-nav .nav-item.active > .nav-link,
+html.site-sky .nav-tabs .nav-item.active > .nav-link,
+html.site-sky .nav-pills .nav-item.active > .nav-link {
+  color: var(--bs-emphasis-color);
+  background-color: var(--site-nav-active-bg);
+  box-shadow: inset 0 0 0 1px var(--site-nav-active-border);
+  font-weight: 700;
+
+  &::after {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+// В вертикальном меню на телефоне точка не нужна: выбранный пункт и так подсвечен
+@media (max-width: 991.98px) {
+  html.site-sky .navbar-nav .nav-link::after {
+    display: none;
+  }
+}
+
+// Вкладки: без линии снизу и квадратных кнопок Bootstrap - те же «таблетки»
+html.site-sky .nav-tabs,
+html.site-sky .nav-pills {
+  --bs-nav-tabs-border-width: 0;
+  --bs-nav-tabs-border-color: transparent;
+  --bs-nav-tabs-link-active-bg: transparent;
+  --bs-nav-tabs-link-active-border-color: transparent;
+  --bs-nav-pills-border-radius: var(--bs-border-radius-pill);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border-bottom: 0;
+}
+
+// ==================== Пагинация ====================
+// Круглые кнопки в стиле сайта: стеклянный фон, активная страница акцентом
+.pagination {
+  --bs-pagination-color: var(--bs-body-color);
+  --bs-pagination-bg: var(--lp-fill, var(--site-fill));
+  --bs-pagination-border-color: var(--lp-card-border, var(--site-line));
+  --bs-pagination-border-radius: var(--bs-border-radius-pill);
+  --bs-pagination-hover-color: var(--bs-emphasis-color);
+  --bs-pagination-hover-bg: var(--lp-fill-hover, var(--site-fill-hover));
+  --bs-pagination-hover-border-color: var(--lp-line, var(--site-line));
+  --bs-pagination-focus-color: var(--bs-emphasis-color);
+  --bs-pagination-focus-bg: var(--lp-fill-hover, var(--site-fill-hover));
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-active-color: var(--lp-accent-text, var(--bs-emphasis-color));
+  --bs-pagination-active-bg: var(--lp-accent-soft, var(--site-fill-hover));
+  --bs-pagination-active-border-color: transparent;
+  --bs-pagination-disabled-color: var(--bs-secondary-color);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-border-color: var(--lp-card-border, var(--site-line));
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 2.5rem 0 0;
+
+  .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0 0.6rem;
+    // В пагинации ссылки стоят с отступами, а не слипшейся группой: каждый элемент - своя пилюля
+    border-radius: var(--bs-border-radius-pill);
+    box-shadow: none;
+    font-size: 0.9375rem;
+    transition: color 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+  }
+
+  .page-item.active .page-link {
+    font-weight: 700;
+  }
+
+  .page-item.disabled .page-link {
+    opacity: 0.4;
+  }
+}
+
+// ==================== Offcanvas ====================
+.offcanvas {
+  // Панель выезжает справа: слева тонкая линия, отделяющая её от страницы.
+  // Толщину и цвет берём из переменных bootstrap - их использует .offcanvas-end, иначе его specificity перебивает border
+  --bs-offcanvas-border-width: 1px;
+  --bs-offcanvas-border-color: var(--site-line);
+  border: 0;
+
+  &-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--site-line);
+  }
+
+  &-title {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  // Заголовок и пункты начинаются на одной вертикали (24px от края)
+  &-body {
+    padding: 0.5rem 1.5rem 1.5rem;
+  }
+
+  &-menu-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+
+    a {
+      color: var(--bs-emphasis-color);
+      margin: 0 -0.5rem;
+      padding: 0.75rem 0.5rem;
+      border-radius: 0.6rem;
+
+      &:hover {
+        background: var(--site-fill);
+      }
+    }
+  }
+}
+
+// ==================== Шапка ====================
+// Прозрачная над страницей, при прокрутке - стекло как на iOS (класс menu-in-move ставит i/webpack/src/MainMenu.js)
+#navbarMainMenu {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: transparent !important;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+  // Тонкая линия под меню; на главной она появляется только когда шапка становится стеклом
+  border-bottom: 1px solid var(--site-line);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: backdrop-filter 0.6s ease, -webkit-backdrop-filter 0.6s ease, background-color 0.6s ease, box-shadow 0.6s ease, padding 0.22s ease;
+
+  &.menu-in-move,
+  &.menu-is-open {
+    background: var(--site-header-glass) !important;
+    border-bottom: 1px solid var(--site-line);
+    box-shadow: 0 2px 25px rgba(0, 0, 0, 0.08);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+  }
+
+  // Админка: шапка всегда со стеклом и линией снизу (там контент вплотную к шапке)
+  html:not(.site-sky) & {
+    background: var(--site-header-glass) !important;
+    border-bottom: 1px solid var(--site-line);
+  }
+}
+
+// Пока открыт поиск, шапка прозрачная и без линии: всей полосой (шапка + поле поиска) заведует .search-panel
+#navbarMainMenu.search-opened {
+  background: transparent !important;
+  border-bottom-color: transparent;
+}
+
+// На главной шапка прозрачная и лежит поверх первого экрана: линию там не рисуем
+body:has(.lp-hero) #navbarMainMenu:not(.menu-in-move):not(.menu-is-open):not(.search-opened) {
+  border-bottom-color: transparent;
+}

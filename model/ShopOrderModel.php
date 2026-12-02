@@ -611,5 +611,17 @@ class ShopOrderModel extends SiteModel implements IShopOrderModel
         } catch (Throwable $e) {
             ToLog("Shop order #{$this->id}: can't send email: " . $e->getMessage());
         }
+
+        // То же событие - в центр уведомлений (если заказ привязан к аккаунту).
+        // Другие источники (чаты, заявки) добавляют уведомления так же: AddUserNotice($user, [...])
+        if ($this->user_id) {
+            AddUserNotice((int)$this->user_id, [
+                'type'    => NotificationModel::TYPE_ORDER,
+                'title'   => $subject,
+                'message' => mb_substr(trim(strip_tags($customerHtml)), 0, 200),
+                'link'    => $orderLink,
+                'icon'    => 'bi-bag-check',
+            ]);
+        }
     }
 }

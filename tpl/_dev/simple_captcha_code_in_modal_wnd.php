@@ -12,7 +12,7 @@
                 </div>
             </div>
             <div class="modal-footer justify-content-center">
-                <button type="submit" data-bs-dismiss="modal" class="btn btn-primary btn-lg btn-min-width rounded-pill">Отправить<i class="ms-2 bi bi-arrow-right"></i></button>
+                <button type="submit" data-bs-dismiss="modal" class="btn btn-primary btn-lg btn-min-width rounded-pill">Отправить<i class="bi bi-chevron-right"></i></button>
             </div>
         </div>
     </div>

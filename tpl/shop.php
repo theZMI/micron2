@@ -4,10 +4,6 @@
 </head>
 <?php $openIds = array_column($categoryPath, 'id') ?>
 <div class="shop-page">
-    <div class="shop-head">
-        <h1 class="page-title"><?= $filter['q'] !== '' ? 'Поиск: «' . $filter['q'] . '»' . ($category ? ' в «' . $category->name . '»' : '') : $pageTitle ?></h1>
-        <span class="text-secondary"><?= $result['total'] ?> <?= Plural($result['total'], 'товар', 'товара', 'товаров') ?></span>
-    </div>
     <?php if ($isLayoutFix): ?>
         <p class="shop-search-note">Показаны результаты по запросу «<b><?= htmlspecialchars($result['search_query']) ?></b>»</p>
     <?php endif ?>
@@ -85,9 +81,9 @@
                     </div>
                 <?php endforeach ?>
                 <div class="d-flex gap-2 mt-2">
-                    <button type="submit" class="btn btn-dark btn-sm flex-grow-1">Показать</button>
+                    <button type="submit" class="btn btn-primary btn-sm flex-grow-1">Показать</button>
                     <?php if ($hasFilters): ?>
-                        <a href="<?= $baseUrl . ($filter['q'] !== '' ? '?q=' . urlencode(html_entity_decode($filter['q'])) : '') ?>" class="btn btn-light btn-sm">Сбросить</a>
+                        <a href="<?= $baseUrl . ($filter['q'] !== '' ? '?q=' . urlencode(html_entity_decode($filter['q'])) : '') ?>" class="btn btn-outline-secondary btn-sm">Сбросить</a>
                     <?php endif ?>
                 </div>
             </div>
@@ -95,7 +91,7 @@
 
         <div class="shop-main">
             <div class="shop-toolbar">
-                <button type="button" class="btn btn-light btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#shopFilters">
+                <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#shopFilters">
                     <i class="bi bi-sliders2 me-1"></i>Фильтры<?= $hasFilters ? ' •' : '' ?>
                 </button>
                 <select name="sort" form="shopFilters" class="form-select form-select-sm ms-auto" aria-label="Сортировка" data-catalog-sort>
@@ -109,7 +105,7 @@
                 <div class="empty-state">
                     <i class="bi bi-search"></i>
                     <p>Ничего не нашлось<?= $hasFilters || $filter['q'] !== '' ? '. Попробуйте изменить запрос или фильтры' : '' ?></p>
-                    <?php if ($hasFilters || $filter['q'] !== ''): ?><a href="<?= $baseUrl ?>" class="btn btn-dark"><?= $category ? 'Вся категория' : 'Весь каталог' ?></a><?php endif ?>
+                    <?php if ($hasFilters || $filter['q'] !== ''): ?><a href="<?= $baseUrl ?>" class="btn btn-primary"><?= $category ? 'Вся категория' : 'Весь каталог' ?></a><?php endif ?>
                 </div>
             <?php else: ?>
                 <div class="product-grid">

@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-6">
-        Округление числа числа до сотен
+        Округление числа до сотен
         [code=Php]
         echo RoundToN(12345678, 100);
         [/code]
@@ -21,7 +21,7 @@
     </div>
     <div class="col-6 pt-4">
         <?php
-        echo date("d-m-Y H:i:s", RoundToNMinutes(time(), 10));
+        echo FormatDate(RoundToNMinutes(time(), 10));
         ?>
     </div>
 </div>

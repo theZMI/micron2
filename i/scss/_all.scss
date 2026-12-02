@@ -7,8 +7,15 @@
 // Bootstrap 5 icons
 @import "@webpack/node_modules/bootstrap-icons/font/bootstrap-icons.css";
 
-// Тема (светлая/тёмная, небо, стекло, кнопки)
+// Переопределения Bootstrap под стиль сайта: кнопки, пагинация, offcanvas, шапка
+@import "@scss/bootstrap_overwrite";
+
+// Тема (светлая/тёмная, стекло, переменные сайта)
 @import "@scss/components/theme";
+
+// Всплывающие уведомления сайта (i/webpack/src/Notifications.js)
+@import "@scss/components/notifications";
+@import "@scss/components/notif_center";
 
 // Common site styles (html, body, overwrites and bonus classes)
 @import "@scss/components/common";
@@ -29,9 +36,10 @@
 @import "@scss/components/simple_captcha_code";
 @import "@scss/components/pin_code_block";
 @import "@scss/components/code_block";
+@import "@scss/components/lightbox";
+@import "@scss/components/tom_select";
 @import "@scss/status_page";
 @import "@scss/login_form";
-@import "@scss/registration_form";
 @import "@scss/email_code_form";
 @import "@scss/user_cabinet";
 @import "@scss/manager_cabinet";
@@ -56,7 +64,7 @@ ol.site-ol-list {
 
     &:before {
       content: counter(item);
-      background: rgb(108, 117, 125);
+      background: var(--bs-secondary);
       border-radius: 10px;
       color: #FFF;
       display: inline-block;
@@ -70,14 +78,14 @@ ol.site-ol-list {
   }
 }
 
-// Чтобы фон у input-а в котором нельзя менять значения был серым
+// Чтобы фон у input-а в котором нельзя менять значения был серым (как у disabled в Bootstrap, в обеих темах)
 .form-control[readonly] {
-  background: #EEE;
+  background-color: var(--bs-secondary-bg);
 }
 
 // Панель самого контента tab-а с рамкой и отступами
 .tab-bordered {
-  border: 1px solid $border-color;
+  border: 1px solid var(--bs-border-color);
   margin-top: -1px;
   padding: 10px 10px 10px;
   border-radius: 0 0 7px 7px;

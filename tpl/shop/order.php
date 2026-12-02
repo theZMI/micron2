@@ -1,6 +1,5 @@
 <?php $badges = [ShopOrderModel::STATUS_NEW => 'bg-warning text-dark', ShopOrderModel::STATUS_PAID => 'bg-success', ShopOrderModel::STATUS_DONE => 'bg-primary', ShopOrderModel::STATUS_CANCELED => 'bg-secondary'] ?>
-<div class="container my-4" style="max-width: 800px;">
-    <h1 class="mb-1">Заказ №<?= $order->id ?></h1>
+<div class="shop-page order-page" style="max-width: 800px;">
     <div class="mb-4">
         <span class="badge <?= $badges[$order->status] ?? 'bg-secondary' ?>"><?= $order->statusName() ?></span>
         <span class="text-muted ms-2"><?= date('d.m.Y H:i', $order->create_time) ?></span>

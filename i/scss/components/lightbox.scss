@@ -1,0 +1,76 @@
+// Модальное окно и галерея (i/webpack/src/Lightbox.js). Цвета - только через --bs-*: окно само берёт светлую/тёмную тему
+.lightbox-modal {
+  .modal-title {
+    min-width: 0;
+
+    &.is-empty {
+      visibility: hidden;
+    }
+  }
+
+  .lightbox-counter {
+    margin-left: .5rem;
+    font-size: .875rem;
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+    white-space: nowrap;
+  }
+
+  .lightbox-loading {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 0;
+  }
+
+  // Картинка целиком помещается в окно по высоте
+  .lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 10rem);
+    max-height: calc(100dvh - 10rem);
+    margin: 0 auto;
+    border-radius: var(--bs-border-radius);
+    object-fit: contain;
+  }
+}
+
+// Окно с картинкой/видео: без лишних отступов вокруг
+.lightbox-modal-media .modal-body {
+  padding: .75rem;
+}
+
+.lightbox-carousel {
+  .carousel-item {
+    min-height: 12rem;
+  }
+
+  // Стрелки - круглые кнопки цвета фона: видны и на светлой, и на тёмной картинке, в любой теме
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 4.5rem;
+    opacity: 1;
+  }
+
+  .lightbox-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: rgba(var(--bs-body-bg-rgb), .8);
+    color: var(--bs-emphasis-color);
+    font-size: 1.25rem;
+    box-shadow: var(--bs-box-shadow-sm);
+    opacity: .75;
+    transition: opacity .15s ease, transform .15s ease;
+  }
+
+  .carousel-control-prev:hover .lightbox-control,
+  .carousel-control-next:hover .lightbox-control,
+  .carousel-control-prev:focus-visible .lightbox-control,
+  .carousel-control-next:focus-visible .lightbox-control {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}

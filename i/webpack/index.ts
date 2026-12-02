@@ -5,21 +5,24 @@
 import "@scss/_all";
 import * as bootstrap from "bootstrap";
 import $ from "jquery";
-import "@webpack/src/jQueryCompat"; // Удалённые в jQuery 4 $.isArray, $.trim и т.п. - для старых плагинов, до их подключения
 import "jquery-form"; // Plugin ajaxForm, ajaxSubmit
 import "@scss/_dev/_ajax_upload"; // Styles for _ajax_upload.php
 import "@scss/_dev/_crop_image"; // Styles for _crop_image.php
 import { apply as viewportExtraApply } from "viewport-extra"; // Минимальная ширина страницы на узких экранах (масштабирует вниз)
-import "magicsuggest-alpine/magicsuggest";
-import "magicsuggest-alpine/magicsuggest.css";
-import "@scss/components/magicsuggest.scss";
+import Lightbox from "@webpack/src/Lightbox"; // Модальное окно и галерея: ссылки с data-toggle="lightbox"
+import ImageCrop from "@webpack/src/ImageCrop"; // Обрезка картинки в окне _crop_image (Cropper.js грузится по требованию)
+import TomSelect from "@webpack/src/TomSelectInit"; // Select с поиском и множественным выбором
 import "@webpack/src/MainMenuInit";
 import "@webpack/src/shop";
+import Notifications from "@webpack/src/Notifications";
+import NotificationCenter from "@webpack/src/NotificationCenter";
+import InfiniteScroll from "@webpack/src/InfiniteScroll";
 import "@webpack/src/IMaskInit";
 import "@webpack/src/CodeHighlightInit"; // Подсветка блоков кода (highlight.js грузится отдельно, только где есть код)
+import "@webpack/src/HtmlEditorInit"; // Визуальный HTML-редактор _dev/html_editor (Jodit грузится отдельно, только где есть редактор)
 import "@ts/helpers/pwdShower";
 import { trClick } from "@ts/helpers/trClick";
-import { createApp } from "vue/dist/vue.esm-bundler";
+import * as Vue from "vue"; // Сборка с компилятором шаблонов (alias vue$ в webpack.config.js)
 import { UserModel } from "@ts/models/UserModel";
 import { updateNetworkStatus } from "@ts/components/network_status";
 import pinCodeForm from "@webpack/src/pinCodeForm";
@@ -28,10 +31,20 @@ import pinCodeForm from "@webpack/src/pinCodeForm";
 viewportExtraApply([{ content: { minimumWidth: 400 } }]);
 
 window.bootstrap = bootstrap;
-window.Vue = { createApp };
+window.Lightbox = Lightbox; // Lightbox.open({url, title}), Lightbox.close()
+window.ImageCrop = ImageCrop;
+window.TomSelect = TomSelect; // new TomSelect('#id', {...}), TomSelect.initAll(контейнер)
+window.Notifications = Notifications; // Уведомления сайта: Notifications.success(...), .error(...), .show({...})
+window.Vue = Vue; // Весь API Vue 3: Vue.createApp, Vue.ref, Vue.reactive, Vue.computed, Vue.watch, Vue.nextTick...
 window.UserModel = UserModel;
 window.trClick = trClick;
 window.updateNetworkStatus = updateNetworkStatus; // Индикатор сети (компонент _dev/network_status), вызывается из _dev/pwa
 window.pinCodeForm = pinCodeForm; // Vue-mixin для компонента _dev/pin_code_block
+
+// Центр уведомлений: колокольчик в шапке (если пользователь вошёл)
+document.addEventListener('DOMContentLoaded', () => {
+    new NotificationCenter(); // Центр уведомлений
+    InfiniteScroll.init(); // Бесконечная прокрутка каталога (если JS работает)
+});
 
 $.webpackCompitedAt = parseInt(Date.now() / 1000);

@@ -1,0 +1,169 @@
+// Всплывающие уведомления (i/webpack/src/Notifications.js).
+// Магазин, чаты и прочие модули зовут window.Notifications.*, контейнер создаётся сам.
+// Цвета — токены --lp-* (i/scss/home_page.scss), поэтому работают обе темы.
+
+.notifications {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+
+  @media (max-width: 575.98px) {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+}
+
+.notice {
+  --notice-accent: var(--lp-accent-text);
+
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding: 0.85rem 0.9rem 0.9rem;
+  border: 1px solid var(--lp-card-border);
+  border-left: 3px solid var(--notice-accent);
+  border-radius: 16px;
+  background: var(--bs-body-bg);
+  box-shadow: 0 18px 44px -20px rgba(0, 0, 0, 0.55);
+  color: var(--bs-body-color);
+  pointer-events: auto;
+  animation: notice-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  &--success { --notice-accent: #2BA84A; }
+  &--error   { --notice-accent: #E5484D; }
+  &--warning { --notice-accent: #F2A100; }
+  &--info    { --notice-accent: #0066FF; }
+
+  &--leaving {
+    animation: notice-out 0.22s ease forwards;
+  }
+}
+
+.notice-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--notice-accent) 16%, transparent);
+  color: var(--notice-accent);
+  font-size: 1.05rem;
+}
+
+.notice-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.notice-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.notice-text {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  // В магазине в текст подставляются ссылки
+  a {
+    color: var(--bs-emphasis-color);
+    font-weight: 600;
+  }
+}
+
+.notice-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+  color: var(--notice-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+
+  .bi {
+    transition: transform 0.2s ease;
+  }
+
+  &:hover .bi {
+    transform: translateX(3px);
+  }
+}
+
+.notice-close {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: -0.2rem -0.2rem 0 0;
+  padding: 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--bs-secondary-color);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--bs-emphasis-color);
+  }
+}
+
+// Полоска таймера: пока она едет, плашка висит; наведение мыши ставит её на паузу
+.notice-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--notice-accent);
+  transform-origin: left;
+  animation: notice-progress var(--notice-timeout, 5000ms) linear forwards;
+}
+
+.notice:hover .notice-progress {
+  animation-play-state: paused;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+@keyframes notice-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes notice-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice,
+  .notice--leaving {
+    animation: none;
+  }
+
+  .notice-progress {
+    display: none;
+  }
+}

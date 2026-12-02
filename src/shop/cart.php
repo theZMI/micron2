@@ -1,5 +1,8 @@
 <?php
 
+// Шапку страницы рисует главный шаблон
+Config('page_header', ['title' => 'Корзина']);
+
 // Действия с корзиной (POST a=add|set|remove|clear|promo|promo_remove) и её показ.
 // add: product_id, quantity, addons[] (доп. услуги); set: quantity[ключ строки]; remove: key (ключ строки, см. ShopCart::lineKey)
 $action = (string)Post('a', '');

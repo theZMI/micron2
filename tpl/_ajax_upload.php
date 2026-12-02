@@ -1,5 +1,4 @@
 <head>
-    <?php IncludeCom('_dev/jcrop') ?>
     <script type="text/javascript">
         $(function () {
             const form_<?= $uplName?> = $('#i-upl-form-<?= $uplName?>');
@@ -59,7 +58,7 @@
                         <?php if ($isImageUpload):?>
                         $('#i-ajax-form-<?= $uplName?>-button-image-edit').show();
                         const urlStart = $('#i-ajax-form-<?= $uplName?>-button-image-edit').find('a').data('start-url');
-                        const url = "/_crop_image?field=<?= $uplName?>&has_thumbs=<?= intval($hasThumbs)?>&thumbs=<?= $thumbs?>&def_w=<?= $defWidth?>&def_h=<?= $defHeight?>&uri=" + urlStart + json.fileName + '&ekkoLightboxFixer=1';
+                        const url = "/_crop_image?field=<?= $uplName?>&has_thumbs=<?= intval($hasThumbs)?>&thumbs=<?= $thumbs?>&def_w=<?= $defWidth?>&def_h=<?= $defHeight?>&uri=" + encodeURIComponent(urlStart + json.fileName);
                         $('#i-ajax-form-<?= $uplName?>-button-image-edit').find('a').attr('href', url);
                         <?php endif;?>
                         $('#i-ajax-form-<?= $uplName?>-button-image-delete').show();
@@ -97,7 +96,7 @@
         </div>
         <?php if ($isImageUpload): ?>
             <div class="col-2 col-md-1 text-center" id="i-ajax-form-<?= $uplName ?>-button-image-edit" style="display: none;">
-                <a href="#" data-start-url="<?= $uplURL ?>" class="btn btn-link btn-sm ajax-upload-form-button" title="Обрезать изображение" data-toggle="lightbox" data-on-close="" data-title="Обрезать изображение"><i class="bi bi-crop"></i></a>
+                <a href="#" data-start-url="<?= $uplURL ?>" class="btn btn-link btn-sm ajax-upload-form-button" title="Обрезать изображение" data-toggle="lightbox" data-type="ajax" data-size="lg" data-title="Обрезать изображение"><i class="bi bi-crop"></i></a>
             </div>
         <?php endif ?>
         <div class="col-2 col-md-1 text-center" id="i-ajax-form-<?= $uplName ?>-button-image-delete" style="display: none;">

@@ -1,25 +1,28 @@
+// Плотная таблица (админка, _dev/xl_table): мелкий шрифт, узкие отступы, светлая подложка.
+// Цвета - из переменных Bootstrap, поэтому таблица читается и в тёмной теме
 .table-extra-condensed {
   font-size: 13px;
   margin-bottom: 0;
-  border: 1px solid #F5F5F5;
+  border: 1px solid var(--bs-border-color);
   border-collapse: collapse;
 
   &-wrapper {
     padding: 3px;
-    background: #F5F5F5;
-    border-radius: 5px;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius-sm);
     display: flex;
   }
 
   th {
-    background: #F5F5F5;
+    background: var(--bs-tertiary-bg);
     white-space: nowrap;
   }
 
   th, td {
     vertical-align: middle;
     padding: 2px 3px;
-    border: 1px solid #F5F5F5;
+    border: 1px solid var(--bs-border-color);
   }
 
   &-filters {

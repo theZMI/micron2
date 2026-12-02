@@ -4,8 +4,10 @@
 <dl class="manual-defs">
     <dt><code>i/scss/_variables.scss</code></dt>
     <dd>Цвета, шрифты, скругления и прочие переменные Bootstrap - для светлой (<code>$body-bg</code>, <code>$body-color</code>) и тёмной темы (<code>$body-bg-dark</code>, <code>$body-color-dark</code>). Поменяйте <code>$primary</code> или шрифт - и изменится весь сайт.</dd>
+    <dt><code>i/scss/bootstrap_overwrite.scss</code></dt>
+    <dd>Переопределения Bootstrap под стиль сайта: кнопки (<code>.btn</code> - пилюля 54px, <code>.btn-sm</code>/<code>.btn-lg</code>; все заливки Bootstrap переведены в стекло), пагинация, offcanvas и шапка. Подключается сразу после Bootstrap, поэтому менять вид этих компонентов нужно здесь, а не в шаблонах.</dd>
     <dt><code>i/scss/components/theme.scss</code></dt>
-    <dd>CSS-переменные сайта для обеих тем (<code>--site-panel</code>, <code>--site-line</code>, <code>--site-fill</code>...), «стеклянные» панели, кнопки-пилюли, анимация ссылок, переключатель темы.</dd>
+    <dd>CSS-переменные сайта для обеих тем (<code>--site-panel</code>, <code>--site-line</code>, <code>--site-fill</code>...), «стеклянные» панели, анимация ссылок, переключатель темы.</dd>
     <dt><code>i/scss/_all.scss</code></dt>
     <dd>Список всех подключаемых стилей.</dd>
     <dt><code>i/scss/components/*</code>, <code>i/scss/*.scss</code></dt>
@@ -65,12 +67,12 @@
 <?= DocCode(<<<'CODE'
     <h1 class="page-title">Каталог</h1>  <!-- Крупный узкий заголовок страницы -->
 
-    <a href="#" class="btn btn-dark">Главная кнопка<i class="bi bi-chevron-right"></i></a> <!-- Инверсия темы -->
-    <a href="#" class="btn btn-light">Второстепенная</a>  <!-- Полупрозрачная -->
-    <a href="#" class="btn btn-outline-dark">С рамкой</a>
+    <a href="#" class="btn btn-primary">Главная кнопка<i class="bi bi-chevron-right"></i></a> <!-- Стекло в акценте -->
+    <a href="#" class="btn btn-outline-secondary">Второстепенная</a>  <!-- Прозрачная, с рамкой -->
+    <a href="#" class="btn btn-dark">Тёмная</a>  <!-- Тоже стекло -->
     CODE) ?>
 <p>Кнопкам в ряд удобно задавать одинаковую минимальную ширину: <code>.btn-min-width</code> (11.5rem) или <code>.btn-min-width-lg</code> (15rem, для крупных кнопок). У таких кнопок стрелка при наведении выезжает в свободное место справа и не меняет ширину кнопки.</p>
-<p>Все кнопки - «пилюли» (полностью скруглённые). Главная кнопка тёмная в светлой теме и белая в тёмной. Иконка <code>bi-chevron-right</code> в кнопке выезжает при наведении.</p>
+<p>Все кнопки - «пилюли» (полностью скруглённые). Варианты - стандартные для Bootstrap, но там, где Bootstrap заливает кнопку сплошным цветом, у нас стекло: полупрозрачный фон в тон варианта и тонкая рамка. <code>.btn-primary</code> - сплошной акцент (<code>#0066FF</code>) с белым текстом и свечением, как <code>.btn-site-primary</code> в ITKD; остальные заливки - стекло в тон варианта, <code>.btn-outline-*</code> - прозрачные с рамкой, при наведении заливаются как одноимённая сплошная кнопка. Своих «лендинговых» классов кнопок нет: главная и внутренние страницы пользуются одними и теми же <code>.btn-*</code>. Иконка <code>bi-chevron-right</code> в кнопке выезжает при наведении.</p>
 
 <h2>Главный шаблон</h2>
 <dl class="manual-defs">

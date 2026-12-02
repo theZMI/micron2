@@ -15,33 +15,18 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarMainMenuContent">
             <?php IncludeCom('_dev/menu/sub_menu', ['menu' => $menu, 'css' => 'me-auto menu-left-part']) ?>
-            <?php if ($incSearch): ?>
-                <form class="d-none search-panel" action="<?= $searchUrl ?>" method="get" role="search"<?= !empty($searchSuggestUrl) ? ' data-search-suggest="' . $searchSuggestUrl . '"' : '' ?>>
-                    <div class="d-block d-lg-none mt-5"></div>
-                    <div class="input-group">
-                        <input type="search" name="q" class="form-control" placeholder="Что хотите найти?" value="<?= Get('q', '') ?>" aria-label="Поиск" autocomplete="off"/>
-                        <span class="input-group-text search-panel-button-toggle rounded-pill"><i class="bi bi-x-lg"></i></span>
-                    </div>
-                    <div class="d-block d-lg-none mt-5"></div>
-                </form>
-            <?php endif ?>
-            <?php IncludeCom('_dev/menu/sub_menu', ['menu' => $rightMenu, 'css' => 'navbar-nav-right mr-auto menu-right-part']) ?>
+            <?php IncludeCom('_dev/menu/sub_menu', ['menu' => $rightMenu, 'css' => 'navbar-nav-right menu-right-part']) ?>
             <?php if (!empty($afterRight)): ?>
                 <div class="navbar-after-right d-none d-lg-flex align-items-center"><?= $afterRight ?></div>
             <?php endif ?>
         </div>
     </div>
+
 </nav>
 
 <?php // Полноэкранное меню для телефона: крупные пункты с номерами, как на itkd.
 // Живёт вне .navbar: у шапки backdrop-filter, а он ломает fixed-потомков ?>
 <div id="siteMobileMenu" class="site-mobile-menu d-lg-none" hidden>
-    <?php if ($incSearch): ?>
-        <form class="site-mobile-menu-search" action="<?= $searchUrl ?>" method="get" role="search">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <input type="search" name="q" class="form-control" placeholder="Поиск по каталогу" aria-label="Поиск" autocomplete="off" value="<?= Get('q', '') ?>"/>
-        </form>
-    <?php endif ?>
 
     <nav class="site-mobile-menu-nav" aria-label="Меню сайта">
         <?php $menuNum = 0; ?>
@@ -57,7 +42,11 @@
     // Иконки справа (поиск, избранное, корзина, кабинет) - строками внизу.
     // Пункт «Поиск» из меню пропускаем: в этом меню есть настоящее поле поиска
     $mobileActions = array_filter($rightMenu, function ($item) {
-        return !str_starts_with((string)($item['link'] ?? ''), 'javascript:') && !str_contains((string)($item['css'] ?? ''), 'd-none');
+        // «javascript:»-пункты (поиск, колокольчик) пропускаем, кроме колокольчика - он открывает панель
+        $isNotifyToggle = str_contains((string)($item['html'] ?? ''), 'data-notif-toggle');
+
+        return ($isNotifyToggle || !str_starts_with((string)($item['link'] ?? ''), 'javascript:'))
+            && !str_contains((string)($item['css'] ?? ''), 'd-none');
     });
     ?>
     <?php if ($mobileActions): ?>

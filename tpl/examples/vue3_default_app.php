@@ -1,4 +1,4 @@
-<p>In this template we add special loader which shown while vue application don't applied to #page-app</p>
+<p>Пока Vue-приложение не смонтировано в <code>#page-app</code>, шаблон <code>_dev/page_vue3_app_template</code> показывает загрузчик.</p>
 <?php ob_start() ?>
     <div style="padding: 30px; border-radius: 10px; background: #EEE; color: #000;">
         {{ content }}

@@ -13,7 +13,7 @@
         </div>
         <div class="text-center">
             <button type="submit" class="btn btn-primary btn-lg btn-min-width rounded-pill">
-                Войти<i class="ms-2 bi bi-arrow-right"></i>
+                Войти<i class="bi bi-chevron-right"></i>
             </button>
         </div>
     </form>

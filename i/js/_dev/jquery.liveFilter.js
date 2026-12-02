@@ -29,9 +29,7 @@
 
 			$(filterEl).show();
 			var filterGroupName = $(inputEl).data('searchers-group') || 'g_searchers';
-			console.log('filterGroupName=', filterGroupName, $(inputEl).val());
 			var searchers = window[filterGroupName];
-			console.log('searchers=', searchers);
 			if (searchers) {
 				for (var inputNum in searchers) {
 					var inputVal = searchers[inputNum];

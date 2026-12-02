@@ -16,6 +16,34 @@
 </dl>
 <p>Проверить каждый канал можно в админке: «Для техников → Отправить тестовое письмо» и соседние пункты (<code>/_admin/tests/*</code>).</p>
 
+<h3>Плашки на сайте (in-app)</h3>
+<p>Помимо писем и SMS есть общий модуль всплывающих уведомлений — <code>i/webpack/src/Notifications.js</code>. Он не привязан к магазину: зовите его откуда угодно (чаты, заявки, фоновые задачи), контейнер на странице уже есть.</p>
+<?= DocCode(<<<'CODE'
+    Notifications.success('Добавлено в корзину', {action: {text: 'Оформить', href: '/shop/cart'}});
+    Notifications.error('Товара не хватает на складе');
+    Notifications.show({title: 'Новое сообщение', message: 'Привет! Как дела?', type: 'info', sticky: true});
+    CODE, 'js') ?>
+<p>Типы: <code>success</code>, <code>error</code>, <code>warning</code>, <code>info</code>. <code>timeout</code> — сколько миллисекунд висит плашка, <code>sticky: true</code> — не закрывать сама. Полоска внизу показывает остаток времени и останавливается при наведении, крестик закрывает. Одновременно видно не больше четырёх, стили — <code>i/scss/components/notifications.scss</code>.</p>
+
+<h3>Центр уведомлений (колокольчик в шапке)</h3>
+<p>Плашки — для «здесь и сейчас», а всё, что должно сохраниться, складывается в таблицу <code>notifications</code> через модель <code>NotificationModel</code>. Вошедшему пользователю в шапке виден колокольчик со счётчиком и панелью: непрочитанные подсвечены точкой, есть «Прочитать все», опрос раз в минуту.</p>
+<?= DocCode(<<<'CODE'
+    // Из магазина, чата, заявок — источник не важен
+    AddUserNotice($g_user, [
+        'type'    => 'chat',                       // system | order | chat — на иконку и логику не влияет
+        'title'   => 'Новое сообщение',
+        'message' => 'Привет! Как дела?',
+        'link'    => SiteRoot('chat/12'),
+        'icon'    => 'bi-chat-dots',
+    ]);
+    CODE, 'php') ?>
+<ul>
+    <li>API: <code>GET /_notifications</code> — список и число непрочитанных, <code>POST a=read_all</code> / <code>a=read&id=N</code> — отметить прочитанным (маршрут в <code>core/init/router.php</code>, компонент — <code>src/_notifications.php</code>).</li>
+    <li>Панель: <code>i/webpack/src/NotificationCenter.js</code>, стили — <code>i/scss/components/notif_center.scss</code>, разметка — <code>tpl/_main_tpl/menu.php</code>.</li>
+    <li>Заказы уже подключены: <code>ShopOrderModel::notify()</code> дублирует письмо покупателя в центр.</li>
+    <li>В <code>DEBUG_MODE</code> можно создать демо-уведомление: POST <code>a=demo</code> на <code>/_notifications</code>.</li>
+</ul>
+
 <h2>Задачи по расписанию (cron)</h2>
 <p>Задачи - обычные компоненты в <code>src/_cron</code>. Открыть их может админ или сервер по ключу <code>CRON_SECRET</code> (параметр <code>key</code> или заголовок <code>X-Cron-Key</code>):</p>
 <?= DocCode(<<<'CODE'
@@ -50,6 +78,35 @@
     <li><code>CreateQrCode($text [, $pathToSave])</code> - картинка QR-кода: вернёт PNG-данные или сохранит в файл (для отдачи снаружи предусмотрена папка <code>tmp/qrcodes</code>).</li>
     <li><code>GetLocationByIP()</code>, <code>GetCountries()</code>, <code>GetCoordinatesByAddress()</code> - геолокация (при <code>ENV=local</code> - тестовые данные).</li>
 </ul>
+
+<h2 id="upload-crop">Загрузка картинок с обрезкой</h2>
+<p>Компонент <code>_ajax_upload</code> - поле выбора файла, которое сразу загружает файл по AJAX (<code>Uploader</code>, настройки - <code>core/config/uploader*.php</code>) и показывает прогресс. Имя готового файла попадает в скрытое поле <code>&lt;имя&gt;_rdy_name</code>. Для картинки после загрузки открывается окно обрезки <code>/_crop_image</code>.</p>
+<?= DocCode(<<<'CODE'
+    <?php
+    ob_start();
+    IncludeCom('_ajax_upload', [
+        'uplName'       => 'photo',                          // Имя поля
+        'uplConf'       => Config(['uploader', 'examples']), // Папка, типы, размер, превью (thumbs)
+        'isImageUpload' => true,                             // Картинка: после загрузки - окно обрезки
+        'defWidth'      => 640,                              // Пропорции рамки обрезки (640:480 = 4:3);
+        'defHeight'     => 480,                              // без них рамка свободная
+    ]);
+    $uploadForm = ob_get_clean(); // Это отдельная <form> - выводите её вне своей формы
+    CODE, 'php', 'src/examples/ajax_upload.php') ?>
+<?= DocCode(<<<'CODE'
+    <form method="post">
+        <input type="hidden" name="photo_rdy_name" value="">
+        <!-- После обрезки получит src нового превью 640x480 -->
+        <img src="<?= Root('i/image/def_img_bg.png') ?>" class="is-photo-640x480-preview" alt="">
+    </form>
+    <?= $uploadForm ?>
+    CODE, 'php', 'tpl/examples/ajax_upload.php') ?>
+<ul>
+    <li><b>Окно обрезки</b> - <code>tpl/_crop_image.php</code> открывается через Lightbox, рамку двигает <a href="https://github.com/fengyuanchen/cropperjs" target="_blank" rel="noopener">Cropper.js 2</a> (<code>i/webpack/src/ImageCrop.js</code>). Сам Cropper.js - отдельный файл <code>dist/cropper.js</code> (около 50 КБ), он загружается только при открытии окна. Рамка не выходит за картинку и прижимается к её краям, пропорции - из <code>defWidth</code>/<code>defHeight</code>. Цвета рамки - <code>--bs-primary</code>, фон - <code>--bs-secondary-bg</code>, поэтому окно работает в обеих темах.</li>
+    <li><b>Сервер</b> - <code>src/_crop_image.php</code> получает <code>x</code>, <code>y</code>, <code>w</code>, <code>h</code> в пикселях исходной картинки, не даёт выйти за её края, режет файл (WideImage) и пересоздаёт превью из параметра <code>thumbs</code>. Обрезать можно только картинки из <code>upl/</code>: пользователю - только те, что он сам загрузил в этой сессии, админу - любые; маршрут открыт только вошедшим (<code>core/init/router.php</code>).</li>
+    <li><b>После обрезки</b> картинки на странице с классами <code>.is-&lt;поле&gt;-&lt;w&gt;x&lt;h&gt;-preview</code> (превью нужного размера) и <code>.is-&lt;поле&gt;-preview</code> (сама картинка) получают новый <code>src</code>, окно закрывается, на <code>document</code> приходит событие <code>micron:image-cropped</code> (<code>event.detail</code>: <code>field</code>, <code>crop</code> - координаты, <code>previews</code>). Так админка магазина сама добавляет обрезанную картинку к товару.</li>
+</ul>
+<p>Раньше обрезкой занимался Jcrop 0.9.12 (2013 год). Перенос в проект: замените <code>src/_crop_image.php</code>, <code>tpl/_crop_image.php</code>, <code>tpl/_ajax_upload.php</code>, <code>i/scss/_dev/_crop_image.scss</code> и маршрут <code>/_crop_image</code> в <code>core/init/router.php</code>, добавьте <code>ImageCrop.js</code> в сборку (<code>npm install cropperjs</code>), удалите <code>tpl/_dev/jcrop.php</code>, <code>i/js/_dev/jcrop/</code>, <code>i/css/_dev/jcrop/</code> и <code>IncludeCom('_dev/jcrop')</code> из <code>tpl/_common_head.php</code>. Сервер теперь ждёт координаты в пикселях исходной картинки (поле <code>visible_w</code> больше не нужно). Пример - <a href="<?= SiteRoot('examples/ajax_upload') ?>">/examples/ajax_upload</a>.</p>
 
 <h2>Обслуживание сайта</h2>
 <ul>

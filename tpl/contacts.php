@@ -9,19 +9,11 @@
                 <h2><?= $contact['title'] ?></h2>
                 <p class="ct-value"><a href="<?= $contact['link'] ?>"<?= !empty($contact['external']) ? ' target="_blank" rel="noopener"' : '' ?>><?= $contact['value'] ?></a></p>
                 <p class="ct-hint"><?= $contact['hint'] ?></p>
-                <a class="lp-btn <?= !empty($contact['accent']) ? 'lp-btn-accent' : 'lp-btn-glass' ?> ct-btn"
+                <a class="btn <?= !empty($contact['accent']) ? 'btn-primary' : 'btn-outline-secondary' ?> ct-btn"
                    href="<?= $contact['link'] ?>"<?= !empty($contact['external']) ? ' target="_blank" rel="noopener"' : '' ?>>
                     <?= $contact['button'] ?> <i class="bi bi-arrow-right"></i>
                 </a>
             </article>
         <?php endforeach ?>
-    </div>
-
-    <div class="lp-note ct-note" data-reveal>
-        <i class="bi bi-code-slash"></i>
-        <p>
-            <strong>Это заготовка.</strong> Контакты живут в <code>lang/ru/_autoload/contacts.php</code>
-            (телефон и почта) и в <code>src/contacts.php</code> (карточки) — замените на свои.
-        </p>
     </div>
 </div>

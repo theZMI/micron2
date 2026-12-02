@@ -992,16 +992,16 @@
         },
         {
             "name": "phpmailer/phpmailer",
-            "version": "v7.2.0",
+            "version": "v7.3.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPMailer/PHPMailer.git",
-                "reference": "f5eb50148734d03bbbb81825c722c1889636d51a"
+                "reference": "d99b27ac13b658d8e3639b112f9153d57a57a552"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/f5eb50148734d03bbbb81825c722c1889636d51a",
-                "reference": "f5eb50148734d03bbbb81825c722c1889636d51a",
+                "url": "https://api.github.com/repos/PHPMailer/PHPMailer/zipball/d99b27ac13b658d8e3639b112f9153d57a57a552",
+                "reference": "d99b27ac13b658d8e3639b112f9153d57a57a552",
                 "shasum": ""
             },
             "require": {
@@ -1012,7 +1012,7 @@
             },
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
-                "doctrine/annotations": "^1.2.6 || ^1.13.3",
+                "doctrine/annotations": "^1.2.6",
                 "php-parallel-lint/php-console-highlighter": "^1.0.0",
                 "php-parallel-lint/php-parallel-lint": "^1.3.2",
                 "phpcompatibility/php-compatibility": "^10.0.0@dev",
@@ -1025,8 +1025,8 @@
                 "ext-imap": "Needed to support advanced email address parsing according to RFC822",
                 "ext-mbstring": "Needed to send email in multibyte encoding charset or decode encoded addresses",
                 "ext-openssl": "Needed for secure SMTP sending and DKIM signing",
-                "greew/oauth2-azure-provider": "Needed for Microsoft Azure XOAUTH2 authentication",
                 "hayageek/oauth2-yahoo": "Needed for Yahoo XOAUTH2 authentication",
+                "ipwsystems/oauth2-entraid-provider": "Needed for Microsoft Azure (Entra ID) XOAUTH2 authentication",
                 "league/oauth2-google": "Needed for Google XOAUTH2 authentication",
                 "psr/log": "For optional PSR-3 debug logging",
                 "symfony/polyfill-mbstring": "To support UTF-8 if the Mbstring PHP extension is not enabled (^1.2)",
@@ -1062,7 +1062,7 @@
             "description": "PHPMailer is a full-featured email creation and transfer class for PHP",
             "support": {
                 "issues": "https://github.com/PHPMailer/PHPMailer/issues",
-                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.2.0"
+                "source": "https://github.com/PHPMailer/PHPMailer/tree/v7.3.0"
             },
             "funding": [
                 {
@@ -1070,21 +1070,21 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-07T15:15:17+00:00",
-            "published-time": "2026-11-07T15:16:54+00:00"
+            "time": "2026-11-30T17:22:41+00:00",
+            "published-time": "2026-11-30T17:23:38+00:00"
         },
         {
             "name": "phpoffice/phpspreadsheet",
-            "version": "5.11.0",
+            "version": "5.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHPOffice/PhpSpreadsheet.git",
-                "reference": "3aa1f0d0f3c658b803c18050ac49244d07d96907"
+                "reference": "f03bcf6cbcae3a719b9b56c32077379b5cde2190"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/3aa1f0d0f3c658b803c18050ac49244d07d96907",
-                "reference": "3aa1f0d0f3c658b803c18050ac49244d07d96907",
+                "url": "https://api.github.com/repos/PHPOffice/PhpSpreadsheet/zipball/f03bcf6cbcae3a719b9b56c32077379b5cde2190",
+                "reference": "f03bcf6cbcae3a719b9b56c32077379b5cde2190",
                 "shasum": ""
             },
             "require": {
@@ -1182,10 +1182,10 @@
             ],
             "support": {
                 "issues": "https://github.com/PHPOffice/PhpSpreadsheet/issues",
-                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/5.11.0"
+                "source": "https://github.com/PHPOffice/PhpSpreadsheet/tree/5.12.0"
             },
-            "time": "2026-11-08T06:29:49+00:00",
-            "published-time": "2026-11-08T06:49:56+00:00"
+            "time": "2026-11-22T06:48:07+00:00",
+            "published-time": "2026-11-22T07:25:13+00:00"
         },
         {
             "name": "phpoffice/wmf",
@@ -1720,12 +1720,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/theZMI/components__dbSimple.git",
-                "reference": "6a751ba97c1c492d89070a62d53998d8db347aaf"
+                "reference": "8fee3fbe7a45155c2680a5858a1c4be6aec951f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theZMI/components__dbSimple/zipball/6a751ba97c1c492d89070a62d53998d8db347aaf",
-                "reference": "6a751ba97c1c492d89070a62d53998d8db347aaf",
+                "url": "https://api.github.com/repos/theZMI/components__dbSimple/zipball/8fee3fbe7a45155c2680a5858a1c4be6aec951f4",
+                "reference": "8fee3fbe7a45155c2680a5858a1c4be6aec951f4",
                 "shasum": ""
             },
             "require": {
@@ -1757,8 +1757,8 @@
                 "issues": "https://github.com/theZMI/components__dbSimple/issues",
                 "source": "https://github.com/theZMI/components__dbSimple/tree/master"
             },
-            "time": "2026-11-16T11:49:26+00:00",
-            "published-time": "2026-11-16T11:49:31+00:00"
+            "time": "2026-11-25T21:48:15+00:00",
+            "published-time": "2026-11-25T21:48:20+00:00"
         },
         {
             "name": "thezmi/dbsimple-models",
@@ -1766,12 +1766,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/theZMI/components__dbSimpleModels.git",
-                "reference": "6d13b961efc1ddd8ad70fb843a114650d2859d9f"
+                "reference": "913cf18c7aade55f25282c090f0cbbdf4d526b10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theZMI/components__dbSimpleModels/zipball/6d13b961efc1ddd8ad70fb843a114650d2859d9f",
-                "reference": "6d13b961efc1ddd8ad70fb843a114650d2859d9f",
+                "url": "https://api.github.com/repos/theZMI/components__dbSimpleModels/zipball/913cf18c7aade55f25282c090f0cbbdf4d526b10",
+                "reference": "913cf18c7aade55f25282c090f0cbbdf4d526b10",
                 "shasum": ""
             },
             "require": {
@@ -1802,8 +1802,8 @@
                 "issues": "https://github.com/theZMI/components__dbSimpleModels/issues",
                 "source": "https://github.com/theZMI/components__dbSimpleModels/tree/master"
             },
-            "time": "2026-11-18T10:05:27+00:00",
-            "published-time": "2026-11-18T10:06:49+00:00"
+            "time": "2026-11-25T21:48:17+00:00",
+            "published-time": "2026-11-25T21:48:22+00:00"
         },
         {
             "name": "thezmi/filelogger",
@@ -1811,12 +1811,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/theZMI/components__filelogger.git",
-                "reference": "2c1abba0705e709242ce80f43689b8f92d403c41"
+                "reference": "b1f6e60afcb572a5e7bb06c1b0485d4c03c3c40e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theZMI/components__filelogger/zipball/2c1abba0705e709242ce80f43689b8f92d403c41",
-                "reference": "2c1abba0705e709242ce80f43689b8f92d403c41",
+                "url": "https://api.github.com/repos/theZMI/components__filelogger/zipball/b1f6e60afcb572a5e7bb06c1b0485d4c03c3c40e",
+                "reference": "b1f6e60afcb572a5e7bb06c1b0485d4c03c3c40e",
                 "shasum": ""
             },
             "require": {
@@ -1847,8 +1847,8 @@
                 "issues": "https://github.com/theZMI/components__filelogger/issues",
                 "source": "https://github.com/theZMI/components__filelogger/tree/master"
             },
-            "time": "2025-10-19T16:12:36+00:00",
-            "published-time": "2025-10-19T16:12:41+00:00"
+            "time": "2026-11-25T21:48:19+00:00",
+            "published-time": "2026-11-25T21:48:25+00:00"
         },
         {
             "name": "thezmi/filesys",
@@ -1856,12 +1856,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/theZMI/components__filesys.git",
-                "reference": "9af41cd7eab33b215ee73ef980e54aaf7a7e4107"
+                "reference": "0d4bd969a383cf6f2e49438d32851c8e2b7a5b74"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theZMI/components__filesys/zipball/9af41cd7eab33b215ee73ef980e54aaf7a7e4107",
-                "reference": "9af41cd7eab33b215ee73ef980e54aaf7a7e4107",
+                "url": "https://api.github.com/repos/theZMI/components__filesys/zipball/0d4bd969a383cf6f2e49438d32851c8e2b7a5b74",
+                "reference": "0d4bd969a383cf6f2e49438d32851c8e2b7a5b74",
                 "shasum": ""
             },
             "require": {
@@ -1892,8 +1892,8 @@
                 "issues": "https://github.com/theZMI/components__filesys/issues",
                 "source": "https://github.com/theZMI/components__filesys/tree/master"
             },
-            "time": "2021-01-18T17:17:44+00:00",
-            "published-time": "2025-08-19T07:11:27+00:00"
+            "time": "2026-11-25T21:48:22+00:00",
+            "published-time": "2026-11-25T21:48:28+00:00"
         },
         {
             "name": "thezmi/output-formats",
@@ -1901,12 +1901,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/theZMI/components__outputFormats.git",
-                "reference": "223eecb4fb48322562dfb8869642b687b33917b0"
+                "reference": "eeaf34e0732e42512880db598462205b894d57c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/theZMI/components__outputFormats/zipball/223eecb4fb48322562dfb8869642b687b33917b0",
-                "reference": "223eecb4fb48322562dfb8869642b687b33917b0",
+                "url": "https://api.github.com/repos/theZMI/components__outputFormats/zipball/eeaf34e0732e42512880db598462205b894d57c6",
+                "reference": "eeaf34e0732e42512880db598462205b894d57c6",
                 "shasum": ""
             },
             "require": {
@@ -1937,21 +1937,21 @@
                 "issues": "https://github.com/theZMI/components__outputFormats/issues",
                 "source": "https://github.com/theZMI/components__outputFormats/tree/master"
             },
-            "time": "2024-02-16T15:24:13+00:00",
-            "published-time": "2025-08-16T18:51:08+00:00"
+            "time": "2026-11-25T21:48:26+00:00",
+            "published-time": "2026-11-25T21:48:31+00:00"
         },
         {
             "name": "vlucas/phpdotenv",
-            "version": "v5.8.0",
+            "version": "v5.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpdotenv/phpdotenv.git",
-                "reference": "96149103e62ac67e915f6d2ef59b72dee2e011e0"
+                "reference": "ba37876e98122ca15151247ce1187d20ee8bf4e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpdotenv/phpdotenv/zipball/96149103e62ac67e915f6d2ef59b72dee2e011e0",
-                "reference": "96149103e62ac67e915f6d2ef59b72dee2e011e0",
+                "url": "https://api.github.com/repos/phpdotenv/phpdotenv/zipball/ba37876e98122ca15151247ce1187d20ee8bf4e0",
+                "reference": "ba37876e98122ca15151247ce1187d20ee8bf4e0",
                 "shasum": ""
             },
             "require": {
@@ -2010,7 +2010,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phpdotenv/phpdotenv/issues",
-                "source": "https://github.com/phpdotenv/phpdotenv/tree/v5.8.0"
+                "source": "https://github.com/phpdotenv/phpdotenv/tree/v5.8.1"
             },
             "funding": [
                 {
@@ -2022,8 +2022,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-25T16:26:19+00:00",
-            "published-time": "2026-10-25T16:26:50+00:00"
+            "time": "2026-11-23T00:53:11+00:00",
+            "published-time": "2026-11-23T00:53:39+00:00"
         },
         {
             "name": "voronkovich/sberbank-acquiring-client",
@@ -2082,25 +2082,25 @@
         },
         {
             "name": "wikimedia/less.php",
-            "version": "v5.5.1",
+            "version": "v5.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wikimedia/less.php.git",
-                "reference": "f3e9516585fb28e5119a050e32c5a1708d9899a7"
+                "reference": "a95e2ff957f78f96ee5388c1b0db7203a485ea86"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wikimedia/less.php/zipball/f3e9516585fb28e5119a050e32c5a1708d9899a7",
-                "reference": "f3e9516585fb28e5119a050e32c5a1708d9899a7",
+                "url": "https://api.github.com/repos/wikimedia/less.php/zipball/a95e2ff957f78f96ee5388c1b0db7203a485ea86",
+                "reference": "a95e2ff957f78f96ee5388c1b0db7203a485ea86",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.1"
             },
             "require-dev": {
-                "mediawiki/mediawiki-codesniffer": "48.0.0",
-                "mediawiki/mediawiki-phan-config": "0.19.0",
-                "mediawiki/minus-x": "1.1.3",
+                "mediawiki/mediawiki-codesniffer": "48.0.2",
+                "mediawiki/mediawiki-phan-config": "0.20.0",
+                "mediawiki/minus-x": "1.1.3 || 2.0.1",
                 "php-parallel-lint/php-console-highlighter": "1.0.0",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
                 "phpunit/phpunit": "10.5.63"
@@ -2151,10 +2151,10 @@
             ],
             "support": {
                 "issues": "https://github.com/wikimedia/less.php/issues",
-                "source": "https://github.com/wikimedia/less.php/tree/v5.5.1"
+                "source": "https://github.com/wikimedia/less.php/tree/v5.5.2"
             },
-            "time": "2026-02-14T00:12:28+00:00",
-            "published-time": "2026-02-14T00:15:20+00:00"
+            "time": "2026-12-01T14:08:34+00:00",
+            "published-time": "2026-12-01T14:21:11+00:00"
         },
         {
             "name": "without-composer/onesignal-simple-push-notification",

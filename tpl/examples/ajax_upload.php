@@ -1,7 +1,7 @@
 <form action="<?= GetCurUrl() ?>" id="ajax-example-form" <?= Uploader::FORM_LOAD ?>>
     <input type="hidden" name="is_set" value="1">
     <?= $msg ?>
-    <div class="form-group">
+    <div class="mb-3">
         <label>Превью-изображение</label><br>
         <!-- В это hidden-поле будет вставлено имя загруженное файла -->
         <input type="hidden" name="image_1_rdy_name" value=""/>

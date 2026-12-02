@@ -6,6 +6,11 @@
   --site-panel-solid: #FFFFFF;
   --site-panel-border: var(--bs-border-color);
   --site-line: rgba(15, 23, 36, 0.12);
+  --site-accent-bright: #3D8BFF; // Точка под выбранным пунктом меню
+  --site-nav-color: rgba(15, 23, 36, 0.64); // Пункты меню и вкладки
+  --site-nav-hover: rgba(15, 23, 36, 0.05);
+  --site-nav-active-bg: rgba(0, 102, 255, 0.08);
+  --site-nav-active-border: rgba(0, 102, 255, 0.22);
   --site-fill: rgba(15, 23, 36, 0.08); // Полупрозрачная заливка кнопок
   --site-fill-hover: rgba(15, 23, 36, 0.14);
   --site-faint: rgba(15, 23, 36, 0.28);
@@ -21,6 +26,11 @@
   --site-panel-solid: #000000;
   --site-panel-border: var(--bs-border-color);
   --site-line: rgba(255, 255, 255, 0.12);
+  --site-accent-bright: #3D8BFF;
+  --site-nav-color: rgba(238, 242, 248, 0.62);
+  --site-nav-hover: rgba(255, 255, 255, 0.05);
+  --site-nav-active-bg: rgba(0, 102, 255, 0.12);
+  --site-nav-active-border: rgba(61, 139, 255, 0.24);
   --site-fill: rgba(255, 255, 255, 0.12);
   --site-fill-hover: rgba(255, 255, 255, 0.2);
   --site-faint: rgba(255, 255, 255, 0.3);
@@ -43,69 +53,24 @@
 }
 
 // ---- Кнопки ----
-// Главная кнопка - «инверсия» текста: тёмная в светлой теме, белая в тёмной. При наведении появляется стрелка (.bi-chevron-right)
-.btn-dark,
-.btn-site-solid {
-  --bs-btn-color: var(--bs-body-bg);
-  --bs-btn-bg: var(--bs-emphasis-color);
-  --bs-btn-border-color: var(--bs-emphasis-color);
-  --bs-btn-hover-color: var(--bs-body-bg);
-  --bs-btn-hover-bg: var(--bs-emphasis-color);
-  --bs-btn-hover-border-color: var(--bs-emphasis-color);
-  --bs-btn-active-color: var(--bs-body-bg);
-  --bs-btn-active-bg: var(--bs-emphasis-color);
-  --bs-btn-active-border-color: var(--bs-emphasis-color);
-  --bs-btn-disabled-color: var(--bs-body-bg);
-  --bs-btn-disabled-bg: var(--bs-emphasis-color);
-  --bs-btn-disabled-border-color: var(--bs-emphasis-color);
-  transition: transform 0.2s ease;
-}
-
-// Вторичная кнопка - полупрозрачная, при наведении заливается цветом текста
-.btn-light,
-.btn-site {
-  --bs-btn-color: var(--bs-body-color);
-  --bs-btn-bg: var(--site-fill);
-  --bs-btn-border-color: transparent;
-  --bs-btn-hover-color: var(--bs-body-bg);
-  --bs-btn-hover-bg: var(--bs-emphasis-color);
-  --bs-btn-hover-border-color: var(--bs-emphasis-color);
-  --bs-btn-active-color: var(--bs-body-bg);
-  --bs-btn-active-bg: var(--bs-emphasis-color);
-  --bs-btn-active-border-color: var(--bs-emphasis-color);
-  --bs-btn-disabled-color: var(--bs-secondary-color);
-  --bs-btn-disabled-bg: var(--site-fill);
-  --bs-btn-disabled-border-color: transparent;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.btn-outline-dark {
-  --bs-btn-color: var(--bs-body-color);
-  --bs-btn-border-color: var(--site-faint);
-  --bs-btn-hover-color: var(--bs-body-bg);
-  --bs-btn-hover-bg: var(--bs-emphasis-color);
-  --bs-btn-hover-border-color: var(--bs-emphasis-color);
-  --bs-btn-active-color: var(--bs-body-bg);
-  --bs-btn-active-bg: var(--bs-emphasis-color);
-  --bs-btn-active-border-color: var(--bs-emphasis-color);
-}
-
-// Стрелка, которая выезжает при наведении
-.btn .bi-chevron-right {
+// Стрелка, которая выезжает при наведении.
+// Специфичность выше, чем у базового `.btn .bi` из bootstrap_overwrite: иначе transition анимации
+// перебивался и стрелка появлялась рывком. Пока иконка скрыта, отрицательный margin-left гасит
+// `gap` у .btn - иначе у кнопки появлялся лишний отступ справа и текст стоял не по центру.
+html.site-sky .btn:not(.btn-link) .bi-chevron-right {
   display: inline-block;
   max-width: 0;
   overflow: hidden;
   vertical-align: middle;
   opacity: 0;
+  margin-left: -0.6rem;
   transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.3s ease;
 }
 
-.btn:hover .bi-chevron-right,
-.btn:focus-visible .bi-chevron-right {
+html.site-sky .btn:not(.btn-link):hover .bi-chevron-right,
+html.site-sky .btn:not(.btn-link):focus-visible .bi-chevron-right {
   max-width: 1em;
-  margin-left: 0.5em;
+  margin-left: 0;
   opacity: 1;
 }
 
@@ -132,12 +97,40 @@
   }
 }
 
+// Эти правила должны перебивать базовую анимацию стрелки выше
+html.site-sky .btn.btn-min-width .bi-chevron-right,
+html.site-sky .btn.btn-min-width-lg .bi-chevron-right {
+  position: absolute;
+  top: 50%;
+  right: 1.25em;
+  max-width: none;
+  margin: 0;
+  transform: translate(-0.4em, -50%);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+html.site-sky .btn.btn-min-width:hover .bi-chevron-right,
+html.site-sky .btn.btn-min-width:focus-visible .bi-chevron-right,
+html.site-sky .btn.btn-min-width-lg:hover .bi-chevron-right,
+html.site-sky .btn.btn-min-width-lg:focus-visible .bi-chevron-right {
+  max-width: none;
+  margin: 0;
+  transform: translate(0, -50%);
+}
+
+// Справа и слева резервируем место под стрелку: иначе у длинной подписи она наезжает на текст
+html.site-sky .btn.btn-min-width,
+html.site-sky .btn.btn-min-width-lg {
+  padding-right: 2.9rem;
+  padding-left: 2.9rem;
+}
+
 .link-dark, .link-secondary {
   color: var(--bs-body-color) !important;
 }
 
 // ---- Ссылки: линия вырастает от центра (через фон - работает и на многострочных ссылках) ----
-a:where(:not(.btn, .lp-btn, .lp-doc, .nav-link, .navbar-brand, .dropdown-item, .page-link, .site-logo-text, .product-card-media, .product-card-title, .cart-item-image, .variant-option, .nav-icon, :has(img))) {
+a:where(:not(.btn, .lp-doc, .nav-link, .navbar-brand, .dropdown-item, .page-link, .site-logo-text, .product-card-media, .product-card-title, .cart-item-image, .variant-option, .nav-icon, :has(img))) {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -279,7 +272,8 @@ a:where(:not(.btn, .lp-btn, .lp-doc, .nav-link, .navbar-brand, .dropdown-item, .
 }
 
 // Классы bootstrap «для светлого фона» в шаблонах (text-dark, btn-primary...) на страницах сайта подстраиваем под тему,
-// чтобы не править каждый шаблон. В админке (без site-sky) они работают как обычно
+// чтобы не править каждый шаблон. В админке (без site-sky) они работают как обычно.
+// Кнопки, пагинация и offcanvas - в i/scss/bootstrap_overwrite.scss
 html.site-sky {
   .text-dark, .text-black, .link-dark {
     color: var(--bs-emphasis-color) !important;
@@ -291,26 +285,6 @@ html.site-sky {
 
   .bg-white, .bg-light {
     background-color: var(--site-panel) !important;
-  }
-
-  .btn-primary {
-    --bs-btn-color: var(--bs-body-bg);
-    --bs-btn-bg: var(--bs-emphasis-color);
-    --bs-btn-border-color: var(--bs-emphasis-color);
-    --bs-btn-hover-color: var(--bs-body-bg);
-    --bs-btn-hover-bg: var(--bs-emphasis-color);
-    --bs-btn-hover-border-color: var(--bs-emphasis-color);
-    --bs-btn-active-color: var(--bs-body-bg);
-    --bs-btn-active-bg: var(--bs-emphasis-color);
-    --bs-btn-active-border-color: var(--bs-emphasis-color);
-  }
-
-  .btn-outline-primary {
-    --bs-btn-color: var(--bs-emphasis-color);
-    --bs-btn-border-color: var(--site-faint);
-    --bs-btn-hover-color: var(--bs-body-bg);
-    --bs-btn-hover-bg: var(--bs-emphasis-color);
-    --bs-btn-hover-border-color: var(--bs-emphasis-color);
   }
 
   .table {

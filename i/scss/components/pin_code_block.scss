@@ -17,7 +17,6 @@
     letter-spacing: 0;
     text-align: center;
     height: auto;
-    //border-color: #FFF;
   }
 
   &-error-block {
@@ -31,15 +30,15 @@
     margin-bottom: 20px;
     height: 30px;
     text-align: center;
-    color: #AAA;
+    color: var(--bs-secondary-color);
 
     .btn-link {
       padding: 0;
     }
 
     &-timer {
-      color: #FFF;
-      background: #AAA;
+      color: var(--bs-body-bg);
+      background: var(--bs-secondary-color);
       border-radius: $border-radius;
       padding: 2px 8px;
       margin-left: 5px;

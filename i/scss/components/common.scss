@@ -58,12 +58,12 @@ body {
   }
 
   // Поля ввода - полупрозрачные поверх неба/стекла
-  .form-control, .form-select,
-  .form-control.ms-ctn, .form-control.ms-ctn .ms-sel-ctn input { // Поля MagicSuggest
+  .form-control, .form-select { // Tom Select переносит класс на свою обёртку (.ts-wrapper.form-select) - ей тот же фон
     background-color: var(--site-panel);
     border-color: var(--site-line);
   }
-  .form-control:focus, .form-select:focus {
+  .form-control:focus, .form-select:focus,
+  .ts-wrapper.form-control.focus, .ts-wrapper.form-select.focus {
     background-color: var(--site-panel-solid);
   }
   .form-control[readonly] {
@@ -156,16 +156,6 @@ body {
     }
   }
 
-  .pagination {
-    gap: 0.25rem;
-    flex-wrap: wrap; // Много страниц на телефоне - переносим на следующую строку, а не за край экрана
-
-    .page-link {
-      border: none;
-      min-width: 2.5rem;
-      text-align: center;
-    }
-  }
 }
 
 .page-title {

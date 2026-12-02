@@ -48,6 +48,13 @@ $lp-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 // Контейнер лендинга — 1180px как на сайтах приложений (шапка и подвал выравниваются по нему же).
+// Оболочка страницы - колонка на всю высоту: пустые состояния (корзина, избранное) центрируются по вертикали
+.lp-page {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+}
+
 // Страница выводится без обёртки .container главного шаблона (Config('is_full_width_page')), поэтому padding не нужен
 body:has(.lp-hero) .container,
 body:has(.lp-page) .container {
@@ -86,101 +93,7 @@ html:has(.lp-page) {
 }
 
 // ---- Кнопки ----
-.lp-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  height: 54px;
-  padding: 0 1.75rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1;
-  text-align: center;
-  white-space: nowrap;
-  text-decoration: none;
-  background-image: none !important; // Перебиваем подчёркивание ссылок из theme.scss
-  cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--lp-ease), box-shadow 0.25s ease;
-
-  .bi {
-    font-size: 1.05em;
-    transition: transform 0.25s ease;
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-
-  &-accent {
-    color: #FFF;
-    background: $lp-accent;
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow: 0 14px 34px -14px rgba(0, 102, 255, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-
-    &:hover,
-    &:focus-visible {
-      color: #FFF;
-      background: #1A75FF;
-      transform: translateY(-2px);
-      box-shadow: 0 20px 44px -16px rgba(0, 102, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-
-      .bi-arrow-right {
-        transform: translateX(3px);
-      }
-    }
-  }
-
-  &-glass {
-    color: var(--bs-emphasis-color);
-    background: var(--lp-fill);
-    border-color: var(--lp-card-border);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-
-    &:hover,
-    &:focus-visible {
-      color: var(--bs-emphasis-color);
-      background: var(--lp-fill-hover);
-      border-color: var(--lp-line);
-      transform: translateY(-2px);
-
-      .bi-arrow-right {
-        transform: translateX(3px);
-      }
-    }
-  }
-
-  &-white {
-    color: #00318C;
-    background: #FFF;
-    border-color: #FFF;
-    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.6);
-
-    &:hover,
-    &:focus-visible {
-      color: #00318C;
-      background: #EAF2FF;
-      transform: translateY(-2px);
-    }
-  }
-
-  &-outline-white {
-    color: #FFF;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.28);
-
-    &:hover,
-    &:focus-visible {
-      color: #FFF;
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.45);
-      transform: translateY(-2px);
-    }
-  }
-}
+// Стили кнопок - в i/scss/bootstrap_overwrite.scss: .btn и варианты Bootstrap (все со стеклом)
 
 // ---- Надзаголовки и заголовки секций ----
 .lp-eyebrow {
@@ -269,7 +182,11 @@ html:has(.lp-page) {
   // и просвечивает сквозь прозрачную шапку (при прокрутке она становится стеклом)
   margin-top: calc(-1 * var(--site-menu-h, 72px));
   padding: calc(var(--site-menu-h, 72px) + clamp(2.5rem, 5vw, 4rem)) 0 clamp(3rem, 6vw, 5rem);
+  // Тень окна кода должна выходить за нижний край героя, иначе она обрезается ровной линией.
+  // clip + overflow-clip-margin это разрешают; браузеры без clip оставляют hidden (как раньше)
   overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 200px;
 
   // Сверху — мягкая голубая дымка: линейный градиент не даёт обрезанных краёв, как радиальный
   &::before {
@@ -350,25 +267,25 @@ html:has(.lp-page) {
   }
 }
 
-// Шапка внутренней страницы (компоненты, связь): без полноэкранного героя
+// Шапка внутренней страницы (компоненты, связь): без полноэкранного героя и без синего свечения -
+// оно остаётся только у главной, чтобы страницы не спорили с фоном
 .lp-above {
   position: relative;
   margin-top: calc(-1 * var(--site-menu-h, 72px));
   padding: calc(var(--site-menu-h, 72px) + clamp(2.25rem, 4.5vw, 3.5rem)) 0 clamp(1rem, 2vw, 1.5rem);
 
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, var(--lp-hero-glow), transparent 70%);
-    pointer-events: none;
-  }
-
   > .container {
     position: relative;
   }
 
+  // Крошки внутри шапки: без своего верхнего отступа, они её первая строка
+  .breadcrumb {
+    margin-top: 0;
+    font-size: 0.8125rem;
+  }
+
   .lp-h1 {
+    margin-top: 0.35rem;
     margin-bottom: 1rem;
     font-size: clamp(2.1rem, 4.2vw, 3.4rem);
   }
@@ -408,12 +325,20 @@ html:has(.lp-page) {
 // Страницы со стандартной шапкой: контент начинается ближе к заголовку
 // (селектор из двух классов, иначе .lp-section ниже перебивает отступ)
 .lp-section.page-section {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
+  // Отступ снизу небольшой: дальше почти сразу подвал, а не секция лендинга
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-bottom: clamp(1rem, 1.6vw, 1.5rem);
 }
 
 // Контент страниц, которым шапку даёт главный шаблон (примеры и другие простые страницы):
 // внутренние заголовки не должны спорить с заголовком страницы
 .page-content {
+  display: flex;
+  flex-grow: 1;
+  flex-direction: column;
   min-width: 0;
 
   h1,
@@ -427,6 +352,13 @@ html:has(.lp-page) {
   > h1:first-child,
   > h2:first-child {
     margin-top: 0;
+  }
+
+  // Контент - flex-колонка (нужно для центрирования пустых состояний, входа, 404), а в ней дети растягиваются на всю
+  // ширину. Строчным элементам верхнего уровня (кнопка-ссылка, картинка, поле) оставляем их собственную ширину;
+  // .w-100 и margin: auto по-прежнему работают
+  > :where(a, button, img, input, select, label, span, svg, picture, video, iframe, code) {
+    align-self: flex-start;
   }
 }
 
@@ -948,7 +880,6 @@ html:has(.lp-page) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-btn,
   .lp-feature,
   .lp-doc {
     transition: none !important;

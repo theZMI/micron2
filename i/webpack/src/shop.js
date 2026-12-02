@@ -42,19 +42,8 @@ const formatPrice = (kopecks, sign) => {
     return int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (cents ? '.' + cents : '') + ' ' + sign;
 };
 
-function toast(html) {
-    const box = document.querySelector('[data-toasts]');
-    if (!box || !window.bootstrap) {
-        return;
-    }
-    const el = document.createElement('div');
-    el.className = 'toast align-items-center';
-    el.setAttribute('role', 'status');
-    el.innerHTML = `<div class="d-flex"><div class="toast-body">${html}</div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button></div>`;
-    box.appendChild(el);
-    el.addEventListener('hidden.bs.toast', () => el.remove());
-    new window.bootstrap.Toast(el, {delay: 3000}).show();
-}
+// Уведомления - общий модуль сайта (i/webpack/src/Notifications.js): его же используют чаты и другие разделы
+const notify = (options) => window.Notifications ? window.Notifications.show(options) : null;
 
 // В корзину (формы data-cart-form)
 $(document).on('submit', 'form[data-cart-form]', function (e) {
@@ -65,13 +54,18 @@ $(document).on('submit', 'form[data-cart-form]', function (e) {
     ajaxPost(form.action, new FormData(form))
         .then(state => {
             updateHeader(state);
-            const cartUrl = document.querySelector('[data-toasts]')?.dataset.cartUrl || form.action;
-            toast(`<i class="bi bi-bag-check me-2"></i>Добавлено в корзину · ${escapeHtml(state.cart_total_text)} <a href="${cartUrl}" class="ms-2 fw-semibold">Оформить</a>`);
+            const cartUrl = document.querySelector('[data-notifications]')?.dataset.cartUrl || form.action;
+            notify({
+                type: 'success',
+                title: 'Добавлено в корзину',
+                message: escapeHtml(state.cart_total_text),
+                action: {text: 'Оформить', href: cartUrl},
+            });
         })
         .catch(err => {
             if (err && err.is_error && err.data && err.data.message) { // Сервер отказал (например, товар закончился)
                 updateHeader(err.data);
-                toast(`<i class="bi bi-exclamation-circle me-2"></i>${escapeHtml(err.data.message)}`);
+                notify({type: 'error', title: escapeHtml(err.data.message)});
             } else {
                 form.submit(); // Не получилось связаться - отправляем обычной формой
             }
@@ -84,16 +78,16 @@ $(document).on('click', '[data-favorite]', function (e) {
     e.preventDefault();
     e.stopPropagation();
     const id = this.dataset.favorite;
-    const url = document.querySelector('[data-toasts]')?.dataset.favoritesUrl;
+    const url = document.querySelector('[data-notifications]')?.dataset.favoritesUrl;
     const data = new FormData();
     data.append('a', 'toggle');
     data.append('product_id', id);
     ajaxPost(url, data).then(state => {
         updateHeader(state);
         document.querySelectorAll(`[data-favorite="${id}"]`).forEach(btn => btn.classList.toggle('is-active', state.is_favorite));
-        toast(state.is_favorite
-            ? `<i class="bi bi-heart-fill me-2"></i>Добавлено в избранное <a href="${url}" class="ms-2 fw-semibold">Открыть</a>`
-            : 'Убрано из избранного');
+        notify(state.is_favorite
+            ? {type: 'success', title: 'Добавлено в избранное', action: {text: 'Открыть', href: url}}
+            : {type: 'info', title: 'Убрано из избранного', timeout: 3000});
     });
 });
 
@@ -127,7 +121,7 @@ $(document).on('click', '[data-compare]', function (e) {
     e.stopPropagation();
     const id = this.dataset.compare;
     const reload = this.hasAttribute('data-compare-reload');
-    const url = document.querySelector('[data-toasts]')?.dataset.compareUrl;
+    const url = document.querySelector('[data-notifications]')?.dataset.compareUrl;
     const data = new FormData();
     data.append('a', 'toggle');
     data.append('product_id', id);
@@ -138,9 +132,9 @@ $(document).on('click', '[data-compare]', function (e) {
         }
         updateHeader(state);
         document.querySelectorAll(`[data-compare="${id}"]`).forEach(btn => btn.classList.toggle('is-active', state.is_compare));
-        toast(state.is_compare
-            ? `<i class="bi bi-bar-chart-fill me-2"></i>Добавлено в сравнение <a href="${url}" class="ms-2 fw-semibold">Сравнить</a>`
-            : 'Убрано из сравнения');
+        notify(state.is_compare
+            ? {type: 'success', title: 'Добавлено в сравнение', action: {text: 'Сравнить', href: url}}
+            : {type: 'info', title: 'Убрано из сравнения', timeout: 3000});
     });
 });
 
@@ -203,7 +197,9 @@ const initSearchSuggest = () => {
     const box = document.createElement('div');
     box.className = 'search-suggest d-none';
     box.setAttribute('role', 'listbox');
-    form.querySelector('.input-group').appendChild(box);
+    // В шапке подсказки живут в поле поиска; старый .input-group оставлен на случай другой разметки
+    const holder = form.querySelector('.search-panel-field') || form.querySelector('.input-group') || form;
+    holder.appendChild(box);
 
     let timer = null;
     let lastQuery = '';

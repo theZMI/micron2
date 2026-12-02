@@ -13,43 +13,6 @@
 }
 
 // ---- Навигация кабинета ----
-.cabinet-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-
-  &-link {
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--lp-card-border);
-    border-radius: 999px;
-    background: var(--lp-fill);
-    color: var(--lp-muted-strong);
-    font-size: 0.9375rem;
-    text-decoration: none;
-    background-image: none !important;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--bs-emphasis-color);
-      background: var(--lp-fill-hover);
-      border-color: var(--lp-line);
-    }
-
-    &.active {
-      color: var(--lp-accent-text);
-      background: var(--lp-accent-soft);
-      border-color: transparent;
-      font-weight: 700;
-    }
-  }
-
-  // «Выход» уезжает вправо
-  &-exit {
-    margin-left: auto;
-  }
-}
 
 // ---- Карточки разделов кабинета ----
 .cabinet-cards {

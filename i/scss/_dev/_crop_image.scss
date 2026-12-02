@@ -1,14 +1,38 @@
-.jcrop-form {
-  &-preview {
+// Окно обрезки картинки (tpl/_crop_image.php, i/webpack/src/ImageCrop.js)
+.image-crop-form {
+  .image-crop-area {
     display: flex;
     justify-content: center;
-    background: #CACACA;
-    border-radius: 7px;
+    align-items: center;
+    min-height: 12rem;
+    padding: .5rem;
+    background: var(--bs-secondary-bg);
+    border-radius: var(--bs-border-radius);
     overflow: hidden;
+
+    // Исходная картинка видна, пока грузится Cropper.js, потом её заменяет холст
+    > img {
+      display: block;
+      max-width: 100%;
+      max-height: 65vh;
+    }
   }
 
-  &-actions {
-    text-align: center;
+  // Холст Cropper.js: размер задаёт ImageCrop.js (пропорции картинки), встроенный минимум 200×100 убираем
+  cropper-canvas.image-crop-canvas {
+    min-width: 0;
+    min-height: 0;
+    max-width: 100%;
+  }
+
+  .image-crop-error {
+    margin: 1rem 0 0;
+  }
+
+  .image-crop-actions {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
     margin-top: 1rem;
   }
 }

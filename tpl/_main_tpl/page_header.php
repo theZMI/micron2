@@ -1,5 +1,8 @@
 <section class="lp-above page-above">
     <div class="container">
+        <?php // Крошки живут внутри шапки: так её фон начинается от самого верха страницы, а не от крошек ?>
+        <?php IncludeCom('_main_tpl/breadcrumb') ?>
+
         <?php if (!empty($back['link'])): ?>
             <a class="page-back" href="<?= $back['link'] ?>">
                 <i class="bi bi-arrow-left" aria-hidden="true"></i><?= $back['text'] ?? 'Назад' ?>

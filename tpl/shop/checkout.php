@@ -1,5 +1,4 @@
 <div class="shop-page">
-    <h1 class="page-title">Оформление заказа</h1>
     <div class="cart-layout">
         <form action="<?= GetCurUrl() ?>" method="post" class="checkout-form" data-checkout data-currency-sign="<?= Config('shop')['currency_sign'] ?>">
             <input type="hidden" name="is_set" value="1">
@@ -65,7 +64,7 @@
                     <textarea name="comment" class="form-control" rows="3"><?= $form['comment'] ?></textarea>
                 </div>
                 <div class="col-12">
-                    <button type="submit" class="btn btn-dark btn-lg w-100" data-submit-online="Перейти к оплате" data-submit-offline="Оформить заказ"><?= $form['payment'] === ShopOrderModel::PAYMENT_ONLINE ? 'Перейти к оплате' : 'Оформить заказ' ?></button>
+                    <button type="submit" class="btn btn-primary btn-lg w-100" data-submit-online="Перейти к оплате" data-submit-offline="Оформить заказ"><?= $form['payment'] === ShopOrderModel::PAYMENT_ONLINE ? 'Перейти к оплате' : 'Оформить заказ' ?></button>
                 </div>
             </div>
         </form>

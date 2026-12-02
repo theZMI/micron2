@@ -70,7 +70,7 @@
                         ?>
                         <?php if ($isEmpty): ?>
                         <?php elseif ($isSelect): ?>
-                            <select class="form-control input-for-live-search live-filter-input-<?= $i ?>" data-searchers-group="g_searchers_<?= $divID ?>">
+                            <select class="form-select input-for-live-search live-filter-input-<?= $i ?>" data-searchers-group="g_searchers_<?= $divID ?>">
                                 <option value="">Неважно</option>
                                 <?php foreach ($cells as $cell): ?>
                                     <option value="begin_<?= htmlspecialchars($smartStripTags($cell, true), ENT_QUOTES) ?>_end"<?= isset($defaultTableValues[$v]) && (strip_tags($defaultTableValues[$v]) == $cell) ? ' selected="selected"' : '' ?>><?= $cell ?></option>

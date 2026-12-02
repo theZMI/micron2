@@ -1,7 +1,6 @@
 <div id="breadcrumb">
-    <div class="container">
-        <div class="row">
-            <div class="col">
+    <div class="row">
+        <div class="col">
                 <?php if (count($steps) === 1): ?>
                 <?php else: ?>
                     <nav aria-label="breadcrumb">
@@ -18,7 +17,6 @@
                         </ol>
                     </nav>
                 <?php endif; ?>
-            </div>
         </div>
     </div>
 </div>

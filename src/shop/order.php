@@ -8,3 +8,6 @@ if (!$order) {
     return;
 }
 BreadCrumb::getInstance()->add(['text' => "Заказ №{$order->id}"]);
+
+// Шапку страницы рисует главный шаблон
+Config('page_header', ['title' => "Заказ №{$order->id}"]);

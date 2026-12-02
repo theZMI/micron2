@@ -10,7 +10,7 @@ if (MemoryHas($key)) {
     echo "Данные из кеша:";
     echo "<pre class='p-3 border rounded'>{$data}</pre>";
 } else {
-    $data    = 'ЭТО КЕШ ДАНННЫЕ<br>ВРЕМЯ ГЕНЕРАЦИИ: ' . FormatDate(time());
+    $data    = 'ЭТО КЕШ ДАННЫЕ<br>ВРЕМЯ ГЕНЕРАЦИИ: ' . FormatDate(time());
     $isSaved = MemorySet($key, $data);
     echo "Сохранено ли в кеш? = " . ($isSaved ? 'да' : 'нет');
 }

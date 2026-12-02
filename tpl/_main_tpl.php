@@ -28,14 +28,16 @@
 <body class="d-flex flex-column">
 <div id="wrapper" class="d-flex flex-column flex-grow-1">
     <?php IncludeCom('_main_tpl/menu') ?>
-    <?php IncludeCom('_main_tpl/breadcrumb') ?>
     <?php if (Config('is_full_width_page')): // Страница со своей сеткой: сейчас так выводится только главная (полноэкранный первый экран + свои секции) ?>
         <div class="d-flex flex-column flex-grow-1">
             <?= $content ?>
         </div>
     <?php else: // Все остальные страницы: одна оболочка — шапка, ширина 1180, типографика ?>
         <div class="lp-page">
-            <?php IncludeCom('_main_tpl/page_header', $pageHeader) ?>
+            <?php if (empty($pageHeader)): // у страницы нет шапки - крошки выводим отдельно, над контентом ?>
+                <div class="container"><?php IncludeCom('_main_tpl/breadcrumb') ?></div>
+            <?php endif ?>
+            <?php IncludeCom('_main_tpl/page_header', $pageHeader ?? []) ?>
             <section class="lp-section page-section">
                 <div class="container page-content">
                     <?= $content ?>

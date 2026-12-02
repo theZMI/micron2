@@ -1,7 +1,8 @@
 // Магазин: каталог, карточка товара, быстрый просмотр, корзина, оформление
 
 .shop-page {
-  padding: 1.5rem 0 1rem;
+  // Верхний отступ даёт общая оболочка страницы (.lp-section.page-section)
+  padding: 0 0 1rem;
 }
 
 .shop-page .page-title, .product-title {
@@ -32,20 +33,51 @@
   }
 }
 
+// Пустое состояние: бледная иконка, подпись и кнопка. Тот же вид у центра уведомлений
 .empty-state {
-  text-align: center;
-  padding: 4rem 1rem;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
   color: var(--bs-secondary-color);
+  text-align: center;
 
   > i {
-    font-size: 2.5rem;
     display: block;
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
     color: var(--site-faint);
+    font-size: 2.75rem;
+    line-height: 1;
   }
 
   p {
-    margin-bottom: 1.5rem;
+    max-width: 26rem;
+    margin: 0 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+// Бесконечная прокрутка: точка подгрузки под сеткой товаров (прячется, когда всё загружено)
+.infinite-sentinel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem 0 0.5rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.9375rem;
+
+  .spinner-border {
+    display: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &.is-loading .spinner-border {
+    display: inline-block;
   }
 }
 
@@ -422,6 +454,13 @@
   font-size: clamp(#{$site-h4}, 2.4vw, #{$site-h2});
   line-height: 1.2;
   margin-bottom: 1rem;
+}
+
+// Страница товара выводится без общей шапки, поэтому размер заголовка берём из карточки товара,
+// а не из типографики контента (.page-content h1)
+.page-content .product-title {
+  font-size: clamp(#{$site-h4}, 2.4vw, #{$site-h2});
+  line-height: 1.2;
 }
 
 .product-price {
@@ -1238,12 +1277,7 @@
   margin: -1rem 0 2rem;
 
   .form-control {
-    border-radius: 999px 0 0 999px;
     padding-left: 1rem;
-  }
-
-  .btn {
-    border-radius: 0 999px 999px 0;
   }
 }
 
@@ -1256,17 +1290,12 @@
   margin-bottom: 1.25rem;
 
   .form-control {
-    border-radius: 999px 0 0 999px;
     padding-left: 1rem;
     text-transform: uppercase;
 
     &::placeholder {
       text-transform: none;
     }
-  }
-
-  .btn {
-    border-radius: 0 999px 999px 0;
   }
 }
 
@@ -1336,7 +1365,7 @@
   position: absolute;
   top: calc(100% + 0.5rem);
   left: 0;
-  right: 3rem;
+  right: 0;
   z-index: 1050;
   padding: 0.5rem;
   border-radius: $border-radius-xl !important;

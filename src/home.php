@@ -34,7 +34,7 @@ $features = [
     [
         'icon'  => 'bi-filetype-scss',
         'title' => 'Сборка ассетов',
-        'text'  => 'SCSS и TypeScript собирает webpack, CSS и JS из компонентов склеивает ExtraPacker — на выходе один файл с отметкой времени вместо десятка запросов.',
+        'text'  => 'SCSS и TypeScript собирает webpack, CSS и JS из компонентов склеивает ExtraPacker — на выходе один кешируемый файл вместо десятка запросов.',
         'tags'  => ['SCSS', 'TypeScript', 'Vue 3'],
     ],
     [

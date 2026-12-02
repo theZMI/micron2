@@ -22,6 +22,19 @@ $menu = [
     ],
 ];
 
+// Каталог в главном меню - только если магазин включён (IS_CATALOG_ACTIVE)
+if (IsCatalogActive()) {
+    array_unshift($menu, ['link' => SiteRoot('shop'), 'name' => 'Каталог']);
+}
+
+// Текущий раздел: пункт меню подсвечивается, под ним появляется точка (оформление - bootstrap_overwrite.scss)
+$currentPath = (string)parse_url(GetCurUrl(), PHP_URL_PATH);
+foreach ($menu as &$menuItem) {
+    $menuItemPath = (string)parse_url($menuItem['link'], PHP_URL_PATH);
+    $menuItem['css'] = ($menuItemPath !== '' && $menuItemPath !== '/' && str_starts_with($currentPath, $menuItemPath)) ? 'active' : '';
+}
+unset($menuItem);
+
 $countMessages = $g_user->countNotifies();
 $catalogActive = IsCatalogActive(); // IS_CATALOG_ACTIVE=false - магазина на сайте нет, пункты корзины/избранного не выводим
 $shopState     = ShopHeaderState();
@@ -55,6 +68,17 @@ if ($catalogActive) {
         'label'   => 'Корзина',
     ];
 }
+// Центр уведомлений: колокольчик со счётчиком (только для вошедших)
+if (IS_USER_AUTH) {
+    $rightMenu[] = [
+        'link'    => 'javascript:void(0)',
+        'name'    => '<i class="bi bi-bell"></i>' . $badge(0, 'data-notif-count') . '<span class="nav-icon-label">Уведомления</span>',
+        'linkCss' => 'nav-icon notif-toggle',
+        'html'    => 'data-notif-toggle role="button" data-bs-toggle="offcanvas" data-bs-target="#notifPanel" aria-controls="notifPanel"',
+        'label'   => 'Уведомления',
+    ];
+}
+
 $rightMenu[] = IS_USER_AUTH
         ? [
             'link'    => '#offcanvasUserMenu',
@@ -70,14 +94,12 @@ $rightMenu[] = IS_USER_AUTH
             'label'   => 'Вход и регистрация',
         ];
 
-// На телефоне корзина и избранное видны рядом с кнопкой меню, а не внутри него.
-// Без каталога (IS_CATALOG_ACTIVE=false) там остаётся только переключатель темы
+// На телефоне рядом с бургером - только тема и поиск: избранное и корзина живут в бургер-меню
 ob_start();
 IncludeCom('_main_tpl/theme_switch');
 $mobileIcons = ob_get_clean();
 if ($catalogActive) {
-    $mobileIcons .= '<a href="' . SiteRoot('shop/favorites') . '" class="nav-icon" aria-label="Избранное"><i class="bi bi-heart"></i>' . $badge($shopState['favorites_count'], 'data-favorites-count') . '</a>'
-                  . '<a href="' . SiteRoot('shop/cart') . '" class="nav-icon" aria-label="Корзина"><i class="bi bi-bag"></i>' . $badge($shopState['cart_count'], 'data-cart-count') . '</a>';
+    $mobileIcons .= '<a href="javascript:void(0)" class="nav-icon search-panel-button-toggle" aria-label="Поиск" title="Поиск" aria-controls="searchPanel" aria-expanded="false"><i class="bi bi-search"></i></a>';
 }
 
 $userMenu = [];

@@ -4,7 +4,8 @@ use WideImage\WideImage;
 
 Config('is_load_in_main_tpl', false);
 
-$field              = Get('field');
+$field              = preg_replace('/[^\w-]/', '', (string)Get('field')); // Идёт в CSS-селектор превью и id формы
+$formId             = 'i-crop-form-' . ($field ?: 'image');
 $defH               = intval(Get('def_h'));
 $defW               = intval(Get('def_w'));
 $hasDefHW           = $defH && $defW;
@@ -48,20 +49,29 @@ if (!$isImageInAccessDir) {
     return;
 }
 
+// Картинки на странице, которые после обрезки получат новый src (ImageCrop.js): превью каждого размера -
+// .is-<field>-<w>x<h>-preview, сама картинка - .is-<field>-preview
+$previews = [['selector' => ".is-{$field}-preview", 'url' => Root($uri)]];
+foreach ($thumbs as $t) {
+    $previews[] = [
+        'selector' => ".is-{$field}-{$t[0]}x{$t[1]}-preview",
+        'url'      => Root(ltrim(dirname($uri) . "/{$t[0]}x{$t[1]}/" . basename($uri), './')),
+    ];
+}
+
 if (Post('is_set')) {
-    $x         = intval(Post('x'));
-    $y         = intval(Post('y'));
-    $w         = intval(Post('w'));
-    $h         = intval(Post('h'));
-    $visible_w = intval(Post('visible_w')) ?: 1;
-    $imageInfo = getimagesize($path);
-    $scaleCoef = floatval($imageInfo[0] / $visible_w);
-    $needX     = intval($x * $scaleCoef);
-    $needY     = intval($y * $scaleCoef);
-    $needW     = intval($w * $scaleCoef);
-    $needH     = intval($h * $scaleCoef);
-    $image     = WideImage::load($path);
-    $cropped   = $image->crop($needX, $needY, $needW, $needH);
+    // Координаты - в пикселях исходной картинки (их считает i/webpack/src/ImageCrop.js), не выходим за её края
+    [$imgW, $imgH] = getimagesize($path);
+    $x = min(max(intval(Post('x')), 0), $imgW - 1);
+    $y = min(max(intval(Post('y')), 0), $imgH - 1);
+    $w = min(intval(Post('w')), $imgW - $x);
+    $h = min(intval(Post('h')), $imgH - $y);
+    if ($w < 1 || $h < 1) {
+        http_response_code(400);
+        exit('0');
+    }
+    $image   = WideImage::load($path);
+    $cropped = $image->crop($x, $y, $w, $h);
     $cropped->saveToFile($path);
     foreach ($thumbs as $t) {
         $oneThumbs = $aPath['dirname'] . "/" . $t[0] . 'x' . $t[1] . '/' . $aPath['basename'];

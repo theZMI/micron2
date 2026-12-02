@@ -39,7 +39,7 @@ Micron - это простой framework написанный на PHP и ори
 - Инструменты для debug-а (debug-panel, простая ф-я распечатки -> Xmp, раздел в админке с логами, логирование ошибочных запросов к БД, настройки для DEBUG_MODE)
 - Подключён Bootstrap 5 для дизайна
 - Подключён и настроен Роутинг (core/init/router) который по умолчанию соотносит uri по правилу: site.com/example -> (src/example.php + tpl/example.php)
-- Подключён Vue3 для создания сложных веб-приложений
+- Подключён Vue 3 для создания сложных веб-приложений: глобальный `window.Vue` - весь API (`Vue.createApp`, `Vue.ref`, `Vue.computed`…), сборка с компилятором шаблонов, поэтому шаблон приложения пишется прямо в HTML страницы
 - Подключён шрифт PTSans как основной
 
 ## Настройка:
@@ -49,7 +49,7 @@ Micron - это простой framework написанный на PHP и ори
 - Сделайте в терминале `composer install` чтобы установить зависимости в папку /vendor
 - (необязательно) Также в терминале зайдите в папку `/i/webpack/` и сделайте `npm run dev` (или `npm run build`) чтобы создать скомпилированные js-файлы для локалки (или сервера)<br>
   То что скомпилировано webpack-ом автоматически подключается в главном шаблоне сайта и проходит мимо сборщика extraPacker
-  Фронтенд на jQuery 4: удалённые в нём `$.isArray`, `$.trim` и т.п. для старых плагинов возвращает `i/webpack/src/jQueryCompat.js`, в своём коде их не использовать
+  Фронтенд на jQuery 4: удалённых в нём `$.isArray`, `$.trim` и т.п. нет и прослойки для них нет - вместо них `Array.isArray`, `str.trim()`
 
 ## Что такое ExtraPacker:
 ### Кратко
@@ -81,6 +81,7 @@ Micron в данном случае:
 - скопирует код файла /i/js/my_css.css в общий css-файл (+ минифицирует его)
 - преобразует /i/js/my_less.less в css и скопирует полученный css в общий css-файл (+ минифицирует его)
 - пересоберёт общий файл, как только изменится любой подключённый файл (у less - в том числе файлы из его @import)
+- назовёт общий файл по хешу набора файлов (`js_<хеш>.js`): страницы с одинаковым набором получают один и тот же файл (браузер берёт его из кеша), пересборка - только когда набор или файлы изменились; склейки, которые не запрашивали 7 дней, удаляются при следующей сборке
 - подключит общие, минифицированные js/css файлы в главном шаблоне
 - head-раздел объявленный в компоненте перенесёт head-раздел главного шаблона (чтобы на полученный странице был только один <head>...</head>)
 
@@ -146,11 +147,40 @@ Config('page_header', [
 - `_dev/simple_captcha_code`, `_dev/simple_captcha_code_in_modal_wnd` - капча-картинка (`['captcha' => GetCaptchaInstance()]`); `_dev/simple_captcha_code_2`, `_dev/simple_captcha_code_2_in_modal_wnd` - Google reCAPTCHA
 - `_dev/pin_code_block` - поля ввода одноразового кода (автопереход, вставка из буфера, автосабмит, таймер повторной отправки); на странице нужно Vue-приложение с `mixins: [window.pinCodeForm]`
 - `_dev/rating_stars` - звёзды рейтинга (`['rating' => 3, 'jsCallback' => 'onRate']`)
-- `_dev/bootstrap_validator` - валидация форм на клиенте
+- `_dev/bootstrap_validator` - проверка форм на клиенте штатными средствами браузера и Bootstrap 5: форма с классом `.needs-validation` (или `data-toggle="validator"`) не отправится, пока поля не пройдут проверку HTML5 (`required`, `type="email"`, `pattern`…), подсказки - `.invalid-feedback` после поля
 - `_dev/jqueryui` - jQuery UI 1.14 (календарь с русской локализацией, slider, sortable, draggable, autocomplete, dialog, tabs…), подключён на всех страницах в `tpl/_common_head.php`; поля `.datepicker` становятся календарями сами; `$.fn.button` отдан jQuery UI, бутстраповский - `$.fn.bsButton`
+- `_dev/html_editor` - визуальный HTML-редактор [Jodit](https://xdsoft.net/jodit/) (MIT) вместо textarea: `IncludeCom('_dev/html_editor', ['name' => 'text', 'value' => $html, 'height' => 200])` (`height` - минимальная высота, дальше растёт с текстом; `upload` - загрузка картинок, по умолчанию только для вошедшего админа). Jodit (`i/webpack/src/HtmlEditor.js`) собирается отдельно от `app.js` (~650 КБ, языки интерфейса - только ru и en, список в `src/HtmlEditorLanguages.js`), его подгружает `HtmlEditorInit.js` только на страницах с полем `textarea[data-html-editor]`; для полей, добавленных позже, - `window.initHtmlEditors(контейнер)`. Без JS остаётся textarea с исходным HTML. Вёрстку не портит (иконки `<i class="bi">`, пустые блоки, `&nbsp;` остаются), но `<script>`, обработчики `on*` и ссылки `javascript:` вырезает - скрипты держите в шаблонах. Картинки загружаются в `upl/editor/ГГГГ-ММ/` через `/_admin/editor_upload` (только POST и только админ, тип проверяется по содержимому: jpg/png/gif/webp, до 10 МБ, настройки - `core/config/html_editor.php`). Раньше здесь был CKEditor 3 (`_dev/ckeditor/main`, `_admin/ckeditor_upload`) - при переносе в проект замените вызов `IncludeCom('_dev/ckeditor/main', ['attrs' => ['name' => …, 'value' => …]])` на `_dev/html_editor` и удалите `lib/CKEditor`
 - `_dev/scroll_to` - плавная прокрутка (`$.scrollTo('#id', 500, {offset: -70})`, `$('.box').scrollTo(...)`, атрибут `data-scroll-to`), подключается на нужной странице
 - `_dev/pwa` (в `<head>`) и `_dev/network_status` - PWA и индикатор сети; `manifest.json` и `service_worker.js` кладутся в корень сайта и подключаются, только если они есть
 - `_dev/reveal` - появление блоков при прокрутке: подключается в шаблоне страницы (`IncludeCom('_dev/reveal')`), а нужные блоки помечаются `data-reveal` со `style="--delay:.1s"` для каскада. Стили - `.js [data-reveal]` в `i/scss/home_page.scss`, скрипт в самом компоненте (`<head>` + `<bottom>`). Так сделаны главная, `/examples` и `/contacts`. Если IntersectionObserver нет или включено «уменьшить движение», блоки показываются сразу
+- Модальное окно и галерея (`i/webpack/src/Lightbox.js`, Bootstrap 5 Modal + Carousel, на всех страницах): ссылка с `data-toggle="lightbox"` открывается в окне - картинка (по расширению в пути), ролик YouTube или страница по AJAX (со своими `<script>`); одинаковый `data-gallery` - галерея (стрелки, ←/→, свайп). Атрибуты `data-title`, `data-type` (`image|ajax|iframe|youtube`), `data-size` (`sm|lg|xl|fullscreen`), `data-remote`; из JS - `Lightbox.open({url, title, size})`, `Lightbox.close()`. Заменил ekko-lightbox (Bootstrap 3): атрибуты те же, при переносе в проект удалите `tpl/_dev/ekko_lightbox.php`, `i/js/_dev/ekko_lightbox/`, `i/css/_dev/ekko_lightbox.less` и их `IncludeCom` в `tpl/_common_head.php`, параметр `ekkoLightboxFixer=1` в адресах больше не нужен. Пример - `/examples/lightbox`
+- Select с поиском - [Tom Select](https://tom-select.js.org) (Apache-2.0, `i/webpack/src/TomSelectInit.js`, стили `i/scss/components/tom_select.scss` на `--bs-*`): `<select class="form-select" data-tom-select='{"create": true}'>` включается сам, из JS - `new TomSelect('#id', {options, items, create, maxItems})`, для HTML, вставленного позже, - `TomSelect.initAll(контейнер)`. Подписи русские, у полей с несколькими значениями - крестик у варианта. Заменил magicsuggest: `data` → `options`, `value` → `items`, `allowFreeEntries` → `create`, `maxSelection` → `maxItems`; вместе с ним удалена прослойка `i/webpack/src/jQueryCompat.js`. Пример - `/examples/tom_select`
+- `_ajax_upload` + `/_crop_image` - загрузка файла по AJAX с прогрессом, для картинки - окно обрезки на [Cropper.js 2](https://github.com/fengyuanchen/cropperjs) (`i/webpack/src/ImageCrop.js`; сам Cropper.js - отдельный файл `dist/cropper.js`, грузится только при открытии окна). Рамка в пропорциях `defWidth:defHeight` и не выходит за картинку; на сервер (`src/_crop_image.php`) уходят `x, y, w, h` в пикселях исходной картинки, он режет файл и пересоздаёт превью. После обрезки картинки `.is-<поле>-<w>x<h>-preview` и `.is-<поле>-preview` получают новый `src`, на `document` - событие `micron:image-cropped`. Заменил Jcrop 0.9.12: при переносе замените `src|tpl/_crop_image.php`, `tpl/_ajax_upload.php`, `i/scss/_dev/_crop_image.scss`, маршрут `/_crop_image`, удалите `tpl/_dev/jcrop.php`, `i/js/_dev/jcrop/`, `i/css/_dev/jcrop/`. Пример - `/examples/ajax_upload`
+
+### Стили и кнопки
+Стили лежат в `i/scss`, точка входа - `_all.scss`. Переопределения Bootstrap (кнопки, пагинация, offcanvas, шапка) собраны в `i/scss/bootstrap_overwrite.scss` и подключаются сразу после Bootstrap: кнопки там - пилюли 54px (`.btn-sm` - 40px, `.btn-lg` - 58px). `.btn-primary` - главное действие, как `.btn-site-primary` в itkd: сплошная акцентная заливка `#0066FF`, белый текст, тонкая светлая рамка и мягкое свечение. Остальные варианты со сплошной заливкой (`.btn-secondary`, `.btn-dark`, `.btn-success`, `.btn-danger`, `.btn-warning`, `.btn-info`) - стекло: полупрозрачный фон в тон варианта и тонкая рамка. `.btn-outline-primary` - нейтральная рамка с заливкой темой при наведении. `.btn-outline-*` - прозрачный фон и цветная рамка, а при наведении и нажатии они заливаются так же, как одноимённый сплошной вариант (`.btn-outline-success` → `.btn-success`). `.btn-light` оставлен сплошным (нужен на цветных панелях). Отдельных «лендинговых» классов нет: главная и внутренние страницы пользуются одними и теми же `.btn-*`. Отдельного класса `.lp-btn` больше нет - все кнопки сайта это `.btn` с модификатором. Там же - пункты меню и вкладки: `.navbar-nav .nav-link`, `.nav-tabs`, `.nav-pills` рисуются «таблетками» с точкой под выбранным (стиль ITKD). Активный пункт меню помечается в `src/_main_tpl/menu.php` (класс `active` на `li.nav-item`). После правок - `npm run build` в `i/webpack`.
+
+### Уведомления (всплывающие плашки)
+`i/webpack/src/Notifications.js` - общий модуль, не привязанный к магазину. Магазин, чаты и любая другая логика зовут:
+
+```js
+Notifications.success('Добавлено в корзину', {action: {text: 'Оформить', href: '/shop/cart'}});
+Notifications.error('Товара не хватает на складе');
+Notifications.show({title: 'Сообщение', message: 'Текст', type: 'info', timeout: 6000});
+```
+
+Типы - `success`, `error`, `warning`, `info`; `sticky: true` - не закрывать автоматически. Контейнер `<div data-notifications>` выводится на всех страницах (`tpl/_main_tpl/menu.php`), стили - `i/scss/components/notifications.scss`, полоска-таймер останавливается при наведении.
+
+### Центр уведомлений
+Колокольчик в шапке (у вошедших) со счётчиком и панелью списка. Данные - в таблице `notifications` (`NotificationModel`, таблица создаётся сама), API - `/_notifications` (`src/_notifications.php`: GET - список и число непрочитанных, POST `a=read_all` / `a=read&id=N`). Панель и опрос раз в минуту - `i/webpack/src/NotificationCenter.js`, стили - `i/scss/components/notif_center.scss`.
+
+Добавить уведомление из любого модуля (магазин, чат, заявки):
+
+```php
+AddUserNotice($g_user, ['type' => 'chat', 'title' => 'Новое сообщение', 'message' => 'Привет!', 'link' => SiteRoot('chat/12'), 'icon' => 'bi-chat-dots']);
+```
+
+Заказы уже так делают: `ShopOrderModel::notify()` дублирует письмо покупателя в центр. В `DEBUG_MODE` можно добавить демо-уведомление: POST `/_notifications` с полем `a=demo`.
 
 ### Примеры
 Смотрите примеры работы в папках src/examples и tpl/examples. Их список - раздел «Компоненты» на сайте (`/examples`, задаётся в `core/config/examples.php`)
@@ -158,7 +188,8 @@ Config('page_header', [
 ### Админка
 Находится по адресу /_admin<br>
 Первый админ создаётся из `ADMIN_DEFAULT_LOGIN`/`ADMIN_DEFAULT_PASSWORD` в .env (только если в БД ещё нет ни одного админа)<br>
-Если у вас не получается войти, то проверьте что cookie сохраняются в вашем браузере
+Если у вас не получается войти, то проверьте что cookie сохраняются в вашем браузере<br>
+Раздел «Страницы» правит тексты языковых файлов: тексты с HTML - в визуальном редакторе Jodit (`_dev/html_editor`), остальные - в обычном поле
 
 ### Служебные компоненты (начинаются с `_`)
 Компоненты, у которых любая часть пути начинается с `_` (`_main_tpl`, `_seo`, `_dev/...`), по url-у не открываются - они подключаются только из кода через `IncludeCom()`.<br>
@@ -166,7 +197,7 @@ Config('page_header', [
 - `/_admin/*` - админка (только для авторизованного админа). Там же тесты отправки писем/SMS/push: `/_admin/tests/*`
 - `/_cron/*` - задачи по расписанию. Доступны админу или по ключу: `wget -qO- "https://site.ru/_cron/db_backup?key=CRON_SECRET"` (или заголовок `X-Cron-Key`)
 - `/_telegram_bot_hook` - webhook бота. Принимается только с заголовком `X-Telegram-Bot-Api-Secret-Token`, поэтому при подключении передайте `secret_token=TELEGRAM_WEBHOOK_SECRET` в `setWebhook`
-- `/_crop_image` - обрезка загруженной картинки (только для авторизованных)
+- `/_crop_image` - окно обрезки загруженной картинки (только для авторизованных: пользователь обрежет только свои загрузки, админ - любую картинку из `upl/`)
 
 Примеры (`/examples/*`) открываются только при `DEBUG_MODE=1`.
 
@@ -194,7 +225,7 @@ Config('page_header', [
 
 Варианты товара: у товаров с одним кодом `variant_group` (например, часы в 3 цветах или платье S/M/L) на карточке появляется переключатель по характеристикам, которые у них различаются; «Цвет» показывается картинками (`Config('shop')['variant_image_params']`), остальное - кнопками, при смене цвета размер сохраняется. «Покупают вместе» на странице товара и «Добавьте к заказу» в корзине: сначала артикулы из поля `related`, потом то, что покупали вместе в оплаченных заказах. Остатки: если у товара задан остаток (`track_stock`), он списывается при создании заказа (с блокировкой строки), возвращается при отмене, товар без остатка нельзя купить, в каталоге он в конце и есть фильтр «Только в наличии». Брошенные неоплаченные заказы отменяет `/_cron/shop_cancel_unpaid` (`unpaid_order_ttl_hours`). Плюс «Вы недавно смотрели» (`ShopRecentlyViewed`). Всё это задаётся в админке товара и колонками импорта: «Группа вариантов», «Покупают вместе», «Остаток».
 
-Витрина: поиск (`/shop?q=...`, он же поиск из меню), фильтры по цене и характеристикам (`Config('shop')['filter_params']`, по умолчанию - все характеристики, где от 2 до 20 разных значений), сортировка, быстрый просмотр в модальном окне (`/shop/quick_view?id=N`), избранное (`/shop/favorites`, `ShopFavorites`: у гостя в сессии, у пользователя в БД, при входе переносится), корзина и избранное без перезагрузки страницы (`i/webpack/src/shop.js`), индикатор корзины в меню с количеством и суммой. Картинки товаров (`ShopImage`) загружаются в админке, уменьшаются до 1600px и превью 600px и лежат в `upl/shop/products/{id}/`; картинки больше 40 Мпикс отклоняются (чтобы «бомба» из заголовков не съела память), а если файл не записался - это ошибка, а не битая ссылка в товаре. Вход из магазина возвращает покупателя обратно (`user/login?back_url=...`, `RememberAuthBackUrl()`). Стили - `i/scss/shop.scss` (после правок: `npm run build` в `i/webpack`).
+Каталог листается бесконечно: `i/webpack/src/InfiniteScroll.js` подгружает следующую страницу и дописывает карточки (внизу на время загрузки - «Загружаем ещё…», когда товары кончились, точка просто исчезает), а обычную пагинацию прячет только после успешной подгрузки. Если JS нет или запрос упал - пагинация остаётся и работает как раньше. Витрина: поиск (`/shop?q=...`, он же поиск из меню), фильтры по цене и характеристикам (`Config('shop')['filter_params']`, по умолчанию - все характеристики, где от 2 до 20 разных значений), сортировка, быстрый просмотр в модальном окне (`/shop/quick_view?id=N`), избранное (`/shop/favorites`, `ShopFavorites`: у гостя в сессии, у пользователя в БД, при входе переносится), корзина и избранное без перезагрузки страницы (`i/webpack/src/shop.js`), индикатор корзины в меню с количеством и суммой. Картинки товаров (`ShopImage`) загружаются в админке, уменьшаются до 1600px и превью 600px и лежат в `upl/shop/products/{id}/`; картинки больше 40 Мпикс отклоняются (чтобы «бомба» из заголовков не съела память), а если файл не записался - это ошибка, а не битая ссылка в товаре. Вход из магазина возвращает покупателя обратно (`user/login?back_url=...`, `RememberAuthBackUrl()`). Стили - `i/scss/shop.scss` (после правок: `npm run build` в `i/webpack`).
 
 Каталог без строки поиска фильтруется в SQL: категория (с подкатегориями), цена, «только в наличии» и характеристики (`JSON_EXTRACT` по `params`), там же сортировка и `LIMIT` - в память попадает только текущая страница. Фасеты и диапазон цен считаются отдельным лёгким запросом. Со строкой поиска релевантность по-прежнему считает `ShopSearch` в PHP: стемминг и исправление раскладки в SQL не выразить.
 
@@ -223,4 +254,4 @@ Config('page_header', [
 ## Лицензия
 Код движка распространяется по лицензии MIT (файл `LICENSE`): используйте, копируйте, меняйте и продавайте как хотите — без гарантий и без обязанности указывать автора в интерфейсе. Достаточно сохранить текст лицензии в копии кода.
 
-Сторонние компоненты остаются под своими лицензиями: Bootstrap, Bootstrap Icons, jQuery и Vue — MIT, PT Sans — SIL OFL 1.1 (текст рядом со шрифтами, `i/fonts/ptsans/OFL.txt`), CKEditor — GPL/LGPL/MPL (`lib/CKEditor/LICENSE.html`), composer-пакеты — как указано в их `LICENSE`. Полный список — `THIRD-PARTY.md`.
+Сторонние компоненты остаются под своими лицензиями: Bootstrap, Bootstrap Icons, jQuery и Vue — MIT, PT Sans — SIL OFL 1.1 (текст рядом со шрифтами, `i/fonts/ptsans/OFL.txt`), редактор Jodit — MIT, composer-пакеты — как указано в их `LICENSE`. Полный список — `THIRD-PARTY.md`.

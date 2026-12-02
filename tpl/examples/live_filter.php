@@ -69,7 +69,7 @@
                     ?>
                     <?php if ($isEmpty): ?>
                     <?php elseif ($isSelect): ?>
-                        <select class="form-control input-for-live-search live-filter-input-<?= $i ?>">
+                        <select class="form-select input-for-live-search live-filter-input-<?= $i ?>">
                             <option value="">Неважно</option>
                             <?php foreach ($cells as $cell): ?>
                                 <option value="begin_<?= $cell ?>_end"<?= isset($defaultTableValues[$v]) && (strip_tags($defaultTableValues[$v]) == $cell) ? ' selected="selected"' : '' ?>><?= $cell ?></option>

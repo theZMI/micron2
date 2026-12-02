@@ -1,40 +1,34 @@
 const path = require('path')
+const webpack = require('webpack')
 const CssExtractor = require('mini-css-extract-plugin')
 const CssMinimizer = require('css-minimizer-webpack-plugin') // Minify css
 const TerserWebpackPlugin = require('terser-webpack-plugin') // Minify js
-const { CleanWebpackPlugin } = require('clean-webpack-plugin') // Clean old compiled files
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer') // Analyze of compiled files
 
 // jQuery 4 не отдаёт dist/jquery.js через exports, поэтому путь к файлу напрямую
 const jqueryFile = path.resolve(__dirname, 'node_modules/jquery/dist/jquery.js')
 
 const isProduction = process.env.NODE_ENV === 'production'
-const isDevelopment = !isProduction
 const isAnalyze = process.env.ANALYZE === '1' // Отчёт BundleAnalyzerPlugin: npm run analyze (или make analyze-assets)
 
 const optimization = () => {
-    let config = {}
-    if (isProduction) {
-        config = Object.assign(
-            config,
-            {
-                minimize: true,
-                minimizer: [
-                    new CssMinimizer()
-                ]
-            }
-        )
-
-        config.minimizer.push(
-            new TerserWebpackPlugin()
-        )
+    if (!isProduction) {
+        return {}
     }
-    return config
+    return {
+        minimize: true,
+        minimizer: [
+            // svgo не разбирает SVG, закодированные Bootstrap-ом в url("data:...%3csvg...") - только шумит предупреждениями
+            new CssMinimizer({ minimizerOptions: { preset: ['default', { svgo: false }] } }),
+            new TerserWebpackPlugin(),
+        ],
+    }
 }
 
+// CSS извлекается в dist/app.css (MiniCssExtract). style-loader здесь не нужен: он вставляет стили через JS
+// и с MiniCssExtract не сочетается - только добавлял свой код в app.js
 const cssLoaders = extra => {
     const loaders = [
-        'style-loader',
         {
             loader: CssExtractor.loader,
             options: {
@@ -51,11 +45,9 @@ const cssLoaders = extra => {
             loader: 'postcss-loader',
             options: {
                 postcssOptions: {
-                    plugins: () => {
-                        return [
-                            require('autoprefixer')
-                        ]
-                    }
+                    plugins: [
+                        require('autoprefixer')
+                    ]
                 }
             }
         }
@@ -64,6 +56,18 @@ const cssLoaders = extra => {
         loaders.push(extra)
     }
     return loaders
+}
+
+// Bootstrap 5 написан на @import и старых функциях Sass - Dart Sass сыплет сотнями предупреждений о будущей версии 3.0.
+// Наш код на Bootstrap 5 вынужден делать так же (переменные Bootstrap переопределяются только через @import), поэтому глушим
+const sassLoader = {
+    loader: 'sass-loader',
+    options: {
+        sassOptions: {
+            quietDeps: true,
+            silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function'],
+        },
+    },
 }
 
 const babelOptions = preset => {
@@ -89,10 +93,16 @@ const jsLoaders = preset => {
 
 const plugins = () => {
     const plugins = [
-        new CleanWebpackPlugin(),
         new CssExtractor({
-            filename: `[name].css`
-        })
+            filename: `[name].css`,
+            chunkFilename: `[name].css?v=[contenthash:8]`, // Стили файлов, которые грузятся по требованию (например, редактор Jodit)
+        }),
+        // Флаги сборки Vue (esm-bundler): Options API нужен (страницы пишут data/methods), devtools и подробности гидратации в проде - нет
+        new webpack.DefinePlugin({
+            __VUE_OPTIONS_API__: JSON.stringify(true),
+            __VUE_PROD_DEVTOOLS__: JSON.stringify(false),
+            __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(false),
+        }),
     ]
     if (isAnalyze) {
         plugins.push(new BundleAnalyzerPlugin()) // Поднимает сервер с отчётом и не завершается сам, поэтому только по флагу
@@ -110,9 +120,16 @@ module.exports = {
         filename: `[name].js`,
         chunkFilename: `[name].js?v=[contenthash:8]`, // Файлы, которые грузятся по требованию (например, highlight.js)
         publicPath: '/i/webpack/dist/',
+        clean: true, // Перед сборкой очищает dist от старых файлов
     },
     plugins: plugins(),
     optimization: optimization(),
+    // app.js и app.css - общая сборка на все страницы (jQuery, Bootstrap, Vue, иконки, шрифты), поэтому больше 244 КБ.
+    // Предупреждение о размере появится, только если сборка разрастётся заметно сильнее нынешней
+    performance: {
+        maxAssetSize: 700 * 1024,
+        maxEntrypointSize: 1200 * 1024,
+    },
     resolve: {
         extensions: ['.ts', '.js', '.json', '.scss', '.less', '.css'],
         alias: {
@@ -130,6 +147,10 @@ module.exports = {
             // jQuery 4 для import отдаёт отдельную ESM-сборку, а плагины берут его через require - получаются две копии,
             // и expose-loader (window.$) не срабатывает. Всем один файл:
             'jquery$': jqueryFile,
+            // Vue со встроенным компилятором шаблонов: шаблоны пишутся прямо в HTML страницы (in-DOM), а не в .vue-файлах
+            'vue$': 'vue/dist/vue.esm-bundler.js',
+            // Визуальный редактор Jodit: из 27 языков интерфейса - только нужные (иначе +200 КБ к его файлу)
+            [path.resolve(__dirname, 'node_modules/jodit/esm/languages.js')]: path.resolve(__dirname, 'src/HtmlEditorLanguages.js'),
         },
         roots: [__dirname, path.resolve(__dirname, '../..')],
     },
@@ -145,7 +166,7 @@ module.exports = {
             },
             {
                 test: /\.s[ac]ss$/,
-                use: cssLoaders('sass-loader')
+                use: cssLoaders(sassLoader)
             },
             {
                 test: /\.js$/,

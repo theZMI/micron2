@@ -18,5 +18,4 @@ Config('browserdatacache_allow_dirs', [
     BASEPATH . 'tmp/_auto_merge_css_js/',
     BASEPATH . 'tmp/_admin_auto_merge_css_js/',
     BASEPATH . 'tmp/qrcodes/',
-    BASEPATH . 'lib/CKEditor/',
 ]);

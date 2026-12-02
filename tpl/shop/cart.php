@@ -1,5 +1,4 @@
 <div class="shop-page cart-page">
-    <h1 class="page-title">Корзина</h1>
     <?php if ($isAdjusted): ?>
         <?= MsgWarning('Некоторых товаров не хватает на складе - мы уменьшили количество или убрали их из корзины') ?>
     <?php endif ?>
@@ -7,7 +6,7 @@
         <div class="empty-state">
             <i class="bi bi-bag"></i>
             <p>В корзине пока пусто</p>
-            <a href="<?= SiteRoot('shop') ?>" class="btn btn-dark">В каталог</a>
+            <a href="<?= SiteRoot('shop') ?>" class="btn btn-primary btn-min-width">В каталог<i class="bi bi-chevron-right"></i></a>
         </div>
     <?php else: ?>
         <div class="cart-layout">
@@ -35,7 +34,7 @@
                         <button type="submit" form="cart-remove-<?= $rowId ?>" class="btn btn-icon btn-icon-muted" title="Удалить" aria-label="Удалить"><i class="bi bi-x-lg"></i></button>
                     </div>
                 <?php endforeach ?>
-                <noscript><button type="submit" class="btn btn-light mt-3">Пересчитать</button></noscript>
+                <noscript><button type="submit" class="btn btn-outline-secondary mt-3">Пересчитать</button></noscript>
             </form>
             <aside class="cart-summary">
                 <div class="cart-summary-row"><span>Товары (<?= ShopCart::itemsCount($items) ?>)</span><span><?= ShopPrice($totals['items']) ?></span></div>
@@ -54,12 +53,12 @@
                         <input type="hidden" name="a" value="promo">
                         <div class="input-group input-group-sm">
                             <input type="text" name="promo_code" class="form-control<?= $promoError || $promoWarning ? ' is-invalid' : '' ?>" placeholder="Промокод" value="<?= Get('promo_code', '') ?: ShopCart::promoCode() ?>" aria-label="Промокод" autocomplete="off" required>
-                            <button type="submit" class="btn btn-outline-dark">Применить</button>
+                            <button type="submit" class="btn btn-outline-secondary">Применить</button>
                         </div>
                         <?php if ($promoError || $promoWarning): ?><div class="small text-danger mt-1"><?= $promoError ?: $promoWarning ?></div><?php endif ?>
                     </form>
                 <?php endif ?>
-                <a href="<?= SiteRoot('shop/checkout') ?>" class="btn btn-dark btn-lg w-100">Оформить заказ</a>
+                <a href="<?= SiteRoot('shop/checkout') ?>" class="btn btn-primary btn-lg w-100">Оформить заказ</a>
                 <a href="<?= SiteRoot('shop') ?>" class="btn btn-link link-secondary w-100 mt-2">Продолжить покупки</a>
             </aside>
         </div>

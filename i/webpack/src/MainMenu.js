@@ -8,13 +8,6 @@ export default class {
             : menu.removeClass('menu-in-move');
     }
 
-    clickByToggleButton() {
-        let menu = $(this.MENU_SELECTOR);
-        $(this.MENU_SELECTOR + 'ToggleButton').hasClass('collapsed')
-            ? menu.removeClass('menu-is-open')
-            : menu.addClass('menu-is-open');
-    }
-
     // Высота шапки в CSS-переменную: её используют лендинг (свечение под шапкой) и полноэкранное меню
     setMenuHeight() {
         let menu = document.querySelector(this.MENU_SELECTOR);
@@ -72,45 +65,76 @@ export default class {
         }
     }
 
-    searchPanelToggleButton() {
-        $(this.MENU_SELECTOR + ' .search-panel-button-toggle').on(
-            'click',
-            () => {
-                let searchPanel = $('.search-panel');
-                let otherMenus = $('.menu-left-part, .menu-right-part');
-                let isSearchPanelOpen = searchPanel.is(':visible');
+    // Поиск: панель под шапкой открывается CSS-классом, без пошаговых анимаций jQuery
+    searchPanel() {
+        let panel = document.querySelector('[data-search-panel]');
+        let toggles = document.querySelectorAll('.search-panel-button-toggle');
 
-                if (isSearchPanelOpen) {
-                    searchPanel
-                        .fadeOut(
-                            'normal',
-                            () => {
-                                otherMenus.fadeIn();
-                            }
-                        ).animate({
-                        padding: "0.5rem"
-                    });
-                    $(this.MENU_SELECTOR).removeClass('menu-is-open');
-                } else {
-                    otherMenus.fadeOut(
-                        'normal',
-                        () => {
-                            searchPanel
-                                .removeClass('d-none')
-                                .show()
-                                .animate({
-                                    opacity: 1,
-                                    width: "100%",
-                                    padding: "5rem 0.5rem"
-                                })
-                                .find('input').trigger('focus');
-                        }
-                    );
-                    $(this.MENU_SELECTOR).addClass('menu-is-open');
-                }
+        if (!panel || !toggles.length) {
+            return;
+        }
 
+        let input = panel.querySelector('input[name=q]');
+        let closeButton = panel.querySelector('[data-search-close]');
+        let backdrop = document.querySelector('[data-search-backdrop]');
+        let isOpen = () => panel.classList.contains('is-open');
+
+        let navbar = document.querySelector(this.MENU_SELECTOR);
+
+        let open = () => {
+            panel.classList.add('is-open');
+            // Шапка тоже становится стеклом: панель поиска выглядит её продолжением
+            if (navbar) {
+                navbar.classList.add('search-opened');
             }
-        )
+            // На телефоне под панелью затемняем страницу (на компьютере подложка скрыта стилями)
+            if (backdrop) {
+                backdrop.hidden = false;
+            }
+            toggles.forEach((toggle) => toggle.setAttribute('aria-expanded', 'true'));
+            if (input) {
+                setTimeout(() => input.focus(), 80);
+            }
+        };
+
+        let close = () => {
+            panel.classList.remove('is-open');
+            if (navbar) {
+                navbar.classList.remove('search-opened');
+            }
+            if (backdrop) {
+                backdrop.hidden = true;
+            }
+            toggles.forEach((toggle) => toggle.setAttribute('aria-expanded', 'false'));
+        };
+
+        toggles.forEach((toggle) => {
+            toggle.addEventListener('click', (event) => {
+                event.preventDefault();
+                isOpen() ? close() : open();
+            });
+        });
+
+        if (closeButton) {
+            closeButton.addEventListener('click', close);
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', close);
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isOpen()) {
+                close();
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            let insideToggle = Array.prototype.some.call(toggles, (toggle) => toggle.contains(event.target));
+            if (isOpen() && !panel.contains(event.target) && !insideToggle) {
+                close();
+            }
+        });
     }
 
     init() {
@@ -128,7 +152,7 @@ export default class {
             $(window).on('resize', () => this.setMenuHeight());
             $(window).on('load', () => this.setMenuHeight());
 
-            this.searchPanelToggleButton();
+            this.searchPanel();
         });
     }
 }

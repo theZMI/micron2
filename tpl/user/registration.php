@@ -26,7 +26,7 @@
                     </div>
                     <div class="text-end mb-4">
                         <button type="submit" class="btn btn-primary btn-lg btn-min-width ps-4 pe-4 rounded-pill">
-                            Зарегистрироваться<i class="ms-2 bi bi-arrow-right"></i>
+                            Зарегистрироваться<i class="bi bi-chevron-right"></i>
                         </button>
                     </div>
                 </form>

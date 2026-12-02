@@ -3,7 +3,7 @@
 // Свои цвета сайта (стекло, линии) - CSS-переменные --site-* в i/scss/components/theme.scss
 
 // Overwrite of bootstrap:
-$primary: #1F6FEB;
+$primary: #0066FF; // Акцент сайта: заливка .btn-primary и других primary-элементов
 $danger: #E5484D;
 $success: #2BA84A;
 $warning: #F2A100;
@@ -41,7 +41,7 @@ $btn-border-radius-sm: 50rem;
 $btn-border-radius-lg: 50rem;
 $btn-padding-x: 1.4rem;
 $btn-padding-x-lg: 2rem;
-$input-focus-box-shadow: 0 0 0 0.2rem rgba(31, 111, 235, 0.2);
+$input-focus-box-shadow: 0 0 0 0.2rem rgba($primary, 0.2); // Кольцо фокуса - цветом акцента
 $offcanvas-border-color: transparent;
 $input-placeholder-color: rgba(127, 127, 127, 0.7);
 $modal-content-border-width: 0;

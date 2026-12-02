@@ -11,5 +11,11 @@ if (Post('a') === 'toggle') {
 }
 
 $products = ShopFavorites::getProducts();
+
+// Шапка страницы: заголовок и количество
+Config('page_header', [
+    'title' => 'Избранное',
+    'lead'  => $products ? count($products) . ' ' . Plural(count($products), 'товар', 'товара', 'товаров') : '',
+]);
 BreadCrumb::getInstance()->add(['text' => 'Каталог', 'link' => SiteRoot('shop')]);
 BreadCrumb::getInstance()->add(['text' => 'Избранное']);

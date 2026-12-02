@@ -33,14 +33,7 @@
                         <label><?= $k ?></label>
                         <?php
                         if (IsNeedShowEditor($v, $k)) {
-                            IncludeCom(
-                                '_dev/ckeditor/main',
-                                [
-                                    'toolbar' => 'Full',
-                                    'height'  => 120,
-                                    'attrs'   => ['name' => base64_encode($k), 'value' => $v]
-                                ]
-                            );
+                            IncludeCom('_dev/html_editor', ['name' => base64_encode($k), 'value' => $v, 'height' => 200]);
                         } else {
                             echo "<input type='text' name='" . base64_encode($k) . "' value='" . str_replace("'", '‘', $v) . "' class='form-control' autocomplete='off'>";
                         }

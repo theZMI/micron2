@@ -15,8 +15,8 @@
             </p>
 
             <div class="lp-hero-actions" data-reveal style="--delay:.18s">
-                <a class="lp-btn lp-btn-accent" href="<?= SiteRoot('manual') ?>">Документация <i class="bi bi-arrow-right"></i></a>
-                <a class="lp-btn lp-btn-glass" href="<?= SiteRoot('manual&p=fast_start') ?>">Быстрый старт <i class="bi bi-arrow-right"></i></a>
+                <a class="btn btn-primary" href="<?= SiteRoot('manual') ?>">Документация <i class="bi bi-chevron-right"></i></a>
+                <a class="btn btn-outline-secondary" href="<?= SiteRoot('manual&p=fast_start') ?>">Быстрый старт <i class="bi bi-chevron-right"></i></a>
             </div>
 
             <ul class="lp-hero-chips" data-reveal style="--delay:.24s">
@@ -175,8 +175,8 @@
                     </p>
                 </div>
                 <div class="lp-cta-actions">
-                    <a class="lp-btn lp-btn-white" href="https://github.com/theZMI/micron2" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
-                    <a class="lp-btn lp-btn-outline-white" href="<?= SiteRoot('manual&p=setup') ?>">Как установить <i class="bi bi-arrow-right"></i></a>
+                    <a class="btn btn-light" href="https://github.com/theZMI/micron2" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
+                    <a class="btn btn-outline-light" href="<?= SiteRoot('manual&p=setup') ?>">Как установить <i class="bi bi-chevron-right"></i></a>
                 </div>
             </div>
         </div>

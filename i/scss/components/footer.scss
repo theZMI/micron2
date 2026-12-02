@@ -1,35 +1,29 @@
-// Подвал: бренд, колонки ссылок и нижняя строка с копирайтом.
+// Подвал: строка с логотипом и ссылками, описание на всю ширину, снизу копирайт.
 // Линии и рамки не нужны — блок отделён отступами, как на сайте плеера.
 #footer {
   min-height: $site-footer-height;
-  padding: 3rem 0 1.5rem;
+  padding: 2rem 0 1.5rem;
+  border-top: 1px solid var(--site-line);
   font-size: $site-font-sm;
 
   a {
     color: var(--bs-emphasis-color);
   }
 
-  .footer-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2.5rem;
-    align-items: start;
-    padding-bottom: 2.5rem;
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+    margin-bottom: 1.5rem;
   }
 
-  .footer-brand {
-    max-width: 22rem;
-
-    .site-logo-text {
-      display: inline-block;
-      margin-bottom: 0.85rem;
-    }
-
-    p {
-      margin: 0;
-      color: var(--bs-secondary-color);
-      line-height: 1.55;
-    }
+  // Описание не сжимаем в колонку: оно занимает всю ширину контейнера и переносится по словам
+  .footer-about {
+    margin: 0 0 1rem;
+    color: var(--bs-secondary-color);
+    line-height: 1.55;
   }
 
   // В подвале всего две ссылки: репозиторий и автор
@@ -68,8 +62,7 @@
 }
 
 @media (max-width: 767.98px) {
-  #footer .footer-inner {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+  #footer .footer-top {
+    gap: 1.25rem;
   }
 }

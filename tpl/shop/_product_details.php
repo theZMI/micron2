@@ -85,14 +85,14 @@
                     <?php if (!$product->isPieceUnit()): ?><span class="qty-unit"><?= $product->unitName() ?></span><?php endif ?>
                     <button type="button" data-qty="1" aria-label="Больше"><i class="bi bi-plus"></i></button>
                 </div>
-                <button type="submit" class="btn btn-dark btn-lg flex-grow-1 product-buy-main">В корзину</button>
+                <button type="submit" class="btn btn-primary btn-lg flex-grow-1 product-buy-main">В корзину</button>
             <?php else: ?>
-                <button type="button" class="btn btn-light btn-lg flex-grow-1 product-buy-main" disabled>Нет в наличии</button>
+                <button type="button" class="btn btn-outline-secondary btn-lg flex-grow-1 product-buy-main" disabled>Нет в наличии</button>
             <?php endif ?>
-            <button type="button" class="btn btn-outline-dark btn-lg btn-favorite-lg<?= $isFav ? ' is-active' : '' ?>" data-favorite="<?= $product->id ?>" aria-label="В избранное" title="В избранное">
+            <button type="button" class="btn btn-outline-secondary btn-lg btn-favorite-lg<?= $isFav ? ' is-active' : '' ?>" data-favorite="<?= $product->id ?>" aria-label="В избранное" title="В избранное">
                 <i class="bi bi-heart"></i><i class="bi bi-heart-fill"></i>
             </button>
-            <button type="button" class="btn btn-outline-dark btn-lg btn-compare-lg<?= $isCompare ? ' is-active' : '' ?>" data-compare="<?= $product->id ?>" aria-label="Сравнить" title="Сравнить">
+            <button type="button" class="btn btn-outline-secondary btn-lg btn-compare-lg<?= $isCompare ? ' is-active' : '' ?>" data-compare="<?= $product->id ?>" aria-label="Сравнить" title="Сравнить">
                 <i class="bi bi-bar-chart"></i><i class="bi bi-bar-chart-fill"></i>
             </button>
         </form>
@@ -105,7 +105,7 @@
                 <label class="form-label small text-secondary" for="stock-email-<?= $uid ?>">Сообщить о поступлении</label>
                 <div class="input-group">
                     <input type="email" name="email" id="stock-email-<?= $uid ?>" class="form-control" placeholder="Ваш e-mail" required value="<?= IS_USER_AUTH ? $GLOBALS['g_user']->email : '' ?>">
-                    <button type="submit" class="btn btn-outline-dark">Подписаться</button>
+                    <button type="submit" class="btn btn-outline-secondary">Подписаться</button>
                 </div>
             </form>
         <?php endif ?>
@@ -125,7 +125,7 @@
             <div class="product-description"><?= nl2br($product->description) ?></div>
         <?php elseif ($product->description): ?>
             <p class="product-description-short"><?= mb_strimwidth(strip_tags(html_entity_decode($product->description)), 0, 220, '…') ?></p>
-            <a href="<?= $product->url() ?>" class="link-arrow">Подробнее о товаре <i class="bi bi-arrow-right"></i></a>
+            <a href="<?= $product->url() ?>" class="btn btn-primary">Подробнее о товаре <i class="bi bi-chevron-right"></i></a>
         <?php endif ?>
     </div>
 </div>

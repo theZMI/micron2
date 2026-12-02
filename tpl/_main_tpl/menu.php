@@ -1,10 +1,7 @@
 <?php if (IS_USER_AUTH): ?>
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasUserMenu" aria-labelledby="offcanvasUserMenuLabel">
         <div class="offcanvas-header">
-            <div>
-                <div class="text-secondary small">Личный кабинет</div>
-                <h5 class="offcanvas-title" id="offcanvasUserMenuLabel"><?= $g_user->full_name ?: $g_user->email ?></h5>
-            </div>
+            <h5 class="offcanvas-title" id="offcanvasUserMenuLabel"><?= $g_user->full_name ?: $g_user->email ?></h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
         </div>
         <div class="offcanvas-body">
@@ -29,5 +26,51 @@
         </div>
     </div>
 </div>
-<div class="toast-container position-fixed bottom-0 end-0 p-3" data-toasts data-cart-url="<?= SiteRoot('shop/cart') ?>" data-favorites-url="<?= SiteRoot('shop/favorites') ?>" data-compare-url="<?= SiteRoot('shop/compare') ?>"></div>
 <?php endif ?>
+
+<?php // Панель центра уведомлений (наполняет i/webpack/src/NotificationCenter.js) ?>
+<?php if (IS_USER_AUTH): ?>
+    <div class="offcanvas offcanvas-end notif-offcanvas" tabindex="-1" id="notifPanel" data-notif-panel data-notif-url="<?= SiteRoot('_notifications') ?>" aria-labelledby="notifPanelLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="notifPanelLabel">Уведомления</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="notif-panel-head" data-notif-head>
+                <span class="text-secondary small" data-notif-summary></span>
+                <button type="button" class="notif-panel-read" data-notif-read-all>Прочитать все</button>
+            </div>
+            <div class="notif-panel-list" data-notif-list></div>
+            <div class="notif-panel-empty" data-notif-empty hidden>
+                <span class="notif-panel-empty-icon"><i class="bi bi-bell" aria-hidden="true"></i></span>
+                <p class="notif-panel-empty-title">Нет уведомлений</p>
+            </div>
+        </div>
+    </div>
+<?php endif ?>
+
+<?php // Затемнение под панелью поиска: вне шапки, иначе backdrop-filter шапки превращает fixed в 70-пиксельную полосу ?>
+<?php if (IsCatalogActive()): ?>
+    <div class="search-backdrop" data-search-backdrop hidden></div>
+<?php endif ?>
+
+<?php // Поиск: панель под шапкой (вне шапки, иначе вложенный backdrop-filter не размывает страницу) ?>
+<?php if (IsCatalogActive()): ?>
+    <div class="search-panel" data-search-panel>
+        <div class="container">
+            <form action="<?= SiteRoot('shop') ?>" method="get" role="search" data-search-suggest="<?= SiteRoot('shop/suggest') ?>">
+                <div class="search-panel-field">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search" name="q" class="form-control" placeholder="Что хотите найти?" value="<?= Get('q', '') ?>" aria-label="Поиск" autocomplete="off"/>
+                    <button type="button" class="search-panel-close" data-search-close aria-label="Закрыть поиск"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php endif ?>
+
+<?php // Уведомления сайта: контейнер есть всегда, плашки показывает i/webpack/src/Notifications.js ?>
+<div class="notifications" data-notifications
+     data-cart-url="<?= SiteRoot('shop/cart') ?>"
+     data-favorites-url="<?= SiteRoot('shop/favorites') ?>"
+     data-compare-url="<?= SiteRoot('shop/compare') ?>"></div>

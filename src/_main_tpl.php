@@ -38,4 +38,5 @@ if (IS_USER_CABINET) {
     $content = ob_get_clean();
 }
 
-AutoTitle($content);
+// Заголовок вкладки: <h1> страницы выводит шапка (_main_tpl/page_header), а не контент, поэтому берём его оттуда
+AutoTitle(!empty($pageHeader['title']) ? "<h1>{$pageHeader['title']}</h1>" : $content);

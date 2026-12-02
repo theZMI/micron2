@@ -11,7 +11,7 @@
             <i class="bi bi-chevron-double-right text-secondary px-1"></i>
             <div class="simple-captcha-code-spacer"></div>
         </div>
-        <div class="form-group">
+        <div class="mb-3">
             <div class="required-field" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-custom-class="custom-tooltip" data-bs-title="Обязательное поле"><span>*</span></div>
             <input type="text" class="form-control text-uppercase simple-captcha-code-input"  name="captcha_code" value="" required data-error="Введите код с картинки" placeholder="✱✱✱✱✱" maxlength="5" style="" />
             <div class="simple-captcha-code-spacer">

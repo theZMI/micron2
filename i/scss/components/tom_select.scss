@@ -1,0 +1,90 @@
+// Select с поиском (Tom Select, i/webpack/src/TomSelectInit.js).
+// Тема Bootstrap 5 собирается из исходников пакета - с переменными сайта ($primary, $input-*, скругления).
+// Цвета, которые пакет задаёт для светлой темы, переведены на --bs-*: так поле и список работают и в тёмной теме.
+// Цвета, которые пакет пропускает через функции Sass (color.adjust), остаются Sass-цветами - их перекрывают правила ниже.
+$select-color-border: var(--bs-border-color);
+$select-color-highlight: rgba(var(--bs-warning-rgb), .35);
+$select-color-dropdown-border-top: var(--bs-border-color-translucent);
+$select-color-dropdown-item-create-text: var(--bs-secondary-color);
+$select-arrow-color: var(--bs-secondary-color);
+$select-spinner-border-color: var(--bs-border-color);
+
+@import "@webpack/node_modules/tom-select/dist/scss/tom-select.bootstrap5";
+
+.ts-wrapper .ts-control,
+.ts-wrapper .ts-control input,
+.ts-dropdown {
+  color: var(--bs-body-color);
+}
+
+.ts-dropdown {
+  .optgroup-header {
+    color: var(--bs-secondary-color);
+  }
+
+  .no-results {
+    color: var(--bs-secondary-color);
+  }
+
+  // Есть «Добавить …» - «Ничего не найдено» рядом лишнее (пакет показывает оба)
+  .create ~ .no-results,
+  .no-results:has(~ .create) {
+    display: none;
+  }
+
+  .highlight {
+    color: inherit;
+  }
+}
+
+// Фокус - рамкой самого поля, как у .form-control/.form-select (пакет рисует его на внутреннем блоке)
+.ts-wrapper.form-control.focus,
+.ts-wrapper.form-select.focus {
+  border-color: $input-focus-border-color;
+  box-shadow: $input-focus-box-shadow;
+
+  .ts-control {
+    box-shadow: none;
+  }
+}
+
+// Выбранные варианты - «таблетки» в инверсии темы: тёмные в светлой теме, светлые - в тёмной
+.ts-wrapper.multi .ts-control > .item {
+  padding: 1px 10px;
+  border: 0;
+  border-radius: 50rem;
+  background: var(--bs-emphasis-color);
+  color: var(--bs-body-bg);
+  font-size: .875em;
+
+  &.active {
+    background: var(--bs-primary);
+    color: #fff;
+  }
+}
+
+.ts-wrapper.multi.disabled .ts-control > .item {
+  background: var(--bs-secondary-bg);
+  color: var(--bs-secondary-color);
+}
+
+.ts-wrapper.plugin-remove_button:not(.rtl) .item .remove {
+  margin-left: 6px;
+  padding: 0 6px 0 5px;
+  border-left-color: rgba(var(--bs-body-bg-rgb), .35);
+  border-radius: 0 50rem 50rem 0;
+}
+
+.ts-wrapper.plugin-remove_button .item .remove:hover {
+  background: rgba(var(--bs-body-bg-rgb), .15);
+}
+
+.plugin-dropdown_input .dropdown-input {
+  border-color: var(--bs-border-color);
+}
+
+.plugin-dropdown_header .dropdown-header {
+  border-bottom-color: var(--bs-border-color);
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-emphasis-color);
+}

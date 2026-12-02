@@ -124,7 +124,7 @@
 </head>
 
 <p>
-    Компонент <code>_dev/jqueryui</code> (jQuery UI 1.11.4 с русской локализацией календаря и темой <code>micron_theme.less</code>)
+    Компонент <code>_dev/jqueryui</code> (jQuery UI 1.14 с русской локализацией календаря и темой <code>micron_theme.less</code>)
     подключён на всех страницах в <code>tpl/_common_head.php</code>, поэтому виджеты можно вызывать сразу.
     Поля с классами <code>.datepicker</code> и <code>.datepicker-with-min-date</code> становятся календарями автоматически.
     Документация: <a href="https://api.jqueryui.com/1.11/" target="_blank" rel="noopener">api.jqueryui.com</a>.

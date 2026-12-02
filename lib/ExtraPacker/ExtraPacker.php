@@ -7,8 +7,9 @@ require_once dirname(__FILE__) . "/Lib/JSMin.php";
 /**
  * ExtraPacker - для склеивания и сжатия css и js файлов, а так же сжатия html-контента
  *
- * Выбирает все подключаемые js-ки (тоже с css-ками) собирает в 1 файл и пакует записывая файл info с информацией по
- * запакованным файлам. Поддерживает механизм транзакций.
+ * Выбирает все js-ки (и отдельно css-ки) из <head> страницы, склеивает в 1 файл и пакует. Имя склейки - хеш набора
+ * файлов и времени их изменения (js_<хеш>.js): тот же набор на разных страницах даёт тот же файл (кешируется браузером),
+ * правка любого файла или другой набор - новый файл. В info-файл пишется состав последней склейки (раздел в админке).
  */
 class ExtraPacker
 {
@@ -21,14 +22,14 @@ class ExtraPacker
     const ONLY_MERGE_JS = false;
 
     const ALWAYS_REPACK = false; // Перепаковывать при каждом вызове
-    const ALWAYS_INDEPENDENT_PACK = false; // Перепаковывать независимо от собранной информации по списку необходимых файлов (обычно страницы дополняют список, а тут независимо от прошлых данных запаковка)
 
     const COMPRESS_LEVEL = 9;
 
+    // Склейка, которую не запрашивали столько секунд, удаляется при следующей сборке (используемые «продлеваются» раз в сутки)
+    const BUNDLE_TTL = 7 * 86400;
+
     private bool $useGzip;
     private string $gzipExt = '.gz';
-
-    private bool $useTransactions = true;
 
     private string $jsInfoFile;
     private string $jsCompressFile;
@@ -79,15 +80,45 @@ class ExtraPacker
         return $this->prepareCssFunc ? call_user_func($this->prepareCssFunc, $cssContent) : $cssContent;
     }
 
-    private function getTrans($type): int
-    {
-        $file = $type == 'js' ? $this->jsTransactionFile : $this->cssTransactionFile;
-        return is_readable($file) ? intval(FileSys::readFile($file)) : 0;
-    }
-
+    // Время последней сборки (показывается в админке)
     private function updateTrans($type)
     {
         FileSys::writeFile($type == 'js' ? $this->jsTransactionFile : $this->cssTransactionFile, time());
+    }
+
+    /**
+     * Имя файла склейки для набора файлов: js/js.js -> js/js_<хеш>.js.
+     * В хеш входят адреса (в порядке подключения - для js он важен), время изменения и исключения из сжатия
+     */
+    private static function bundleFile(string $base, string $type, array $files, array $exceptions): string
+    {
+        $sign = implode('|', array_map(fn($f) => "{$f['addr']}:{$f['time']}", $files)) . '#' . implode('|', $exceptions);
+        return preg_replace('~\.' . $type . '$~', '_' . substr(md5($sign), 0, 12) . ".{$type}", $base);
+    }
+
+    // Склейка используется - раз в сутки обновляем её время, чтобы уборка старых склеек её не тронула
+    private function keepAlive(string $file): void
+    {
+        if (filemtime($file) < time() - 86400) {
+            @touch($file);
+            @touch($file . $this->gzipExt);
+        }
+    }
+
+    // Удаляет склейки, которые давно не запрашивались (набор файлов сменился): без этого папка растёт с каждой правкой
+    private function removeOldBundles(string $type, string $current): void
+    {
+        $border = time() - self::BUNDLE_TTL;
+        $dir    = dirname($current);
+        $files  = array_merge(
+            glob("{$dir}/{$type}*.{$type}") ?: [],
+            glob("{$dir}/{$type}*.{$type}{$this->gzipExt}") ?: []
+        );
+        foreach ($files as $file) {
+            if ($file !== $current && $file !== $current . $this->gzipExt && @filemtime($file) < $border) {
+                @unlink($file);
+            }
+        }
     }
 
     private function unique($files): array
@@ -102,33 +133,23 @@ class ExtraPacker
         return array_values($ret);
     }
 
-    // По сути тот же самый array_merge
-    private static function merge(): array
+    // Собирает склейку $type для набора $files, если её ещё нет, и возвращает путь к ней
+    private function bundle(string $type, array $files, array $exceptions): string
     {
-        $arrs      = func_get_args();
-        $ret       = [];
-        $onlyAddrs = []; // Массив только адресов к файлам (нужен просто для более лаконичного вычисления)
+        $base = $type == 'js' ? $this->jsCompressFile : $this->cssCompressFile;
+        $file = self::bundleFile($base, $type, $files, $exceptions);
 
-        foreach ($arrs as $arr) {
-            foreach ($arr as $elem) {
-                if (in_array($elem['addr'], $onlyAddrs)) {
-                    foreach ($ret as $k => $v) {
-                        if ($v['addr'] == $elem['addr']) {
-                            if ($v['time'] < $elem['time']) {
-                                $ret[$k] = $elem;
-                            }
-                        }
-                    }
-                } else {
-                    $ret[]          = $elem;
-                    $onlyAddrs[] = $elem['addr'];
-                }
-            }
+        if (self::ALWAYS_REPACK || !is_file($file) || ($this->useGzip && !is_file($file . $this->gzipExt))) {
+            $this->writeCompressFile($type, $file, $files, $exceptions);
+            $this->removeOldBundles($type, $file);
+        } else {
+            $this->keepAlive($file);
         }
-        return $ret;
+
+        return $file;
     }
 
-    private function writeCompressFile($type, $files, $exceptions = [])
+    private function writeCompressFile($type, $compressFile, $files, $exceptions = [])
     {
         $this->repackedStat["{$type}_repacked"] = true;
 
@@ -136,12 +157,7 @@ class ExtraPacker
             call_user_func($this->preWriteCacheMiddleware);
         }
 
-        if ($this->useTransactions) {
-            $this->updateTrans($type);
-
-            $filename = str_replace(".$type", self::getTrans($type) . ".$type", $type == 'js' ? $this->jsCompressFile : $this->cssCompressFile);
-            $type == 'js' ? $this->jsCompressFile = $filename : $this->cssCompressFile = $filename;
-        }
+        $this->updateTrans($type);
 
         // Удаляем файлы из списка для запаковки которых уже нет на сервере
         foreach ($files as $k => $v) {
@@ -195,26 +211,12 @@ class ExtraPacker
             ? $this->prepareJsContent($packed . $exceptionContent)
             : $this->prepareCssContent($exceptionContent . $packed);
 
-        $compressFile = $type == 'js' ? $this->jsCompressFile : $this->cssCompressFile;
         self::writeFileAtomic($compressFile, $packed);
         self::writeFileAtomic($compressFile . $this->gzipExt, (string)gzencode($packed, self::COMPRESS_LEVEL));
 
         if ($this->postWriteCacheMiddleware) {
             call_user_func($this->postWriteCacheMiddleware);
         }
-    }
-
-    private function isNeedRePack($storage, $now): bool
-    {
-        if (self::ALWAYS_REPACK) {
-            return true;
-        }
-
-        // Сравниваем в обе стороны: если файл убрали из шаблона, его больше нет в $now, и односторонняя разница
-        // ничего бы не заметила - старый JS/CSS продолжал бы отдаваться и выполняться
-        $nowKeys     = array_map(fn($v) => "{$v['time']}__{$v['addr']}", $now);
-        $storageKeys = array_map(fn($v) => "{$v['time']}__{$v['addr']}", $storage);
-        return !empty(array_diff($nowKeys, $storageKeys)) || !empty(array_diff($storageKeys, $nowKeys));
     }
 
     /**
@@ -308,26 +310,10 @@ class ExtraPacker
         }
 
         if ($this->isActiveJs) {
-            if (file_exists($this->jsInfoFile)) {
-                $info = unserialize(file_get_contents($this->jsInfoFile), ['allowed_classes' => false]);
-                if ($this->isNeedRePack($info, $files)) {
-                    if (self::ALWAYS_INDEPENDENT_PACK) {
-                        $info = [];
-                    }
-                    $newFiles = self::unique(self::merge($info, $files));
-                    self::writeCompressFile('js', $newFiles, $exceptions);
-                } else {
-                    if ($this->useTransactions) {
-                        $this->jsCompressFile = str_replace(".js", self::getTrans('js') . ".js", $this->jsCompressFile);
-                    }
-                }
-            } else {
-                self::writeCompressFile('js', $files, $exceptions);
-            }
-
-            $inc  = call_user_func(
+            $bundle = $this->bundle('js', $files, $exceptions);
+            $inc    = call_user_func(
                 $this->pathToUrlForJsFunc,
-                $this->useGzip ? $this->jsCompressFile . $this->gzipExt : $this->jsCompressFile
+                $this->useGzip ? $bundle . $this->gzipExt : $bundle
             );
             $html = str_ireplace(self::TAG_JS, self::TAG_JS . '<script type="text/javascript" charset="UTF-8" src="' . $inc . '"></script>', $html);
         } else {
@@ -388,26 +374,10 @@ class ExtraPacker
         }
 
         if ($this->isActiveCss) {
-            if (file_exists($this->cssInfoFile)) {
-                $info = unserialize(file_get_contents($this->cssInfoFile), ['allowed_classes' => false]);
-                if ($this->isNeedRePack($info, $files)) {
-                    if (self::ALWAYS_INDEPENDENT_PACK) {
-                        $info = [];
-                    }
-                    $newFiles = self::unique(self::merge($info, $files));
-                    self::writeCompressFile('css', $newFiles, $exceptions);
-                } else {
-                    if ($this->useTransactions) {
-                        $this->cssCompressFile = str_replace(".css", self::getTrans('css') . ".css", $this->cssCompressFile);
-                    }
-                }
-            } else {
-                self::writeCompressFile('css', $files, $exceptions);
-            }
-
-            $inc  = call_user_func(
+            $bundle = $this->bundle('css', $files, $exceptions);
+            $inc    = call_user_func(
                 $this->pathToUrlForCssFunc,
-                $this->useGzip ? $this->cssCompressFile . $this->gzipExt : $this->cssCompressFile
+                $this->useGzip ? $bundle . $this->gzipExt : $bundle
             );
             $html = str_ireplace(self::TAG_CSS, self::TAG_CSS . '<link rel="stylesheet" charset="UTF-8" type="text/css" href="' . $inc . '" />', $html);
         } else {

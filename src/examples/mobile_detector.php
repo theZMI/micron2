@@ -1,17 +1,11 @@
 <?php
 
 $detect = new \Detection\MobileDetect();
-echo 'User agent info:<br>';
-echo $detect->getUserAgent() . '<hr>';
 
+// isMobile()/isTablet() бросают исключение, если User-Agent не задан или слишком длинный
 try {
-    $isMobile = $detect->isMobile(); // bool(false)
-    echo 'isMobile=' . intval($isMobile) . '<hr>';
+    $isMobile = $detect->isMobile();
+    $isTablet = $detect->isTablet();
 } catch (\Detection\Exception\MobileDetectException $e) {
-}
-
-try {
-    $isTablet = $detect->isTablet(); // bool(false)
-    echo 'isTable=' . intval($isTablet) . '<hr>';
-} catch (\Detection\Exception\MobileDetectException $e) {
+    $isMobile = $isTablet = null;
 }

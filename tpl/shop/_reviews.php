@@ -24,11 +24,11 @@ $isEdit       = $myReview && $myReview->isExists();
         <div class="product-reviews-main">
             <?php if ($myReview === null): ?>
                 <div class="product-review-login">
-                    <a href="<?= SiteRoot('user/login&back_url=' . urlencode($product->url() . '#reviews')) ?>" class="btn btn-outline-dark">Войдите, чтобы оставить отзыв</a>
+                    <a href="<?= SiteRoot('user/login&back_url=' . urlencode($product->url() . '#reviews')) ?>" class="btn btn-outline-secondary">Войдите, чтобы оставить отзыв</a>
                 </div>
             <?php else: ?>
                 <details class="product-review-form"<?= $reviewMsg && !Get('review') ? ' open' : '' ?>>
-                    <summary class="btn btn-outline-dark"><?= $isEdit ? 'Изменить мой отзыв' : 'Написать отзыв' ?></summary>
+                    <summary class="btn btn-outline-secondary"><?= $isEdit ? 'Изменить мой отзыв' : 'Написать отзыв' ?></summary>
                     <form action="<?= $product->url() ?>#reviews" method="post">
                         <input type="hidden" name="a" value="review">
                         <?php if ($isEdit && $myReview->status !== ShopReviewModel::STATUS_PUBLISHED): ?>
@@ -51,7 +51,7 @@ $isEdit       = $myReview && $myReview->isExists();
                             <label class="form-label" for="review-text">Отзыв *</label>
                             <textarea name="text" id="review-text" class="form-control" rows="4" minlength="10" maxlength="5000" required placeholder="Что понравилось, что нет, подошёл ли размер"><?= $reviewForm['text'] ?></textarea>
                         </div>
-                        <button type="submit" class="btn btn-dark">Отправить</button>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
                     </form>
                 </details>
             <?php endif ?>

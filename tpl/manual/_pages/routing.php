@@ -18,6 +18,7 @@
     <tr><td><code>/_cron/*</code></td><td><code>CronAuthMiddleware</code></td><td>Задачи по расписанию: админ или ключ <code>CRON_SECRET</code></td></tr>
     <tr><td><code>/_telegram_bot_hook</code></td><td><code>TelegramWebhookMiddleware</code></td><td>Webhook бота, только с секретным заголовком</td></tr>
     <tr><td><code>/_crop_image</code></td><td><code>CommonMiddleware</code></td><td>Обрезка картинок, только для авторизованных</td></tr>
+    <tr><td><code>/_notifications</code></td><td><code>CommonMiddleware</code></td><td>Центр уведомлений: JSON для панели в шапке</td></tr>
     <tr><td><code>/api/v1.0/users/*</code></td><td><code>PrepareApiMiddleware</code>, <code>CheckApiUserAuthMiddleware</code></td><td>API, нужен токен пользователя</td></tr>
     <tr><td><code>/api/v1.0/*</code></td><td><code>PrepareApiMiddleware</code></td><td>API без авторизации</td></tr>
     <tr><td><code>/user/*</code></td><td><code>PrepareUserMiddleware</code>, <code>CheckUserAuthMiddleware</code></td><td>Кабинет пользователя</td></tr>

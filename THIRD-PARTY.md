@@ -10,9 +10,11 @@
 | Bootstrap 5 | `i/webpack/node_modules/bootstrap` (собирается в `i/webpack/dist`) | MIT |
 | Bootstrap Icons | `i/webpack/node_modules/bootstrap-icons` | MIT |
 | jQuery | `i/webpack/node_modules/jquery` | MIT |
-| jQuery UI, jQuery Form, MagicSuggest, IMask, Vue 3 | `i/webpack/node_modules`, `i/ts`, `i/js` | MIT (у каждой — своя) |
+| jQuery UI, jQuery Form, IMask, Vue 3 | `i/webpack/node_modules`, `i/ts`, `i/js` | MIT (у каждой — своя) |
+| Cropper.js 2 (обрезка картинок) | `i/webpack/node_modules/cropperjs`, `@cropper/*` (собирается в `i/webpack/dist` отдельным файлом) | MIT |
+| Tom Select (select с поиском) | `i/webpack/node_modules/tom-select`, `@orchidjs/*` | Apache-2.0 — текст в `i/webpack/node_modules/tom-select/LICENSE`; при распространении сборки сохраните его |
 | PT Sans | `i/fonts/ptsans` | SIL Open Font License 1.1 — текст в `i/fonts/ptsans/OFL.txt` |
-| CKEditor 4 | `lib/CKEditor` | GPL, LGPL или MPL — текст в `lib/CKEditor/LICENSE.html` |
+| Jodit (визуальный HTML-редактор) | `i/webpack/node_modules/jodit` (собирается в `i/webpack/dist` отдельным файлом) | MIT |
 
 ## PHP-библиотеки
 
@@ -27,5 +29,3 @@ endroid/qr-code, клиенты ЮKassa и Сбера — MIT, LGPL-2.1 и Apach
   автора в интерфейсе — достаточно сохранить `LICENSE` в копии кода.
 - Для шрифта PT Sans при распространении сборки нужен текст OFL — он уже лежит рядом
   со шрифтами.
-- CKEditor остаётся под своей лицензией: при публикации сайта оставьте
-  `lib/CKEditor/LICENSE.html`.

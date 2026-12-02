@@ -10,7 +10,7 @@
     npm run analyze    # Отчёт о размере бандла
     CODE, 'bash') ?>
 <p>Результат - <code>i/webpack/dist/app.css</code> и <code>app.js</code> - подключается в <code>&lt;head&gt;</code> главного шаблона автоматически (<code>core/config/webpack.php</code>) и проходит мимо ExtraPacker. Папка <code>dist</code> не хранится в git, поэтому после обновления стилей или скриптов на сервере нужно выполнить <code>npm run build</code>.</p>
-<p><b>jQuery 4.</b> Он доступен глобально как <code>$</code> и <code>jQuery</code> (expose-loader) - для скриптов в <code>&lt;head&gt;</code> компонентов. Все импорты <code>jquery</code> направлены на один файл <code>dist/jquery.js</code> (alias в <code>webpack.config.js</code>), иначе пакеты получили бы вторую копию. В jQuery 4 удалены <code>$.isArray</code>, <code>$.isFunction</code>, <code>$.trim</code>, <code>$.type</code> и т.п. - для старых плагинов (magicsuggest, jquery-form и сторонних в <code>i/js</code>) их возвращает <code>i/webpack/src/jQueryCompat.js</code>; в своём коде используйте <code>Array.isArray</code>, <code>typeof x === 'function'</code>, <code>str.trim()</code>.</p>
+<p><b>jQuery 4.</b> Он доступен глобально как <code>$</code> и <code>jQuery</code> (expose-loader) - для скриптов в <code>&lt;head&gt;</code> компонентов. Все импорты <code>jquery</code> направлены на один файл <code>dist/jquery.js</code> (alias в <code>webpack.config.js</code>), иначе пакеты получили бы вторую копию. В jQuery 4 удалены <code>$.isArray</code>, <code>$.isFunction</code>, <code>$.trim</code>, <code>$.type</code> и т.п. - вместо них <code>Array.isArray</code>, <code>typeof x === 'function'</code>, <code>str.trim()</code>. Плагинов, которым они нужны, в движке не осталось (прослойка <code>jQueryCompat.js</code> удалена вместе с magicsuggest); если в проекте такой плагин есть - замените его или верните функции перед его подключением.</p>
 <p>Короткие пути для импорта: <code>@scss</code>, <code>@ts</code>, <code>@js</code>, <code>@css</code>, <code>@less</code>, <code>@image</code>, <code>@data</code>, <code>@webpack</code>, <code>@root</code>.</p>
 
 <h3>Добавить стили страницы</h3>
@@ -26,6 +26,21 @@
     <li>Подключите в <code>i/webpack/index.ts</code>: <code>import "@webpack/src/News";</code></li>
     <li>Если функция нужна в обычных <code>&lt;script&gt;</code> на страницах, положите её в <code>window</code> (так сделано для <code>bootstrap</code>, <code>Vue</code>, <code>UserModel</code>).</li>
 </ol>
+
+<h3>Vue 3</h3>
+<p>Подключается сборка Vue с компилятором шаблонов (alias <code>vue$</code> в <code>webpack.config.js</code>): шаблон приложения пишется прямо в HTML страницы, без <code>.vue</code>-файлов. Глобально доступен весь API - <code>Vue.createApp</code>, <code>Vue.ref</code>, <code>Vue.reactive</code>, <code>Vue.computed</code>, <code>Vue.watch</code>, <code>Vue.nextTick</code>…</p>
+<?= DocCode(<<<'CODE'
+    <div id="app">{{ count }} <button class="btn btn-primary" @click="count++">+1</button></div>
+    <script>
+        Vue.createApp({
+            setup() {
+                const count = Vue.ref(0);
+                return { count };
+            }
+        }).mount('#app');
+    </script>
+    CODE) ?>
+<p>Флаги сборки Vue (<code>__VUE_OPTIONS_API__</code> и др.) заданы в <code>webpack.config.js</code>. Примеры - <code>/examples/vue3_app</code> и <code>/examples/vue3_default_app</code>.</p>
 
 <h2>ExtraPacker</h2>
 <p>ExtraPacker - очень важная часть движка. Он находит в HTML страницы все подключённые css/less/js-файлы (кроме исключений), объединяет их в один css и один js-файл, сжимает и вставляет ссылки на них в <code>&lt;head&gt;</code>. Ничего прописывать в шаблонах не нужно - всё происходит автоматически.</p>
@@ -55,11 +70,12 @@
 <ol>
     <li>составляет список css и js-файлов страницы;</li>
     <li>проверяет, не изменились ли они и не появились ли новые с момента последней упаковки;</li>
-    <li>при необходимости упаковывает заново (в имя файла добавляется время упаковки - так браузер не возьмёт старую версию из кеша);</li>
+    <li>при необходимости упаковывает заново: имя файла - хеш набора файлов и времени их изменения (<code>js_&lt;хеш&gt;.js</code>), поэтому страницы с одинаковым набором получают один и тот же файл из кеша браузера, а после правки браузер сразу берёт новую версию;</li>
     <li>заменяет ссылки на файлы ссылкой на упакованный файл.</li>
 </ol>
 <p>Упаковка: объединение файлов в один → для css - проход компилятора Less (поэтому в css-файлах можно использовать вложенность, переменные и миксины Less, объявленные в любом из склеиваемых файлов, если порядок подключения правильный) → удаление лишних пробелов и комментариев (js - через JSMin) → сохранение в <code>tmp/_auto_merge_css_js</code>. Пути в <code>url()</code> внутри css пересчитываются автоматически.</p>
 <p>Пак пересобирается, когда меняется время изменения любого подключённого файла. У less-файла учитываются и все его <code>@import</code> (рекурсивно), так что правка во вложенном файле (например <code>i/css/_admin/_main_menu.less</code> внутри <code>main.less</code>) тоже подхватится сразу.</p>
+<p>Склейки, которые не запрашивали 7 дней (например, после правки файла набор сменился), удаляются при следующей сборке - папка не растёт.</p>
 <p>В админке есть отдельная папка (<code>tmp/_admin_auto_merge_css_js</code>) и раздел «Информация по склеенным extraPacker-ом файлам».</p>
 
 <h3>Настройки</h3>

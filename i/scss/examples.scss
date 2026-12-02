@@ -96,3 +96,65 @@
     }
   }
 }
+
+// Страница-шпаргалка по кнопкам (/examples/buttons): секции и ряды демо-кнопок
+.ex-buttons {
+  padding-bottom: 0;
+}
+
+.ex-buttons-section {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  scroll-margin-top: 6rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.ex-buttons-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ex-buttons-note {
+  max-width: 46rem;
+  margin: 0 0 1.1rem;
+  color: var(--lp-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+
+  code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    background: var(--lp-fill);
+    color: var(--bs-emphasis-color);
+    font-size: 0.85em;
+  }
+}
+
+.ex-buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Тёмная подложка для вариантов, которым нужен тёмный фон (.btn-light, .btn-outline-light, .btn-close-white)
+.ex-buttons-dark-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.5rem;
+  // Поверхность всегда тёмная, в обеих темах: иначе в тёмной теме подложка инвертируется
+  // и светлые кнопки снова сливаются с ней
+  background: #0B0F16;
+}

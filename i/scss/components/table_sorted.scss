@@ -1,53 +1,42 @@
+// Таблица с фильтрами в заголовке (_dev/xl_table, пример live_filter). Цвета - из переменных Bootstrap (обе темы)
 .table-sorted {
   margin-bottom: 0;
-  background: #FFF;
+  background-color: var(--bs-body-bg); // На сайте у ячеек .table прозрачный фон (theme.scss) - строки берут фон таблицы
 
+  // Поле фильтра в строке заголовка
   .input-for-live-search {
     font-size: 12px;
-    padding: 0;
+    padding: 0 5px;
+    min-height: 0;
     height: auto;
-    border: none 0;
+    border: 1px solid var(--bs-border-color);
     box-shadow: none;
-    border-radius: 5px;
+    border-radius: var(--bs-border-radius-sm);
+
+    &.form-select {
+      padding-right: 1.5rem;
+      background-position: right 0.25rem center;
+    }
 
     &::placeholder {
-      color: #333;
+      color: var(--bs-secondary-color);
     }
   }
 
   > thead {
-    border-bottom: 4px solid #f5f5f5;
+    border-bottom: 4px solid var(--bs-tertiary-bg);
   }
 
-  > thead > tr,
-  > tbody > tr,
-  > tr,
   tr {
-    > th,
-    th {
-      background: #f5f5f5;
+    > th {
+      --bs-table-bg: var(--bs-tertiary-bg);
     }
 
     > td,
-    > th,
-    td,
-    th {
+    > th {
       vertical-align: top;
       font-size: 12px;
       padding: 2px 3px;
-
-      .form-control,
-      .input-group,
-      .input-group-addon {
-        border-radius: 5px;
-        padding-left: 5px;
-        padding-right: 5px;
-      }
-
-      .btn-default,
-      .btn-secondary {
-        border: none 0;
-      }
 
       .form-control,
       .btn,
@@ -55,22 +44,17 @@
         margin-bottom: 0;
       }
 
-      .label {
-        font-weight: normal;
-        font-size: 12px;
-        padding: 2px 6px;
-        border-radius: 10px;
+      .form-control {
+        padding-left: 5px;
+        padding-right: 5px;
+        border-radius: var(--bs-border-radius-sm);
       }
     }
   }
 
   &-by-middle {
-    > thead > tr > td,
-    > thead > tr > th,
-    > tbody > tr > td,
-    > tbody > tr > th,
-    > tr > td,
-    > tr > th {
+    tr > td,
+    tr > th {
       vertical-align: middle;
     }
   }

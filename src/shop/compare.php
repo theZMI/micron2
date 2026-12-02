@@ -16,6 +16,12 @@ if (Post('a') === 'clear') {
 
 $products = ShopCompare::getProducts();
 $rows     = ShopCompare::rows($products);
+
+// Шапка страницы: заголовок и количество
+Config('page_header', [
+    'title' => 'Сравнение',
+    'lead'  => $products ? count($products) . ' ' . Plural(count($products), 'товар', 'товара', 'товаров') : '',
+]);
 $onlyDiff = (bool)Get('diff', false);
 BreadCrumb::getInstance()->add(['text' => 'Каталог', 'link' => SiteRoot('shop')]);
 BreadCrumb::getInstance()->add(['text' => 'Сравнение']);
