@@ -4,8 +4,8 @@
     <h1 class="h3">Ждём ответа банка</h1>
     <p class="text-muted">Заказ №<?= $order->id ?>. Обычно это занимает несколько секунд.</p>
     <a href="<?= GetCurUrl() ?>" class="btn btn-primary rounded-pill"><i class="bi bi-arrow-clockwise pe-2"></i>Обновить</a>
-    <?php if ($payment->pay_link): ?>
-        <a href="<?= htmlspecialchars($payment->pay_link) ?>" class="btn btn-link">Вернуться к оплате</a>
+    <?php if (!empty($payUrl)): ?>
+        <a href="<?= htmlspecialchars($payUrl) ?>" class="btn btn-link">Вернуться к оплате</a>
     <?php endif ?>
 </div>
 <script>setTimeout(() => window.location.reload(), 5000);</script>

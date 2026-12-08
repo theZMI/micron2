@@ -53,7 +53,8 @@
 }
 
 // ---- Кнопки ----
-// Стрелка, которая выезжает при наведении.
+// Стрелка, которая выезжает при наведении - у всех кнопок одинаково, в том числе у .btn-min-width:
+// она встаёт рядом с текстом, и текст сдвигается, чтобы пара «текст + стрелка» осталась по центру.
 // Специфичность выше, чем у базового `.btn .bi` из bootstrap_overwrite: иначе transition анимации
 // перебивался и стрелка появлялась рывком. Пока иконка скрыта, отрицательный margin-left гасит
 // `gap` у .btn - иначе у кнопки появлялся лишний отступ справа и текст стоял не по центру.
@@ -72,57 +73,6 @@ html.site-sky .btn:not(.btn-link):focus-visible .bi-chevron-right {
   max-width: 1em;
   margin-left: 0;
   opacity: 1;
-}
-
-// У кнопок с минимальной шириной стрелка выезжает в свободное место справа, не сдвигая текст и не меняя ширину кнопки
-.btn-min-width,
-.btn-min-width-lg {
-  position: relative;
-
-  .bi-chevron-right {
-    position: absolute;
-    top: 50%;
-    right: 1.25em;
-    max-width: none;
-    margin: 0;
-    transform: translate(-0.4em, -50%);
-    transition: transform 0.3s ease, opacity 0.3s ease;
-  }
-
-  &:hover .bi-chevron-right,
-  &:focus-visible .bi-chevron-right {
-    max-width: none;
-    margin: 0;
-    transform: translate(0, -50%);
-  }
-}
-
-// Эти правила должны перебивать базовую анимацию стрелки выше
-html.site-sky .btn.btn-min-width .bi-chevron-right,
-html.site-sky .btn.btn-min-width-lg .bi-chevron-right {
-  position: absolute;
-  top: 50%;
-  right: 1.25em;
-  max-width: none;
-  margin: 0;
-  transform: translate(-0.4em, -50%);
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-
-html.site-sky .btn.btn-min-width:hover .bi-chevron-right,
-html.site-sky .btn.btn-min-width:focus-visible .bi-chevron-right,
-html.site-sky .btn.btn-min-width-lg:hover .bi-chevron-right,
-html.site-sky .btn.btn-min-width-lg:focus-visible .bi-chevron-right {
-  max-width: none;
-  margin: 0;
-  transform: translate(0, -50%);
-}
-
-// Справа и слева резервируем место под стрелку: иначе у длинной подписи она наезжает на текст
-html.site-sky .btn.btn-min-width,
-html.site-sky .btn.btn-min-width-lg {
-  padding-right: 2.9rem;
-  padding-left: 2.9rem;
 }
 
 .link-dark, .link-secondary {

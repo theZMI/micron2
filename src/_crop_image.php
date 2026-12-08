@@ -62,6 +62,8 @@ foreach ($thumbs as $t) {
 if (Post('is_set')) {
     // Координаты - в пикселях исходной картинки (их считает i/webpack/src/ImageCrop.js), не выходим за её края
     [$imgW, $imgH] = getimagesize($path);
+    // Обрезка держит в памяти исходник, вырезанную копию и превью: поднимаем лимит до обработки
+    Uploader::ensureImageMemory($path, 2.2);
     $x = min(max(intval(Post('x')), 0), $imgW - 1);
     $y = min(max(intval(Post('y')), 0), $imgH - 1);
     $w = min(intval(Post('w')), $imgW - $x);

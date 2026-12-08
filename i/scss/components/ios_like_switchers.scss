@@ -1,0 +1,115 @@
+// Переключатели в стиле iOS: обёртка .ios-like-switchers вокруг обычного Bootstrap .form-switch.
+// Размеры - как у switcher_sizes.scss (.form-switch-sm/md/lg/xl), цвета - из темы (работают в светлой и тёмной)
+$ios-switch-width: 32px;
+$ios-switch-height: 16px;
+$ios-thumb-size: 14px;
+$ios-thumb-bg: #FFF;
+$ios-thumb-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+$ios-inset-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.1);
+$ios-transition-speed: 0.3s;
+
+.ios-like-switchers {
+  .form-switch {
+    .form-check-input {
+      background-color: var(--bs-secondary-bg);
+      background-image: none; // Кружок рисуем сами: у Bootstrap он картинкой
+      border: none;
+      border-radius: $ios-switch-height;
+      box-shadow: $ios-inset-shadow;
+      position: relative;
+      cursor: pointer;
+      transition: all $ios-transition-speed ease;
+      appearance: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        width: $ios-thumb-size;
+        height: $ios-thumb-size;
+        background-color: $ios-thumb-bg;
+        border-radius: 50%;
+        top: 1px;
+        left: 2px;
+        transition: all $ios-transition-speed ease;
+        box-shadow: $ios-thumb-shadow;
+      }
+
+      &:checked {
+        background-color: $primary;
+
+        &::before {
+          transform: translateX(15px);
+        }
+      }
+
+      &:focus-visible {
+        box-shadow: $ios-inset-shadow, 0 0 0 0.2rem rgba($primary, 0.2);
+      }
+    }
+
+    &-sm {
+      .form-check-input {
+        &::before {
+          width: 14px;
+          height: 14px;
+        }
+
+        &:checked {
+          &::before {
+            transform: translateX(11px);
+          }
+        }
+      }
+    }
+
+    &-md {
+      .form-check-input {
+        &::before {
+          width: 20px;
+          height: 20px;
+          top: 2px;
+        }
+
+        &:checked {
+          &::before {
+            transform: translateX(20px);
+          }
+        }
+      }
+    }
+
+    &-lg {
+      .form-check-input {
+        &::before {
+          width: 28px;
+          height: 28px;
+          top: 2px;
+        }
+
+        &:checked {
+          &::before {
+            transform: translateX(28px);
+          }
+        }
+      }
+    }
+
+    &-xl {
+      .form-check-input {
+        border-radius: 20px;
+
+        &::before {
+          width: 36px;
+          height: 36px;
+          top: 2px;
+        }
+
+        &:checked {
+          &::before {
+            transform: translateX(36px);
+          }
+        }
+      }
+    }
+  }
+}

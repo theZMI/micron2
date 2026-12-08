@@ -155,12 +155,17 @@
   }
 }
 
-// Логотип: разреженные заглавные буквы
+// Логотип: разреженные заглавные буквы шрифтом Elemental End (как логотип ITKD, см. elemental_end_font.scss).
+// В нём строчные читаются как обычные заглавные, а заглавные - стилизованные альтернативы,
+// поэтому text-transform: uppercase оставляем - получаются именно альтернативные формы
 .site-logo-text {
+  font-family: "Elemental End", $font-regular;
   font-size: $site-font-lg;
-  font-weight: 700;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  // Строчные буквы Elemental End - читаемые формы (выглядят как обычные заглавные), заглавные - стилизованные
+  // (R похожа на «Я»). Поэтому регистр не меняем: в разметке «Micron», читается как MICRON без сюрпризов
+  text-transform: none;
   color: var(--bs-emphasis-color);
 
   // Самые узкие телефоны (320px): чуть плотнее, чтобы шапка уместилась в одну строку

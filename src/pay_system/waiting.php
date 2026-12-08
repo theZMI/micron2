@@ -28,3 +28,6 @@ if ($status === PaymentModel::STATUS_PAID) {
 if ($status === PaymentModel::STATUS_FAILED) {
     UrlRedirect::go($order->url('pay_system/failed'));
 }
+
+// Куда вернуть покупателя, если он ещё не заплатил: по СБП - на страницу с QR, иначе - на страницу банка
+$payUrl = PaySystem::getInstance()->isQrPayment() ? $order->url('pay_system/sbp') : (string)$payment->pay_link;

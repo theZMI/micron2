@@ -13,6 +13,12 @@ abstract class PaySystem_Base
     // Статус платежа в банке, приведённый к PaymentModel::STATUS_* (waiting, paid, failed)
     public abstract function getPaymentStatus(string $transfer_id): string;
 
+    // Платёж оплачивается по QR-коду (СБП): после создания платежа покупатель остаётся на сайте, а не уходит на страницу банка
+    public function isQrPayment(): bool
+    {
+        return false;
+    }
+
     /**
      * ID платежа из уведомления банка (webhook на pay_system/notify) или null, если запрос не похож на уведомление.
      * Самому уведомлению не верим: статус всё равно перепроверяется запросом к банку через getPaymentStatus()

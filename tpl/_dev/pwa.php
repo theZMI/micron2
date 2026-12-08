@@ -1,10 +1,9 @@
-<?php if ($hasManifest): ?>
-    <link rel="manifest" href="<?= Root('manifest.json') ?>" />
-<?php endif; ?>
+<?php
 
-<!-- Application icon for IOS dashboard -->
-<link rel="apple-touch-icon" href="<?= Root('i/image/touch_icon/180x180.png') ?>"/>
-<meta name="apple-mobile-web-app-title" content="<?= L('m_shortTitle') ?>"/>
+// PWA: подключается в <head> главного шаблона. manifest.json и service_worker.js кладутся в корень сайта.
+// Манифест и apple-touch-icon подключает tpl/_common_head.php, здесь - мета-теги standalone-режима и регистрация SW
+$hasServiceWorker = is_readable(BASEPATH . 'service_worker.js');
+?>
 
 <!-- Accept fullscreen mode for PWA -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -52,6 +51,6 @@
         $.stayInWebApp();
         <?php if ($hasServiceWorker && !IsLocalEnv()): ?>
             await registerServiceWorker();
-        <?php endif; ?>
+        <?php endif ?>
     });
 </script>

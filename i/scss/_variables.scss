@@ -75,6 +75,9 @@ $code-font-size: 0.875em;
 $font-regular: $font-family-sans-serif;
 $font-condensed: $headings-font-family;
 $site-min-width: 320px;
+// Ниже этой ширины телефон не сжимает страницу, а масштабирует её (viewport-extra, i/webpack/src/ViewPort.js).
+// Не меньше $site-min-width: сама страница уже неё не сжимается
+$site-viewport-min-width: 400px;
 $site-menu-height: 0;
 $site-footer-height: auto;
 $site-backstage-bg: var(--bs-body-bg);

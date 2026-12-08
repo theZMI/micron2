@@ -3,6 +3,7 @@
 <head>
     <?php IncludeCom('_main_tpl/theme_init') ?>
     <?php IncludeCom('_common_head') ?>
+    <?php IncludeCom('_dev/pwa') // PWA: мета-теги приложения и регистрация service worker (manifest.json - в _common_head) ?>
 
     <!-- SEO -->
     <title><?= L('m_title') ?></title>
@@ -26,6 +27,7 @@
     <style>:root { --shop-image-w: <?= (int)$shopImageW ?>; --shop-image-h: <?= (int)$shopImageH ?>; }</style>
 </head>
 <body class="d-flex flex-column">
+<?php IncludeCom('_dev/network_status') // Индикатор сети: service worker сообщает ему о загрузке/ошибке (i/webpack/src/... network_status) ?>
 <div id="wrapper" class="d-flex flex-column flex-grow-1">
     <?php IncludeCom('_main_tpl/menu') ?>
     <?php if (Config('is_full_width_page')): // Страница со своей сеткой: сейчас так выводится только главная (полноэкранный первый экран + свои секции) ?>

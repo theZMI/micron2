@@ -1,0 +1,12 @@
+/* Шрифт логотипа - Elemental End (Zdenek Gromnica, CC BY-NC-ND 3.0: i/fonts/elemental_end/license.txt).
+   Подключён файлом как есть, без конвертации: лицензия запрещает изменения.
+   Заглавные буквы в нём - стилизованные альтернативы, строчные читаются как обычные заглавные,
+   поэтому крупные надписи набираем строчными + text-transform: uppercase.
+   Файл подключается через @import url(), то есть как обычный CSS - комментарии только такие, не // */
+@font-face {
+  font-family: "Elemental End";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/i/fonts/elemental_end/ElementalEnd.ttf") format("truetype");
+}

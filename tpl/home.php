@@ -6,7 +6,10 @@
         <div class="lp-hero-copy">
             <div class="lp-eyebrow" data-reveal><span class="lp-eyebrow-dot"></span>PHP 8.2 · HMVC</div>
 
-            <h1 class="lp-h1" data-reveal style="--delay:.06s">PHP-фреймворк,<br><span class="lp-gradient">в котором всё — компонент</span></h1>
+            <h1 class="lp-h1 lp-hero-title" data-reveal style="--delay:.06s">
+                <span class="lp-brand">Micron</span>
+                <span class="lp-hero-tagline">Лёгкий PHP-фреймворк с HMVC-архитектурой</span>
+            </h1>
 
             <p class="lp-lead" data-reveal style="--delay:.12s">
                 Страница — это пара файлов: <code>src</code> — для кода и <code>tpl</code> — для шаблона,

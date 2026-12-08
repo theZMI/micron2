@@ -18,8 +18,49 @@ class Uploader extends CI_Upload
         return $finalConfig;
     }
 
+    /**
+     * Поднимает memory_limit под обработку одной картинки.
+     * GD держит несжатое изображение в памяти (~5 байт на пиксель), а при resize/crop/повороте
+     * копий бывает несколько; на базовом лимите 32M (core/config/php_ini.php) WideImage падает
+     * с «Allowed memory size exhausted» даже на фото 2 Мпикс. Потолок - 512 МБ.
+     * $factor - сколько копий картинки держим одновременно.
+     */
+    public static function ensureImageMemory(string $path, float $factor = 1.6): void
+    {
+        $info = @getimagesize($path);
+        if (!$info) {
+            return;
+        }
+        $need = min(536870912, (int)($info[0] * $info[1] * 5 * $factor) + 32 * 1024 * 1024);
+        if (self::bytes(ini_get('memory_limit')) !== -1 && self::bytes(ini_get('memory_limit')) < $need) {
+            ini_set('memory_limit', (string)$need);
+        }
+        set_time_limit(60);
+    }
+
+    /**
+     * '32M' / '512M' / '-1' -> байты
+     */
+    public static function bytes(string $value): int
+    {
+        $value = trim($value);
+        if ($value === '-1') {
+            return -1;
+        }
+        $number = (int)$value;
+        return match (strtolower(substr($value, -1))) {
+            'g'     => $number * 1024 * 1024 * 1024,
+            'm'     => $number * 1024 * 1024,
+            'k'     => $number * 1024,
+            default => $number,
+        };
+    }
+
     public static function createThumbs($source, $thumbs, $w, $h)
     {
+        // Превью строится из исходника: без поднятого лимита памяти фото с телефона валит запрос
+        self::ensureImageMemory($source, 1.6);
+
         $aThumbs = pathinfo($thumbs);
         FileSys::makeDir($aThumbs['dirname']);
         $image = \WideImage\WideImage::load($source);

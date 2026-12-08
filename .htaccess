@@ -27,7 +27,7 @@ RewriteRule ^i/.+\.(jpe?g|png|gif|webp|svg|ico|css|js|map|woff2?|ttf|otf|eot)$ -
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^upl/.+\.(jpe?g|png|gif|webp)$ - [L,NC]
 
-RewriteCond $1 !^(index\.php|favicon\.ico|tmp/(_auto_merge_css_js|_admin_auto_merge_css_js|qrcodes)/|i/webpack/)
+RewriteCond $1 !^(index\.php|favicon\.ico|manifest\.json|service_worker\.js|tmp/(_auto_merge_css_js|_admin_auto_merge_css_js|qrcodes)/|i/webpack/)
 RewriteRule ^(.*)$ /index.php?micron_query=$1 [L,QSA]
 
 # Максимальный размер файла для загрузки - 50Мб
@@ -66,4 +66,11 @@ Header always set Referrer-Policy "strict-origin-when-cross-origin"
     <FilesMatch "\.(jpg|jpeg|png|gif|svg|webp|css|js|woff|woff2)$">
         Header set Cache-Control "public, max-age=31536000"
     </FilesMatch>
+</IfModule>
+
+# service worker должен обновляться сразу: иначе браузер долго держит старую версию скрипта (правило - после кеша статики)
+<IfModule mod_headers.c>
+    <Files "service_worker.js">
+        Header set Cache-Control "no-cache, max-age=0"
+    </Files>
 </IfModule>

@@ -15,6 +15,10 @@ Config(['admin_menu_right', 'PUSH'], [
             'name' => 'Администраторы',
         ],
         [
+            'link' => SiteRoot('_admin/tests/action_logger'),
+            'name' => 'Журнал действий',
+        ],
+        [
             'link' => SiteRoot('_admin/tests/email_checker'),
             'name' => 'Отправить тестовое письмо',
         ],

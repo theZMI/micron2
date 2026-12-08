@@ -3,10 +3,14 @@
 // Готовые компоненты и примеры работы с движком: страница /examples («Компоненты» в меню).
 // Ключ - компонент в src/examples + tpl/examples. Сами примеры открываются только при DEBUG_MODE=1 (см. core/init/router.php)
 // Ключ с «/» в начале - готовый модуль сайта по этому адресу (например, /shop): открывается всегда, не только в DEBUG_MODE
+// Модуль заявок на оплату показываем, только если он включён в .env (проверяем Env: pay_request.php ещё не загружен)
+$examplesModules = ['/shop' => 'Интернет-магазин'];
+if (filter_var(Env('PAY_REQUEST_IS_ENABLED', false), FILTER_VALIDATE_BOOLEAN)) {
+    $examplesModules['/pay_request'] = 'Заявка на оплату (ЮKassa/СБП)';
+}
+
 Config('examples', [
-    'Модули' => [
-        '/shop' => 'Интернет-магазин',
-    ],
+    'Модули' => $examplesModules,
     'Формы и ввод данных' => [
         'ajax_form'            => 'Ajax-формы',
         'ajax_upload'          => 'Загрузка файлов через Ajax',
@@ -30,7 +34,9 @@ Config('examples', [
         'qr'               => 'QR-коды',
     ],
     'Интерфейс' => [
-        'buttons'          => 'Кнопки и группы кнопок',
+        'buttons'           => 'Кнопки и группы кнопок',
+        'carousel_hovering' => 'Карусель, листающаяся при наведении',
+        'ios_switches'      => 'Переключатели в стиле iOS',
         'lightbox'         => 'Модальное окно и галерея',
         'jqueryui'         => 'jQuery UI: слайдер, сортировка, перетаскивание, автодополнение…',
         'scroll_to'        => 'Плавная прокрутка к элементу',

@@ -17,6 +17,7 @@ class PaymentModel extends SiteModel implements IPaymentModel
             'id'               => 'int',
             'user_id'          => 'int',
             'shop_order_id'    => 'int',
+            'request_id'       => 'int', // Заявка на оплату (PaymentRequestModel), если платёж не по заказу магазина
             'amount'           => 'int', // В копейках
             'currency'         => 'string',
             'transfer_id'      => 'string',
@@ -36,6 +37,7 @@ class PaymentModel extends SiteModel implements IPaymentModel
                 `id` INT NOT NULL AUTO_INCREMENT,
                 `user_id` INT DEFAULT NULL,
                 `shop_order_id` INT DEFAULT NULL,
+                `request_id` INT DEFAULT NULL,
                 `amount` BIGINT DEFAULT NULL,
                 `currency` VARCHAR(10) DEFAULT NULL,
                 `transfer_id` VARCHAR(255) DEFAULT NULL,
@@ -46,6 +48,7 @@ class PaymentModel extends SiteModel implements IPaymentModel
                 `create_time` INT DEFAULT NULL,
                 `last_update_time` INT DEFAULT NULL,
                 KEY `shop_order_id` (`shop_order_id`),
+                KEY `request_id` (`request_id`),
                 KEY `status` (`status`),
                 KEY `transfer_id` (`transfer_id`),
                 PRIMARY KEY (`id`)
@@ -75,6 +78,16 @@ class PaymentModel extends SiteModel implements IPaymentModel
             "SELECT `id` FROM `payments` WHERE `shop_order_id` = ?d ORDER BY `id` DESC LIMIT 1",
             $shop_order_id
         );
+        return new self($id ?: null);
+    }
+
+    // Последний платёж по заявке на оплату (PaymentRequestModel)
+    public static function getLastByRequestId(int $request_id): self
+    {
+        $id = $request_id > 0 ? GetDefaultDb()->selectCell(
+            "SELECT `id` FROM `payments` WHERE `request_id` = ?d ORDER BY `id` DESC LIMIT 1",
+            $request_id
+        ) : null;
         return new self($id ?: null);
     }
 

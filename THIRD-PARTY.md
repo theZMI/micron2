@@ -14,6 +14,7 @@
 | Cropper.js 2 (обрезка картинок) | `i/webpack/node_modules/cropperjs`, `@cropper/*` (собирается в `i/webpack/dist` отдельным файлом) | MIT |
 | Tom Select (select с поиском) | `i/webpack/node_modules/tom-select`, `@orchidjs/*` | Apache-2.0 — текст в `i/webpack/node_modules/tom-select/LICENSE`; при распространении сборки сохраните его |
 | PT Sans | `i/fonts/ptsans` | SIL Open Font License 1.1 — текст в `i/fonts/ptsans/OFL.txt` |
+| Elemental End (шрифт логотипа) | `i/fonts/elemental_end` | CC BY-NC-ND 3.0 — **только некоммерческое использование**, без изменений и производных. Текст в `i/fonts/elemental_end/license.txt`; для коммерческого сайта шрифт нужно заменить |
 | Jodit (визуальный HTML-редактор) | `i/webpack/node_modules/jodit` (собирается в `i/webpack/dist` отдельным файлом) | MIT |
 
 ## PHP-библиотеки

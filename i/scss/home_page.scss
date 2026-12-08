@@ -142,6 +142,32 @@ html:has(.lp-page) {
   letter-spacing: -0.025em;
 }
 
+// Заголовок героя: «Micron» - шрифтом логотипа (Elemental End, как в ITKD), подпись - обычным PT Sans.
+// В Elemental End нет кириллицы, поэтому русская фраза остаётся основным шрифтом сайта.
+// Размер заголовка - это размер подписи, бренд задан в em от него
+.lp-hero-title {
+  max-width: 34rem;
+  font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+  line-height: 1.28;
+  letter-spacing: -0.005em;
+}
+
+// Регистр не меняем: строчные Elemental End - читаемые формы, заглавные - стилизованные (R как «Я»)
+.lp-brand {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: "Elemental End", $font-regular;
+  font-weight: 400;
+  font-size: 2.15em;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.lp-hero-tagline {
+  display: block;
+}
+
 .lp-h2 {
   margin: 0;
   font-size: clamp(1.9rem, 3.4vw, 3rem);
@@ -182,11 +208,12 @@ html:has(.lp-page) {
   // и просвечивает сквозь прозрачную шапку (при прокрутке она становится стеклом)
   margin-top: calc(-1 * var(--site-menu-h, 72px));
   padding: calc(var(--site-menu-h, 72px) + clamp(2.5rem, 5vw, 4rem)) 0 clamp(3rem, 6vw, 5rem);
-  // Тень окна кода должна выходить за нижний край героя, иначе она обрезается ровной линией.
-  // clip + overflow-clip-margin это разрешают; браузеры без clip оставляют hidden (как раньше)
+  // Тень окна кода должна выходить за нижний край героя (иначе обрезается ровной линией) - по вертикали visible.
+  // По горизонтали режем ровно по краю: дымка за окном (.lp-visual::before) иначе давала прокрутку вбок на телефоне.
+  // Браузеры без clip оставляют hidden
   overflow: hidden;
-  overflow: clip;
-  overflow-clip-margin: 200px;
+  overflow-x: clip;
+  overflow-y: visible;
 
   // Сверху — мягкая голубая дымка: линейный градиент не даёт обрезанных краёв, как радиальный
   &::before {

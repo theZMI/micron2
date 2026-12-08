@@ -42,7 +42,7 @@
     <dt><code>BreadCrumb</code></dt>
     <dd>Хлебные крошки: <code>BreadCrumb::getInstance()-&gt;add(['link' =&gt; SiteRoot('shop'), 'text' =&gt; 'Каталог'])</code>.</dd>
     <dt><code>Uploader</code></dt>
-    <dd>Загрузка файлов с проверкой типа и размера и созданием миниатюр: <code>(new Uploader())-&gt;upload('file', $config)</code>, затем <code>getInf()</code> или <code>errors()</code>. Готовые настройки - <code>core/config/uploader*.php</code>, готовый компонент - <code>_ajax_upload</code>.</dd>
+    <dd>Загрузка файлов с проверкой типа и размера и созданием миниатюр: <code>(new Uploader())-&gt;upload('file', $config)</code>, затем <code>getInf()</code> или <code>errors()</code>. Готовые настройки - <code>core/config/uploader*.php</code>, готовый компонент - <code>_ajax_upload</code>. Перед обработкой картинки вызывается <code>Uploader::ensureImageMemory($path, $factor)</code>: GD держит несжатое изображение в памяти, и на базовом лимите 32M из <code>core/config/php_ini.php</code> фото с телефона валит запрос с OOM. Метод поднимает <code>memory_limit</code> под размер картинки (потолок 512 МБ) - используйте его и в своих обработчиках.</dd>
     <dt><code>Downloader</code>, <code>ForceDownload()</code></dt>
     <dd>Отдача файла на скачивание.</dd>
     <dt><code>BrowserDataCache</code></dt>

@@ -20,12 +20,14 @@ if (Post('is_set')) {
         if ($status === PaymentModel::STATUS_PAID) {
             UrlRedirect::go($order->url('pay_system/succeeded'));
         }
+        $isQrPayment = PaySystem::getInstance()->isQrPayment();
         if ($status === PaymentModel::STATUS_WAITING && $lastPayment->pay_link !== '') {
-            UrlRedirect::go($lastPayment->pay_link);
+            UrlRedirect::go($isQrPayment ? $order->url('pay_system/sbp') : $lastPayment->pay_link);
         }
 
         $bankUrl = PaySystem::getInstance()->createPayment($order, new PaymentModel());
-        UrlRedirect::go($bankUrl); // Отправляем покупателя на оплату
+        // По QR (СБП) покупатель остаётся на сайте: ссылка из банка открывается только в приложении банка
+        UrlRedirect::go($isQrPayment ? $order->url('pay_system/sbp') : $bankUrl);
     } catch (Throwable $e) {
         ToLog("Shop order #{$order->id}: can't create payment: " . $e->getMessage());
         $msg = MsgErr('Не удалось связаться с платёжной системой. Попробуйте ещё раз через несколько минут.');

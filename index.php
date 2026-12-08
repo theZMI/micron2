@@ -30,7 +30,8 @@ BM('Request / Engine / Composer');
 BM('Request / Engine / Env');
 $dotenv = Dotenv::createImmutable(BASEPATH);
 $_ENV = array_merge($_ENV, $dotenv->load()); // Include environment variables
-ini_set('display_errors', $_ENV['DEBUG_MODE']); // Now we know site's mode, and we can change mode of show/log errors
+$debugMode = $_ENV['DEBUG_MODE'] ?? getenv('DEBUG_MODE'); // Env() объявится позже, в core/func, поэтому читаем так же, как она
+ini_set('display_errors', $debugMode === false || $debugMode === null ? '0' : (string)$debugMode); // Now we know site's mode, and we can change mode of show/log errors
 BM('Request / Engine / Env');
 
 require_once BASEPATH . 'core/core.php'; // Include engine (it replace display_errors mode)

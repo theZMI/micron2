@@ -69,7 +69,37 @@
 <ul>
     <li><code>/get_app</code> - скачать последнюю версию. Папка <code>apps/</code> снаружи недоступна, а если задан <code>APP_DOWNLOAD_KEY</code>, скачать можно только по ссылке <code>/get_app?key=...</code>.</li>
     <li><code>api/v1.0/get_last_app_version</code> - номер последней версии, чтобы приложение само проверяло обновления. В коде - <code>GetLastAppVersion('courier')</code> (сравнение через <code>version_compare</code>, поэтому 1.0.10 новее 1.0.9).</li>
-    <li>PWA: компонент <code>_dev/pwa</code> в <code>&lt;head&gt;</code>; <code>manifest.json</code> и <code>service_worker.js</code> кладутся в корень сайта и подключаются, только если они есть. При <code>ENV=local</code> service worker не регистрируется.</li>
+    <li>PWA: <code>_dev/pwa</code> в <code>&lt;head&gt;</code> (в движке уже подключён в главном шаблоне) и <code>_dev/network_status</code> в <code>&lt;body&gt;</code>. <code>manifest.json</code> и <code>service_worker.js</code> лежат в корне сайта и подключаются, только если файлы есть.</li>
+    <li>Без сети service worker вместо ошибки браузера показывает <code>/offline</code> (<code>src|tpl/offline.php</code>): картинка вставляется в страницу как data-URI (<code>GetBase64FromImage()</code>), внешние файлы офлайн не грузятся. SW перехватывает только переходы по страницам сайта; о загрузке и ошибках он сообщает индикатору сети (<code>updateNetworkStatus()</code>).</li>
+    <li>При <code>ENV=local</code> service worker не регистрируется (иначе кеш мешал бы правкам), а сам файл отдаёт Apache - <code>service_worker.js</code> есть в исключениях <code>.htaccess</code>.</li>
+</ul>
+
+<h2>Картинки на лету</h2>
+<p>Если готового превью нет, движок сделает картинку нужного размера по запросу и закеширует её:</p>
+<?= DocCode(<<<'CODE'
+    <img src="/get_image?uri=upl/banner.jpg&w=600" alt="">
+    <img src="/get_image?uri=upl/news/1.jpg&w=400&h=300" alt=""> <!-- ровно 400×300, лишнее обрезается по центру -->
+    CODE, 'html') ?>
+<ul>
+    <li><code>h</code> можно не указывать: высота посчитается по пропорции, картинка не обрежется. Шире исходника картинка не станет.</li>
+    <li>Превью складываются в <code>upl/thumbs/&lt;ширина&gt;x&lt;высота&gt;/&lt;тот же путь&gt;</code>, повторные запросы отдаёт Apache. Отдача - через <code>BrowserDataCache</code> (Last-Modified, ETag).</li>
+    <li>Брать можно только из папок из <code>Config('image_resize')['dirs']</code> (по умолчанию <code>upl/</code>): через <code>uri</code> нельзя выйти за пределы <code>upl/</code> или подставить не-картинку. Исходник больше 40 Мпикс или 30 МБ отклоняется, <code>memory_limit</code> на время обработки поднимает <code>Uploader::ensureImageMemory()</code>.</li>
+    <li>Из одной картинки можно сделать не больше <code>variants_per_file</code> размеров (по умолчанию 40): иначе перебором <code>w</code>/<code>h</code> можно забить диск превью. <code>0</code> - без ограничения.</li>
+    <li>Настройки - <code>core/config/image_resize.php</code> (папки, размеры, качество). Компонент - <code>src/get_image.php</code>.</li>
+</ul>
+<p>Картинки товаров так гонять не нужно: они уменьшаются при загрузке (<code>ShopImage</code>) и лежат готовыми в <code>upl/shop/products/</code>.</p>
+
+<h2>Журнал действий</h2>
+<p>События посетителей пишутся в таблицу <code>action_logger</code> (модель <code>ActionLoggerModel</code>, таблица создаётся сама). Метка <code>$key</code> собирает события в группу, подробности - произвольный массив в JSON-поле <code>data</code>:</p>
+<?= DocCode(<<<'CODE'
+    AddActionLog('Оформление заказа', 'checkout', ['order_id' => $order->id, 'total' => $order->total_amount]);
+    AL('Открыл карточку товара', 'product', ['id' => $product->id]); // короткий алиас
+    CODE) ?>
+<ul>
+    <li>Вместе с событием сохраняются id пользователя (0 - гость) и текущий запрос (<code>GetQuery()</code>).</li>
+    <li>Смотреть: админка «Для техников → Журнал действий». В коде - <code>ActionLoggerModel::getByKey('checkout')</code>, у записи - <code>-&gt;desc()</code> и <code>-&gt;getJsonData()</code>.</li>
+    <li>Старые записи удаляются сами при записи: срок и частота уборки - <code>core/config/action_log.php</code> (по умолчанию 90 дней, проверка - раз в 100 записей).</li>
+    <li>В журнал не пишем пароли, токены и лишние персональные данные: он для разбора действий, а не для хранения анкет.</li>
 </ul>
 
 <h2>Excel, QR-коды, геолокация</h2>

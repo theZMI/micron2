@@ -11,6 +11,10 @@ Config(['admin_menu', 'PUSH'], [
             'name' => 'Заказы',
         ],
         [
+            'link' => SiteRoot('_admin/pay_requests'),
+            'name' => 'Заявки на оплату',
+        ],
+        [
             'link' => SiteRoot('_admin/shop/products'),
             'name' => 'Товары',
         ],

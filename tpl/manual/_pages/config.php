@@ -2,6 +2,7 @@
 
 <h2>.env - настройки окружения</h2>
 <p>Файл <code>.env</code> в корне сайта читается при каждом запросе (библиотека phpdotenv), значения доступны через <code>Env('ИМЯ')</code>. Он не хранится в git: на локальной копии и на сервере он свой. Образец со всеми переменными - <code>.env.example</code>.</p>
+<p><code>Env()</code> сначала берёт значение из <code>$_ENV</code> (туда пишет <code>.env</code> и PHP-FPM), а если ключа там нет - из окружения процесса (<code>getenv</code>). Поэтому переменные, заданные в контейнере или в CLI-скрипте, тоже видны. Если имя задано в обоих местах, <code>.env</code> уже не перезаписывает существующую переменную окружения (phpdotenv в режиме immutable), в FPM побеждает переменная окружения.</p>
 <div class="manual-table-wrap">
 <table>
     <tr><th>Переменная</th><th>Назначение</th></tr>
@@ -19,7 +20,9 @@
     <tr><td><code>CRON_SECRET</code></td><td>Ключ для запуска <code>/_cron/*</code> по расписанию</td></tr>
     <tr><td><code>EMAIL_*</code></td><td>Почтовый ящик для отправки писем (SMTP)</td></tr>
     <tr><td><code>TELEGRAM_*</code>, <code>PUSH_ONESIGNAL_*</code>, <code>SMSC_*</code>, <code>SMSRU_*</code></td><td>Уведомления: Telegram-бот, push, SMS</td></tr>
-    <tr><td><code>PAY_SYSTEM_*</code></td><td>Ключи ЮKassa и Сбера</td></tr>
+    <tr><td><code>PAY_SYSTEM</code></td><td><code>yookassa</code> (по умолчанию) или <code>sber</code> - какую систему используем. Неизвестное значение: предупреждение в лог и работа через ЮKassa, в <code>DEBUG_MODE</code> - остановка запроса</td></tr>
+    <tr><td><code>PAY_SYSTEM_*</code></td><td>Ключи ЮKassa и Сбера. Сбер: <code>PAY_SYSTEM_SBER_METHOD</code> - <code>form</code> (страница банка) или <code>sbp</code> (QR СБП), <code>PAY_SYSTEM_SBER_API_URI</code> - адрес API (пусто - боевой, тест - <code>https://3dsec.sberbank.ru</code>)</td></tr>
+    <tr><td><code>PAY_REQUEST_IS_ENABLED</code></td><td><code>true</code> - включает модуль заявок на оплату без магазина (<code>/pay_request</code>, раздел «Оплата» в мануале). Сумма, лимиты и получатели писем - <code>core/config/pay_request.php</code></td></tr>
     <tr><td><code>IS_CATALOG_ACTIVE</code></td><td><code>true</code> - магазин включён (в шапке поиск, избранное, корзина). <code>false</code> - сайт-визитка: пункты каталога не выводятся, <code>/shop/*</code> отдаёт 404, шапка не читает корзину из БД. Проверка - <code>IsCatalogActive()</code> в <code>core/func/shop.php</code></td></tr>
     <tr><td><code>SHOP_MANAGER_EMAILS</code>, <code>SHOP_IMPORT_GOOGLE_SHEET_URL</code>, <code>SHOP_IMPORT_IMAGES_SOURCE</code></td><td>Кому писать о заказах и отзывах; Google-таблица для импорта товаров (лист - по <code>gid</code> в ссылке); откуда брать картинки по именам файлов (публичная папка Яндекс Диска, начало ссылки или папка на сервере)</td></tr>
     <tr><td><code>RECAPTCHA_*</code></td><td>Ключи Google reCAPTCHA</td></tr>

@@ -13,12 +13,16 @@
 <!-- Clear fonts for windows -->
 <meta http-equiv="cleartype" content="on"/>
 
-<!-- Favicon -->
-<link rel="icon" href="<?= Root('favicon.ico') ?>" type="image/x-icon"/>
-<link rel="shortcut icon" href="<?= Root('favicon.ico') ?>" type="image/x-icon"/>
+<!-- Favicon (?mtime= - браузеры подолгу кэшируют иконку, так после замены файла подхватят новую) -->
+<link rel="icon" href="<?= Root('favicon.ico') ?>?mtime=<?= filemtime(BASEPATH . 'favicon.ico') ?>" sizes="16x16 32x32 48x48 64x64" type="image/x-icon"/>
+<link rel="shortcut icon" href="<?= Root('favicon.ico') ?>?mtime=<?= filemtime(BASEPATH . 'favicon.ico') ?>" type="image/x-icon"/>
 
 <!-- Application icon for IOS dashboard -->
 <link rel="apple-touch-icon" href="<?= Root('i/image/touch_icon/180x180.png') ?>"/>
+<?php if (is_readable(BASEPATH . 'manifest.json')): ?>
+    <!-- Манифест PWA: иконки приложения для Android и компьютера (i/image/touch_icon/192, 512, maskable) -->
+    <link rel="manifest" href="<?= Root('manifest.json') ?>"/>
+<?php endif ?>
 
 <!-- Place to inject js/css from webpack -->
 <?php foreach (Config(['webpack', 'cssFiles']) as $file): ?>

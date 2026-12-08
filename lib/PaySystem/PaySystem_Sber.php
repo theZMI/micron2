@@ -23,7 +23,22 @@ class PaySystem_Sber extends PaySystem_Base
     public function __construct()
     {
         $this->config = Config('pay_system');
-        $this->driver = new Client($this->config['connect']);
+
+        $connect = $this->config['connect'];
+        if ($this->isQrPayment()) {
+            // Клиент Voronkovich не знает про СБП, пока ему не передали префикс этого API
+            $connect['prefixSbpQr'] = $connect['prefixSbpQr'] ?? (string)($this->config['sbp']['prefix'] ?? '');
+            if ($connect['prefixSbpQr'] === '') {
+                throw new \RuntimeException('Sber: не задан prefixSbpQr для оплаты по СБП');
+            }
+        }
+        $this->driver = new Client($connect);
+    }
+
+    // Оплата по QR-коду СБП (PAY_SYSTEM_SBER_METHOD=sbp): покупатель платит в приложении банка
+    public function isQrPayment(): bool
+    {
+        return strtolower(trim((string)($this->config['method'] ?? 'form'))) === 'sbp';
     }
 
     // Сбер принимает суммы в копейках
@@ -80,6 +95,19 @@ class PaySystem_Sber extends PaySystem_Base
                 'orderBundle' => $this->makeOrderBundle($order),
             ]
         );
+
+        if ($this->isQrPayment()) {
+            // Заказ в Сбере уже зарегистрирован - просим у него ссылку СБП, QR-картинку нарисуем сами
+            $qrResponse = $this->driver->getSbpDynamicQr($bankResponse['orderId']);
+            $payload    = trim((string)($qrResponse['payload'] ?? ''));
+            if ($payload === '') {
+                throw new \RuntimeException("Sber: СБП не вернула ссылку на оплату заказа #{$order->getId()}");
+            }
+            return [
+                'transfer_id' => $bankResponse['orderId'],
+                'pay_link'    => $payload,
+            ];
+        }
 
         return [
             'transfer_id' => $bankResponse['orderId'],

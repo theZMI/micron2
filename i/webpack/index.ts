@@ -8,7 +8,8 @@ import $ from "jquery";
 import "jquery-form"; // Plugin ajaxForm, ajaxSubmit
 import "@scss/_dev/_ajax_upload"; // Styles for _ajax_upload.php
 import "@scss/_dev/_crop_image"; // Styles for _crop_image.php
-import { apply as viewportExtraApply } from "viewport-extra"; // Минимальная ширина страницы на узких экранах (масштабирует вниз)
+import ViewPort from "@webpack/src/ViewPort"; // Минимальная ширина страницы на узких экранах (масштабирует вниз), значение - из SCSS
+import CarouselHovering from "@webpack/src/CarouselHovering"; // Карусель, листающаяся при наведении: .carousel-with-hovering
 import Lightbox from "@webpack/src/Lightbox"; // Модальное окно и галерея: ссылки с data-toggle="lightbox"
 import ImageCrop from "@webpack/src/ImageCrop"; // Обрезка картинки в окне _crop_image (Cropper.js грузится по требованию)
 import TomSelect from "@webpack/src/TomSelectInit"; // Select с поиском и множественным выбором
@@ -27,8 +28,8 @@ import { UserModel } from "@ts/models/UserModel";
 import { updateNetworkStatus } from "@ts/components/network_status";
 import pinCodeForm from "@webpack/src/pinCodeForm";
 
-// На экранах уже 400px страница уменьшается, а не ломает вёрстку
-viewportExtraApply([{ content: { minimumWidth: 400 } }]);
+// На экранах уже минимальной ширины (--site-viewport-min-width) страница уменьшается, а не ломает вёрстку
+new ViewPort().init();
 
 window.bootstrap = bootstrap;
 window.Lightbox = Lightbox; // Lightbox.open({url, title}), Lightbox.close()
@@ -45,6 +46,7 @@ window.pinCodeForm = pinCodeForm; // Vue-mixin для компонента _dev/
 document.addEventListener('DOMContentLoaded', () => {
     new NotificationCenter(); // Центр уведомлений
     InfiniteScroll.init(); // Бесконечная прокрутка каталога (если JS работает)
+    CarouselHovering(); // Карусель, которая листается при наведении (.carousel-with-hovering)
 });
 
 $.webpackCompitedAt = parseInt(Date.now() / 1000);
