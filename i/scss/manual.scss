@@ -205,19 +205,12 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    // Вид карточки (рамка, подложка, наведение) — общий .site-link-card,
+    // здесь только раскладка и типографика
     a {
-      @include site-glass;
+      --site-card-radius: #{$border-radius-lg};
       display: block;
       padding: 1rem 1.15rem;
-      border-radius: $border-radius-lg;
-      background-image: none;
-      color: var(--bs-body-color);
-      text-decoration: none;
-      transition: transform 0.2s ease;
-
-      &:hover {
-        transform: translateY(-2px);
-      }
 
       strong {
         display: block;
@@ -481,24 +474,13 @@
   gap: 1rem;
   margin-top: 4rem;
 
+  // Вид карточки — общий .site-link-card, здесь только раскладка
   a {
+    --site-card-radius: 18px;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     padding: 1rem 1.2rem;
-    border: 1px solid var(--lp-card-border);
-    border-radius: 18px;
-    background: var(--lp-card);
-    box-shadow: var(--lp-card-shadow);
-    background-image: none;
-    color: var(--bs-emphasis-color);
-    text-decoration: none;
-    transition: border-color 0.25s var(--lp-ease), transform 0.25s var(--lp-ease);
-
-    &:hover {
-      border-color: var(--lp-accent-soft);
-      transform: translateY(-2px);
-    }
 
     small {
       color: var(--lp-muted);

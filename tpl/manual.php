@@ -20,13 +20,13 @@
 
                     <nav class="manual-pager">
                         <?php if ($prev): ?>
-                            <a href="<?= $url($prev) ?>" class="manual-pager-prev">
+                            <a href="<?= $url($prev) ?>" class="site-link-card manual-pager-prev">
                                 <small>Назад</small>
                                 <span><i class="bi bi-arrow-left"></i> <?= $pages[$prev] ?></span>
                             </a>
                         <?php endif; ?>
                         <?php if ($next): ?>
-                            <a href="<?= $url($next) ?>" class="manual-pager-next">
+                            <a href="<?= $url($next) ?>" class="site-link-card manual-pager-next">
                                 <small>Далее</small>
                                 <span><?= $pages[$next] ?> <i class="bi bi-arrow-right"></i></span>
                             </a>

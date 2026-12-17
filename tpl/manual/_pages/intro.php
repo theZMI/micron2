@@ -1,19 +1,19 @@
 <p class="lead">Micron - это простой фреймворк, написанный на PHP и ориентированный на компонентную модель построения сайта (HMVC).</p>
 
 <div class="manual-cards">
-    <a href="<?= $url('fast_start') ?>">
+    <a class="site-link-card" href="<?= $url('fast_start') ?>">
         <strong>Лёгкий движок = простой код</strong>
         <span>Крайне простой и чистый код делает Micron отличным выбором первого фреймворка. Ядро лёгкое и легко поддаётся изменениям.</span>
     </a>
-    <a href="<?= $url('config') ?>">
+    <a class="site-link-card" href="<?= $url('config') ?>">
         <strong>Настраиваемый и расширяемый</strong>
         <span>Компонентная архитектура и отдельные config- и init-файлы позволяют подстроить движок под любой проект.</span>
     </a>
-    <a href="<?= $url('shop') ?>">
+    <a class="site-link-card" href="<?= $url('shop') ?>">
         <strong>Магазин из коробки</strong>
         <span>Каталог с поиском и фильтрами, варианты товаров, корзина, оформление заказа и оплата через ЮKassa или Сбер.</span>
     </a>
-    <a href="<?= $url('glossary') ?>">
+    <a class="site-link-card" href="<?= $url('glossary') ?>">
         <strong>Документация на русском</strong>
         <span>Micron разрабатывается в России, поэтому самая полная документация - на русском языке.</span>
     </a>

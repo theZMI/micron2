@@ -1,0 +1,43 @@
+// Карточка-ссылка — общий вид блочных ссылок сайта: /examples, документация, главная.
+// Наведение и фокус — как у выбранного пункта меню (.nav-link.active в bootstrap_overwrite.scss):
+// акцентная заливка, тонкая акцентная рамка, текст чуть жирнее. Синей точки снизу нет.
+// Жирность набираем не font-weight (он переключается рывком и меняет ширину строки), а размытой
+// тенью того же цвета: она плавно растёт, текст не дёргается. Раскладку (отступы, сетку, шрифт,
+// радиус — через --site-card-radius) задаёт класс блока; цвет, рамку, тень и наведение — только здесь.
+.site-link-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--lp-card-border);
+  border-radius: var(--site-card-radius, 18px);
+  background: var(--lp-card);
+  box-shadow: var(--lp-card-shadow);
+  color: var(--bs-body-color);
+  text-decoration: none;
+  background-image: none !important; // гасим «подчёркивание»-градиент из theme.scss
+  text-shadow: 0 0 0 currentColor, 0 0 0 currentColor;
+  transition: border-color 0.3s var(--lp-ease, ease), box-shadow 0.3s ease, color 0.2s ease, text-shadow 0.25s ease;
+
+  // Заливка отдельным слоем: подложка может быть градиентом (тёмная тема), цветом его не перекрыть
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--site-nav-active-bg);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--site-nav-active-border);
+    color: var(--bs-emphasis-color);
+    text-shadow: 0 0 0.55px currentColor, 0 0 0.55px currentColor;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}

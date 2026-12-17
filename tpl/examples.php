@@ -28,11 +28,11 @@
                             $itemIndex++;
                             ?>
                             <?php if (str_starts_with($uri, '/')): ?>
-                                <a class="ex-card" href="<?= SiteRoot(ltrim($uri, '/')) ?>" data-reveal style="--delay:<?= $delay ?>s">
+                                <a class="ex-card site-link-card" href="<?= SiteRoot(ltrim($uri, '/')) ?>" data-reveal style="--delay:<?= $delay ?>s">
                                     <span><?= $name ?></span><i class="bi bi-arrow-right"></i>
                                 </a>
                             <?php elseif ($isAvailable): ?>
-                                <a class="ex-card" href="<?= SiteRoot("examples/{$uri}") ?>" data-reveal style="--delay:<?= $delay ?>s">
+                                <a class="ex-card site-link-card" href="<?= SiteRoot("examples/{$uri}") ?>" data-reveal style="--delay:<?= $delay ?>s">
                                     <span><?= $name ?></span><i class="bi bi-arrow-right"></i>
                                 </a>
                             <?php else: ?>

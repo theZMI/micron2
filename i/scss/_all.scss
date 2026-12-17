@@ -13,6 +13,9 @@
 // Тема (светлая/тёмная, стекло, переменные сайта)
 @import "@scss/components/theme";
 
+// Карточки-ссылки: единый вид блочных ссылок (.site-link-card) - /examples, документация, главная
+@import "@scss/components/link_card";
+
 // Всплывающие уведомления сайта (i/webpack/src/Notifications.js)
 @import "@scss/components/notifications";
 @import "@scss/components/notif_center";

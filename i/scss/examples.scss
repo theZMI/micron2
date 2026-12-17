@@ -49,44 +49,35 @@
   }
 }
 
+// Вид карточки (цвет, рамка, тень, наведение) — общий .site-link-card
+// (i/scss/components/link_card.scss), здесь только раскладка строки и стрелка
 .ex-card {
+  --site-card-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.15rem;
-  border: 1px solid var(--lp-card-border);
-  border-radius: 18px;
-  background: var(--lp-card);
-  box-shadow: var(--lp-card-shadow);
-  color: var(--bs-body-color);
   font-size: 0.9375rem;
   line-height: 1.35;
-  text-decoration: none;
-  background-image: none !important;
-  transition: transform 0.3s var(--lp-ease), border-color 0.3s var(--lp-ease), box-shadow 0.3s ease, background-color 0.3s ease;
 
   i {
     flex-shrink: 0;
     color: var(--lp-muted);
-    transition: transform 0.25s var(--lp-ease), color 0.25s ease;
+    transition: transform 0.25s var(--lp-ease, ease), color 0.25s ease;
   }
 
-  &:hover,
-  &:focus-visible {
-    transform: translateY(-3px);
-    border-color: var(--lp-accent-soft);
-    box-shadow: var(--lp-card-shadow-hover);
-    color: var(--bs-emphasis-color);
-
-    i {
-      transform: translateX(3px);
-      color: var(--lp-accent-text);
-    }
+  // Стрелка отъезжает вправо (рамку, заливку и жирность текста даёт .site-link-card)
+  &:not(.is-off):hover i,
+  &:not(.is-off):focus-visible i {
+    transform: translateX(3px);
+    color: var(--lp-accent-text);
   }
 
   // Пример, который сейчас недоступен (DEBUG_MODE=0): не ссылка, без подсветки
   &.is-off {
+    border: 1px solid var(--lp-card-border);
+    border-radius: var(--site-card-radius);
     background: transparent;
     box-shadow: none;
     color: var(--lp-muted);

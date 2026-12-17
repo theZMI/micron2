@@ -141,7 +141,7 @@
 
         <div class="lp-docs">
             <?php foreach ($docs as $i => $doc): ?>
-                <a class="lp-doc" href="<?= $doc['link'] ?>" data-reveal style="--delay:<?= number_format(min($i, 4) * 0.05, 2, '.', '') ?>s">
+                <a class="lp-doc site-link-card" href="<?= $doc['link'] ?>" data-reveal style="--delay:<?= number_format(min($i, 4) * 0.05, 2, '.', '') ?>s">
                     <div class="lp-doc-top">
                         <span class="lp-doc-icon"><i class="bi <?= $doc['icon'] ?>"></i></span>
                         <span class="lp-doc-count"><?= $doc['count'] ?> разд.</span>
@@ -152,7 +152,7 @@
                 </a>
             <?php endforeach ?>
 
-            <a class="lp-doc lp-doc-all" href="<?= SiteRoot('manual') ?>" data-reveal style="--delay:.25s">
+            <a class="lp-doc lp-doc-all site-link-card" href="<?= SiteRoot('manual') ?>" data-reveal style="--delay:.25s">
                 <div class="lp-doc-top">
                     <span class="lp-doc-icon"><i class="bi bi-collection"></i></span>
                     <span class="lp-doc-count"><?= $manualCount ?> разд.</span>
