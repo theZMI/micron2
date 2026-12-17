@@ -4,6 +4,30 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
+/**
+ * Оформление письма: логотип сайта над белой карточкой с текстом (так все письма сайта выглядят одинаково).
+ * Логотип - PNG по абсолютному адресу: SVG и картинки data: почтовики не показывают. Свой логотип -
+ * 'logo' => 'https://…png' в Config('sendmail'), без логотипа - 'logo' => false. Готовый HTML-документ
+ * (с <html>) отправляется как есть.
+ */
+function _MailLayout($message, $config)
+{
+    if (stripos($message, '<html') !== false) {
+        return $message;
+    }
+    $logo     = $config['logo'] ?? Env('SITE_ROOT_URL') . 'i/image/touch_icon/180x180.png';
+    $alt      = htmlspecialchars((string)($config['sender'][1] ?? ''));
+    $logoHtml = $logo
+        ? '<div style="text-align:center;margin:0 0 16px"><img src="' . htmlspecialchars($logo) . '" width="56" height="56" alt="' . $alt . '"'
+            . ' style="display:inline-block;width:56px;height:56px;border:0;border-radius:14px"></div>'
+        : '';
+    return '<!DOCTYPE html><html lang="ru"><head><meta charset="' . Config('charset') . '"></head>'
+        . '<body style="margin:0;padding:24px;background:#f4f4f7;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#222;font-size:15px;line-height:1.5">'
+        . $logoHtml
+        . '<div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;padding:24px 28px">' . $message . '</div>'
+        . '</body></html>';
+}
+
 function _SendMail($to, $subject, $message, $additionalHeaders, $files, $priority, $config)
 {
     $config = array_merge(Config('sendmail'), $config);
@@ -64,7 +88,7 @@ function _SendMail($to, $subject, $message, $additionalHeaders, $files, $priorit
 
             $mail->Subject = $subject;
             $mail->AltBody = strip_tags(str_replace("<br>", PHP_EOL, $message));
-            $mail->MsgHTML($message);
+            $mail->MsgHTML(_MailLayout($message, $config));
             $mail->AddAddress($to, $to);
             $ret = $mail->Send();
         } catch (\Throwable $e) {

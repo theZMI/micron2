@@ -147,7 +147,7 @@
 <h2>Прочее</h2>
 <dl class="manual-defs">
     <dt><code>SendMail($to, $subject, $html [, $config [, $headers [, $files]]])</code></dt>
-    <dd>Отправка письма через PHPMailer (настройки в <code>.env</code> и <code>core/config/send_mail.php</code>). В debug-режиме письма пишутся в <code>tmp/sent_emails.txt</code>.</dd>
+    <dd>Отправка письма через PHPMailer (настройки в <code>.env</code> и <code>core/config/send_mail.php</code>). Письмо оформляется по общему шаблону: логотип сайта (<code>i/image/touch_icon/180x180.png</code>, свой - <code>'logo'</code> в <code>Config('sendmail')</code>) над белой карточкой с текстом. В debug-режиме письма пишутся в <code>tmp/sent_emails.txt</code> без оформления.</dd>
     <dt><code>SendNotice($user, $text, ['telegram', 'email', 'sms'])</code></dt>
     <dd>Уведомление пользователю по всем включённым и подтверждённым каналам.</dd>
     <dt><code>ForceDownload($file [, $name])</code>, <code>DownloadAsXL()</code>, <code>ReadXL()</code></dt>
